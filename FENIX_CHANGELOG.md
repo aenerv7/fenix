@@ -1,5 +1,19 @@
 # Fenix changes
 
+## 161.0-r2
+
+### 中文
+
+- 修复「全部标签页」中的拖拽回弹：当组内成员在底层标签页顺序中不连续时，把普通标签页或整个组拖到该组后面，会落在组卡片与下一个可见项目之间，不再跳到靠后的组成员之后。
+- 上游基线仍为 `FIREFOX-ANDROID_161_0_RELEASE`（`9c70d5d48c86`）。标签页数据协调器模块的 60 项单元测试全部通过；回归测试覆盖拖动普通标签页与整个组。未做真机手势验证。
+- `Fenix-161.0-r2-arm64-v8a-release.apk`：`133109543` 字节，SHA-256 `D0ED09F3AA941C49ADA1D2565E62717558CC1479234626B825FF35C7FB2F60C7`。已校验 99 个 Gecko 语言资源与原生库；APK v2/v3 签名有效，签名证书与 r1 相同。
+
+### English
+
+- Fixed drag-and-drop snapback in All Tabs. When a group's members are separated in the underlying tab order, dropping a tab or an entire group after that group now places it between the group card and the next visible item, not after a later group member.
+- The upstream baseline remains `FIREFOX-ANDROID_161_0_RELEASE` (`9c70d5d48c86`). All 60 tab data coordinator unit tests passed, including the regression test for moving both a tab and a group. The gesture was not tested on a physical device.
+- `Fenix-161.0-r2-arm64-v8a-release.apk`: `133109543` bytes, SHA-256 `D0ED09F3AA941C49ADA1D2565E62717558CC1479234626B825FF35C7FB2F60C7`. The build verified 99 Gecko locales and the native libraries. APK v2/v3 signatures are valid and the signing certificate matches r1.
+
 ## 161.0-r1
 
 ### 中文

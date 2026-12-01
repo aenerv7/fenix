@@ -174,6 +174,11 @@ are kept in [FENIX_CHANGELOG.md](FENIX_CHANGELOG.md).
 
 ### Current validation state
 
+The 161.0-r2 release fixes drops immediately after a group in All Tabs. The tray places the group at
+its first member, so a drop must follow its first contiguous run, not a later separated member.
+All 60 `feature-tabdata-coordinator` unit tests passed, including moving a tab and a whole group to
+this boundary. The gesture was not tested on a physical device.
+
 The 161.0-r1 release synchronizes the official 161.0 baseline. The upstream delta spans 10813 files, and
 `git apply --3way` rejected it, so the merge tree came from `git merge-tree`; 45 paths conflicted (23
 locale files, the English `values/strings.xml`, and 21 `mobile/android/fenix` files, three of them
