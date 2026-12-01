@@ -1060,6 +1060,34 @@ class DefaultTabDataCoordinatorTest {
     }
 
     @Test
+    fun `WHEN dropping after a group with separated members THEN the next tray item stays after the source`() = runTest {
+        val destination = createStoredTabGroup(id = "destination", tabIds = listOf("first", "last"))
+        val source = createStoredTabGroup(id = "source", tabIds = listOf("a", "b"))
+        val tabs = listOf("first", "next", "last", "tab", "a", "b").map { createTab(id = it) }
+        val tabRepository = createTabRepository(tabs = tabs)
+        val coordinator =
+            createCoordinator(
+                tabRepository = tabRepository,
+                tabGroupRepository =
+                    createTabGroupRepository(
+                        tabGroups = listOf(destination, source),
+                        tabGroupAssignments =
+                            mapOf("first" to destination.id, "last" to destination.id, "a" to source.id, "b" to source.id),
+                    ),
+            )
+        coordinator.initialize()
+        runCurrent()
+
+        coordinator.reorderItem(sourceId = "tab", destinationId = destination.id, placeAfter = true)
+        runCurrent()
+        assertEquals(listOf("first", "tab", "next", "last", "a", "b"), tabRepository.tabs.map { it.id })
+
+        coordinator.reorderItem(sourceId = source.id, destinationId = destination.id, placeAfter = true)
+        runCurrent()
+        assertEquals(listOf("first", "a", "b", "tab", "next", "last"), tabRepository.tabs.map { it.id })
+    }
+
+    @Test
     fun `WHEN an item is reordered next to an empty tab group THEN nothing is moved`() = runTest {
         val group = createStoredTabGroup(id = "group-1")
         val tabRepository = createTabRepository(tabs = listOf(createTab(id = "1"), createTab(id = "2")))

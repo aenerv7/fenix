@@ -355,11 +355,16 @@ class DefaultTabDataCoordinator(
         val sourceTabGroup = snapshot?.findTabGroup(id = sourceId)
         val destinationTabGroup = snapshot?.findTabGroup(id = destinationId)
 
-        // A group destination is anchored to its first or last tab, depending on which side the source is placed on.
+        // The tray shows a group at its first member. Later, separated members must not move its trailing edge.
         val targetTabId =
             when {
                 destinationTabGroup == null -> destinationId
-                placeAfter -> snapshot.lastTabIdInTabGroup(tabGroupId = destinationId)
+                placeAfter ->
+                    snapshot.normalTabs.asSequence()
+                        .dropWhile { it.tabGroupId != destinationId }
+                        .takeWhile { it.tabGroupId == destinationId }
+                        .lastOrNull()
+                        ?.id
                 else -> snapshot.firstTabIdInTabGroup(tabGroupId = destinationId)
             }
 
