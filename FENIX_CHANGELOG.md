@@ -1,5 +1,141 @@
 # Fenix changes
 
+## 161.0.1-r1
+
+### 中文
+
+官方上游基线：`FIREFOX-ANDROID_161_0_1_RELEASE`（`33d569888c77`）。上游增量 556 个文件（21280 行新增、
+34304 行删除），除版本戳外几乎全部是本地化。
+
+#### 本版变更（同步官方 161.0.1）
+
+- 采纳上游修复：`AdjustMetricsService` 改用 `accumulateSingleSample` 记录归因耗时，避开监听器在 Glean
+  初始化前运行导致的崩溃（bug 2090806）；`SummarizationFragment` 在惰性 view-model 工厂外层取出
+  `crashReporter`；Merino 清单与 `initial_experiments.json` 更新；CSP、zstd 与 CSS 打印测试等 Gecko 修复。
+- 85 个 `values-*/strings.xml` 冲突全部来自行尾差异（fork 为 CRLF、上游为 LF）。该增量不新增英文串，
+  因此每个冲突都裁决到 fork 内容；`values-zh-rCN` 保持 0 缺失、0 重复。
+- 该增量没有新增固定期限活动，活动策略无需删除任何内容。
+- 版本号随基线为 `161.0.1`，沿用官方 arm64-v8a `versionCode 2016199482`。
+
+#### 上游改动（用户可见）
+
+- 多语言翻译刷新，并新增 14 个本地化文件（含 `values-brh` 等新语种资源）。
+
+#### 承接 161.0-r2（标签页拖拽）
+
+- 修复「全部标签页」拖拽回弹：当组内成员在底层标签页顺序中不连续时，把普通标签页或整个组拖到该组
+  后面会落在组卡片与下一个可见项目之间，不再跳到靠后的组成员之后。
+
+#### 品牌与功能精简
+
+- 正式版 launcher、圆形图标、adaptive icon 与主题图标使用兔子品牌；新标签页左上角与关于页显示
+  「兔子 + Fenix」wordmark；Fenix Labs、关于页、主屏搜索小组件与 Custom Tab 的 “Powered by Fenix”
+  菜单项使用 Fenix 品牌；默认浏览器提示不显示 Mozilla 美术资源。
+- 界面与 Gecko 内置品牌资源中的产品名统一为 Fenix；上游来源与许可说明中必要的 Firefox、Mozilla、
+  GeckoView 名称保留。
+- 盾牌面板三种横幅状态仍为纯文本左对齐，不渲染上游狐狸插图；已防护状态的紫→橙渐变底板保留。
+- 密码、地址、信用卡与个人信息管理仍从 UI、Android 自动填充服务与默认同步数据范围中移除：
+  `BackgroundServices` 只同步历史、书签与标签页，账号设置页不恢复密码/信用卡/地址复选框；系统自动
+  填充提供方列表中仍不提供 Fenix，Play 商店评分与评论提示入口仍未恢复。
+
+#### 标签页与标签页组
+
+- 标签页托盘只保留卡片（网格）布局；浏览器工具栏下方的标签页条仍使用原地重排列表。
+- 展开群组保留完整功能集：群组作用域多选、复用全部标签页样式的选择工具栏与二级菜单、选择期间的系统
+  返回键消费、手动收起只折叠群组，以及始终可见的新建标签页动作。
+- 群组底部弹窗只有全高与收起两种状态；群组内标签页的移出群组、关闭后清空群组、撤销恢复到原群组三条
+  存储动作保留。
+- 群组页面产生的新标签默认留在当前群组，并提供「在标签页群组内打开」与「新建标签页组打开」长按菜单项；
+  拖拽落点以可见群组边界为准。
+
+#### 本地化
+
+- `values/strings.xml` 保留 fork 的 5 条本地串；85 个冲突 locale 保留 fork 措辞，其余 locale 采用上游
+  翻译；`values-zh-rCN` 0 缺失、0 重复。
+
+#### 发布与验证
+
+- 仅发布 `arm64-v8a` APK，使用官方 161.0.1 多语言 GeckoView，沿用官方 `versionCode 2016199482` 与上游
+  `versionName 161.0.1`；未进行本地 GeckoView 编译或打包。
+- `fenix:spotlessKotlinCheck`、`fenix:compileDebugKotlin` 与 arm64-v8a release 构建通过。
+- `fenix:testDebugUnitTest`：7288 项，271 失败、1806 跳过。失败全部是已记录的 Windows 环境限制：249 项 megazord/JNA 原生库缺失、11 项下载路径分隔符、5 项目录重命名、4 项 Robolectric SQLite，以及既有的 `markAsTriggered` 与 `PackageManager` 两项。
+- `docs/` 未改动，文档门禁沿用基线结果：`Failures: 0`、`Known Failures: 30`。
+- `CLOBBER` 仍为 2026-11-18 合并日，已有完整本地 Gecko 构建可复用。
+- APK：`Fenix-161.0.1-r1-arm64-v8a-release.apk`，大小 `133113639` 字节，SHA-256：
+  `AFF6997A4D35F6CEC46DC005FB8096477E35E5EC9DAA26272C2F55139A09D465`。
+
+### English
+
+Official upstream baseline: `FIREFOX-ANDROID_161_0_1_RELEASE` (`33d569888c77`). Upstream delta: 556 files,
+21280 insertions, 34304 deletions; apart from the version stamps it is almost entirely localization.
+
+#### This change (the 161.0.1 sync)
+
+- Adopted upstream fixes: `AdjustMetricsService` records attribution time with `accumulateSingleSample`
+  instead of the Glean timing API, which crashed when the listener ran before Glean initialization
+  (bug 2090806); `SummarizationFragment` captures the `crashReporter` outside the lazy view-model factory;
+  the Merino manifest and `initial_experiments.json` are refreshed; and the delta carries CSP, zstd, and CSS
+  print test fixes.
+- All 85 `values-*/strings.xml` conflicts came from line endings (the fork is CRLF, upstream is LF). The
+  delta adds no English string, so every conflict resolves to the fork's content, and `values-zh-rCN` keeps
+  0 missing and 0 duplicate names.
+- The delta adds no fixed-term activity, so the activity policy removes nothing.
+- The version is `161.0.1` and the upstream arm64-v8a `versionCode` is `2016199482`.
+
+#### Upstream changes (user-visible)
+
+- Translation refreshes and 14 new locale resource files, including new languages such as `values-brh`.
+
+#### Carried from 161.0-r2 (the tab drag fix)
+
+- Fixed drag-and-drop snapback in All Tabs. When a group's members are separated in the underlying tab
+  order, dropping a tab or an entire group after that group now places it between the group card and the
+  next visible item, not after a later group member.
+
+#### Branding and feature reductions
+
+- The launcher, round icon, adaptive icon, and themed icon use the rabbit branding; the new tab and the
+  About page show the rabbit plus Fenix wordmark; Fenix Labs, the About page, the home-screen search
+  widget, and the Custom Tab "Powered by Fenix" item use Fenix branding; the default-browser prompt shows
+  no Mozilla artwork.
+- The product name is Fenix throughout the UI and Gecko's built-in brand resources; Firefox, Mozilla, and
+  GeckoView names remain where upstream provenance and licensing require them.
+- The three shield panel banner states stay text-only and left-aligned instead of drawing upstream's fox
+  illustrations; the protected state keeps its purple-to-orange gradient plate.
+- Passwords, addresses, credit cards, and personal information stay out of the UI, the Android autofill
+  service, and the default sync scope: `BackgroundServices` syncs only history, bookmarks, and tabs, the
+  account settings screen restores no passwords/credit-card/address switches, Fenix is not offered as a
+  system autofill provider, and the Play Store rating and review prompt entry points stay removed.
+
+#### Tabs and tab groups
+
+- The tabs tray keeps only the grid layout; the browser tab strip keeps the in-place reorder list.
+- Expanded groups keep the full feature set: group-scoped multi-select, the selection toolbar and menu
+  reusing the all-tabs styling, Back consumed by the group while that toolbar is open, manual dismissal
+  collapsing only the group, and an always-visible new-tab action.
+- The group bottom sheet has exactly two states, and the storage actions for tabs removed from a group,
+  tabs closed from a group, and undo restoring tabs into their group are kept.
+- Tabs opened from a group page stay in that group, with the "open link in tab group" and "open link in
+  new tab group" menu items; drop positions anchor to the visible group edge.
+
+#### Localization
+
+- `values/strings.xml` keeps the fork's 5 local strings; the 85 conflicted locales keep the fork's wording
+  and the remaining locales take upstream's translations; `values-zh-rCN` has 0 missing and 0 duplicate
+  names.
+
+#### Release and validation
+
+- Only the `arm64-v8a` APK is published, using the official 161.0.1 multi-locale GeckoView with the
+  official `versionCode 2016199482` and upstream `versionName 161.0.1`; no local GeckoView was compiled or
+  packaged.
+- `fenix:spotlessKotlinCheck`, `fenix:compileDebugKotlin`, and the arm64-v8a release build pass.
+- `fenix:testDebugUnitTest`: 7288 tests, 271 failed, 1806 skipped. Every failure is a recorded Windows environment limitation: 249 megazord/JNA native-library failures, 11 download path separators, 5 directory renames, 4 Robolectric SQLite, and the known `markAsTriggered` and `PackageManager` cases.
+- No file under `docs/` changed, so the gate keeps the baseline result: `Failures: 0` with
+  `Known Failures: 30`.
+- `CLOBBER` is still the 2026-11-18 merge day, and the existing full local Gecko build is reused.
+- APK: `Fenix-161.0.1-r1-arm64-v8a-release.apk`, `133113639` bytes, SHA-256:
+  `AFF6997A4D35F6CEC46DC005FB8096477E35E5EC9DAA26272C2F55139A09D465`.
 ## 161.0-r2
 
 ### 中文

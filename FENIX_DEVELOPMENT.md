@@ -174,6 +174,25 @@ are kept in [FENIX_CHANGELOG.md](FENIX_CHANGELOG.md).
 
 ### Current validation state
 
+The 161.0.1-r1 release synchronizes the official 161.0.1 baseline on top of `161.0-r2`. The upstream
+delta spans 556 files and is almost entirely localization; 85 locale `values-*/strings.xml` files
+conflicted on line endings only, and the delta adds no English string, so each resolves to the fork. The
+candidate changes 559 files against its Fenix parent. No fixed-term activity is added, and no file under
+`docs/` changed, so the documentation gate keeps the 161.0 result (`Failures: 0` with `Known Failures: 30`).
+[FENIX_UPSTREAM_SYNC.md](FENIX_UPSTREAM_SYNC.md) records the merge and the release pins.
+
+Validation: `fenix:spotlessKotlinCheck`, `fenix:compileDebugKotlin`, and the arm64-v8a release build pass.
+`fenix:testDebugUnitTest` reports 7288 tests with 271 failures and 1806 skips, all in the Windows limitation
+categories below: 249 megazord/JNA, 11 download path separators, 5 directory rename, 4 Robolectric SQLite,
+and the known `markAsTriggered` and `PackageManager` cases. `CLOBBER` is unchanged at the 2026-11-18 merge
+day, so the existing full local Gecko build is reused.
+
+The arm64-v8a release uses the pinned official 161.0.1 GeckoView package through `-UseUpstreamGecko` and the
+exact official versionCode `2016199482`; no local GeckoView build is permitted because no Fenix-authored
+Gecko, C++, Rust, or Gecko locale source changed. The signed APK
+`Fenix-161.0.1-r1-arm64-v8a-release.apk` (133113639 bytes, SHA-256
+`AFF6997A4D35F6CEC46DC005FB8096477E35E5EC9DAA26272C2F55139A09D465`) supersedes
+`Fenix-161.0-r2-arm64-v8a-release.apk`.
 The 161.0-r2 release fixes drops immediately after a group in All Tabs. The tray places the group at
 its first member, so a drop must follow its first contiguous run, not a later separated member.
 All 60 `feature-tabdata-coordinator` unit tests passed, including moving a tab and a whole group to

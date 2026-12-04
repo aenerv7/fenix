@@ -852,6 +852,37 @@ missing `CLOBBER` acknowledgement and empties `dist/bin`, which leaves `:machSta
 debug and unit-test tasks can run again. That build was completed for validation, and `fenix:assembleDebug`
 and `fenix:testDebugUnitTest` then ran against it; the release APK does not use it.
 
+## Firefox Android 161.0.1 synchronization
+
+The 161.0.1 update was prepared from the official `FIREFOX-ANDROID_161_0_1_RELEASE` tag (`33d569888c77`)
+on the candidate branch `sync/firefox-android-161.0.1`, starting from the 161.0-r2 tree. The upstream
+delta spans 556 files (14 added, 542 modified; 21280 insertions, 34304 deletions). Apart from the version
+stamps it is localization, translation updates for 14 new locale files, the Merino manifest, the
+`initial_experiments.json` dump, CSP and zstd fixes, and CSS print tests.
+
+`git apply --3way` rejected the delta, so the tree came from `git merge-tree --write-tree` with the 161.0
+tag as the merge base. 85 paths conflicted and all of them are `values-*/strings.xml` locale files: the
+fork's copies are CRLF while upstream's are LF, so every line differs on both sides. Each conflicted file
+was merged from line-ending-normalized copies with `git merge-file`; 66 kept hunks, and every hunk is a
+re-translation of a string the fork already carries. The delta changes no English string in
+`values/strings.xml`, so all 85 resolve to the fork and no locale needs new translations.
+`values-zh-rCN` still has no missing name against `values/strings.xml` and no duplicate name.
+
+The Fenix-side code changes apply cleanly on top of the fork's behaviour: `AdjustMetricsService` records
+attribution time with `accumulateSingleSample` instead of the Glean timing API, which crashed when the
+listener ran before Glean initialization (bug 2090806), and `SummarizationFragment` captures the
+`crashReporter` before the lazy view-model factory instead of reading it from inside the error callback.
+
+The delta adds no campaign, tournament, or other fixed-term activity, so the activity-removal policy had
+nothing to remove. `CLOBBER` is unchanged at the 2026-11-18 merge day and no file under `docs/` changed, so
+the documentation gate keeps the 161.0 result.
+
+The release uses the pinned official 161.0.1 arm64-v8a GeckoView package recorded in
+`FENIX_UPSTREAM_GECKOVIEW.json`; local GeckoView compilation remains prohibited because no Fenix-authored
+Gecko, C++, Rust, or Gecko locale source changed. The exact official arm64-v8a versionCode is `2016199482`,
+and the official APK SHA-256 is
+`C4571CBB071D161E493932139821D09348962236023024EB796EA59B4EDC9C72`.
+
 ## Source-to-binary traceability
 
 If APKs are distributed, record their SHA-256 hashes and the exact Fenix tag in release notes. The
