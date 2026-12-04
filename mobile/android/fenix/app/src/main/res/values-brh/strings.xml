@@ -19,8 +19,6 @@
   <string name="content_description_menu">پین اپشن</string>
   <!-- Content description (not visible, for screen readers etc.): "Private Browsing" menu button. -->
   <string name="content_description_private_browsing">ڈکوئ ویبگشت</string>
-  <!-- Content description (not visible, for screen readers etc.): "Normal Browsing" menu button. -->
-  <string name="content_description_normal_browsing">عام ویبگشت</string>
   <!-- Placeholder text shown in the search bar before a user enters text for the default engine -->
   <string name="search_hint">پٹ یا ویب ڈس اس لکهبو</string>
   <!-- Shorter placeholder text shown in the search bar when an additional action (voice search) is rendered alongside the hint. -->
@@ -93,6 +91,8 @@
   <string name="camera_permissions_needed_negative_button_text">خلاس</string>
   <!-- Text for the negative action button to dismiss the Close Tabs Banner. -->
   <string name="tab_tray_close_tabs_banner_negative_button_text">خلاس</string>
+  <!-- Text for the banner message to tell users about our inactive tabs feature. -->
+  <string name="tab_tray_inactive_onboarding_message">ٹیباک ہراتے نم اِرا ہفتہ ان ہرتنورے، داڑے سرفنگرہ.</string>
   <!-- Text for title for the auto-close dialog of the inactive tabs. -->
   <string name="tab_tray_inactive_auto_close_title">تو اسہ انپد تینٹ بند مرے؟</string>
   <!-- Content description for close button in the auto-close dialog of the inactive tabs. -->
@@ -163,6 +163,14 @@
     %1$s is the name of the extension (for example: ClearURLs).
   -->
   <string name="browser_menu_extension_plus_icon_content_description_2">%1$s اے شاغ</string>
+  <!-- Browser menu button that opens AMO in a tab -->
+  <string name="browser_menu_discover_more_extensions">پین بھلنی ہربو</string>
+  <!-- Browser menu description that is shown when one or more extensions are disabled due to extension errors -->
+  <string name="browser_menu_extensions_disabled_description">عارضی نالائخ مرروک</string>
+  <!-- The description of the browser menu appears when the user hasn't installed any extensions. -->
+  <string name="browser_menu_no_extensions_installed_description">ہچو بھلنی اس لائخ اف</string>
+  <!-- The description of the browser menu appears when the user hasn't installed any extensions and there are recommended extensions. -->
+  <string name="browser_menu_try_a_recommended_extension_description">تجویز مروکو بھلنی اس ہربو</string>
   <!-- Browser menu button that opens account settings -->
   <string name="browser_menu_account_settings">اکاونٹ ناباروٹ</string>
   <!-- Browser menu button that opens the settings menu -->
@@ -190,12 +198,19 @@
     %1$s is the name of the app (for example "Firefox").
   -->
   <string name="browser_menu_open_in_fenix">%1$s ٹی ملبو</string>
+  <!--
+    Browser menu text shown in custom tabs to indicate this is a Fenix tab
+    %1$s is the name of the app (for example "Firefox").
+  -->
+  <string name="browser_menu_powered_by2">مون اتوک %1$s ان</string>
   <!-- Browser menu button to put the current page in reader mode -->
   <string name="browser_menu_read">خواننگ دروشم</string>
   <!-- Browser menu button content description to close reader mode and return the user to the regular browser -->
   <string name="browser_menu_read_close">خواننگ دروشم اے بند کبو</string>
   <!-- Browser menu button to open the current page in an external app -->
   <string name="browser_menu_open_app_link">ایپ ٹی مل</string>
+  <!-- Browser menu button to show reader view appearance controls e.g. the used font type and size -->
+  <string name="browser_menu_customize_reader_view_2">خواننگ نا دروشم ٹی ترمیم کبو</string>
   <!-- Browser menu label to sign in to sync on the device using Mozilla accounts -->
   <string name="browser_menu_sign_in">سائن ان</string>
   <!-- Browser menu label that creates a private tab -->
@@ -225,16 +240,31 @@
     %1$s is the name of the app (for example "Firefox").
   -->
   <string name="browser_menu_delete_browsing_data_on_quit">%1$s اے بند کبو</string>
+  <!--
+    Content description for a banner within the menu which prompt the user to make this app their default browser.
+    %1$s is the name of the app (for example "Firefox").
+  -->
+  <string name="browser_menu_default_banner_title">دا %1$s اے تینا اصل جوڑ کبو</string>
   <!-- Label text within the set as default banner -->
   <string name="browser_menu_default_banner_subtitle_2">تیز، خاص و نم کن جوڑ اے.</string>
   <!-- Content description (not visible, for screen readers etc.) for recommended extensions in main menu -->
   <string name="browser_menu_recommended_extensions_content_description">پین معلومات</string>
+  <!--
+    Extensions management fragment
+
+    Text displayed when there are no extensions to be shown
+  -->
+  <string name="extensions_management_no_extensions">دانگ ہچو بھلنی اف</string>
   <!--
     Browser Toolbar
 
     Content description for the translate page toolbar button that opens the translations dialog when no translation has occurred.
   -->
   <string name="browser_toolbar_translate">صفحہ اے مٹ کبو</string>
+  <!-- Accessibility description for the toolbar button displayed when the page the user is on has a video that can be opened in a picture-in-picture window -->
+  <string name="browser_toolbar_picture_in_picture">تصویر-ٹی-تصویر</string>
+  <!-- Accessibility description for the toolbar button displayed while the current page's video is playing in a picture-in-picture window. Tapping the button closes that window. -->
+  <string name="browser_toolbar_picture_in_picture_close">تصویر-ٹی-تصویر اے بند کبو</string>
   <!-- CFR description for the browser toolbar describing the "Shake to summarize feature" -->
   <string name="browser_toolbar_summarize_cfr_description">دا صفحہ اے سیکنڈ اتے ٹی گونڈ کننگ کن ڈیوائس اے سرفبو. ⚡️</string>
   <!--
@@ -245,6 +275,8 @@
     %2$s is the name of the language which the page was translated to. (For example: French)
   -->
   <string name="translation_toolbar_translated_from_and_to" tools:ignore="UnusedResources">%1$s ان %2$s ٹی مٹ مس</string>
+  <!-- Content description for the translate toolbar action that closes the translations toolbar. -->
+  <string name="translation_toolbar_close_action">کلہو خلاس کبو</string>
   <!--
     Page summaries
 
@@ -253,6 +285,8 @@
   <string name="preferences_page_summaries">پنہ غاتا گونڈیک</string>
   <!-- Link text for learning more about AI controls -->
   <string name="ai_controls_learn_more">پین ہیل کبو</string>
+  <!-- Description for the block AI enhancements toggle. %s is the name of the app (for example "Firefox"). -->
+  <string name="ai_controls_block_ai_description">توننگ نا مطلب اے کہ نم %s ٹی پوسکنا یا داسکان نا AI نا بہتری تے، یا اوفتا بابت پاپ اپ اتے خنپرے.</string>
   <!-- Title for the translations AI feature toggle -->
   <string name="ai_controls_translations_title">مٹ اک</string>
   <!-- Title for the voice search AI feature toggle -->
@@ -300,6 +334,8 @@
   <string name="onboarding_preferences_dialog_title" tools:ignore="BrandUsage">Firefox اے بہتر کننگ کن نن تون کمک کبو</string>
   <!-- Title for the crash reporting option in the privacy preferences dialog shown during onboarding. -->
   <string name="onboarding_preferences_dialog_crash_reporting_title">تینٹ پننگ نا رپورٹ اتے رائ کے</string>
+  <!-- Description for the crash reporting option in the privacy preferences dialog shown during onboarding. -->
+  <string name="onboarding_preferences_dialog_crash_reporting_description">پننگ نا رپورٹ اک ننے ویبگشت کروک نا ویل اتا تشخیص و جوان کننگ کن الرہ. رپورٹ اتیٹی ذاتی یا حساس ڈیٹا مننگ کیک.</string>
   <!-- Learn more link for the crash reporting option in the privacy preferences dialog shown during onboarding. -->
   <string name="onboarding_preferences_dialog_crash_reporting_learn_more_2">پین ہیل کبو</string>
   <!-- Title for the startup crash page. %s is the name of the app (for example "Firefox") -->
@@ -326,6 +362,8 @@
   <string name="onboarding_marketing_positive_button_1" tools:ignore="UnusedResources">منبو و ویبگشت شروع کبو</string>
   <!-- "Continue" onboarding button. -->
   <string name="nova_onboarding_continue_button">برجا</string>
+  <!-- "Continue browsing" onboarding button. -->
+  <string name="nova_onboarding_continue_browsing_button" tools:ignore="UnusedResources">ویبگشت ٹی برجا</string>
   <!-- "Not now" onboarding button. -->
   <string name="nova_onboarding_negative_button">داسہ نہ</string>
   <!-- Terms of use (ToU) onboarding title. -->
@@ -344,14 +382,37 @@
   <string name="nova_onboarding_theme_selection_dark_label" tools:ignore="UnusedResources">تہار</string>
   <!-- Marketing onboarding body link text. -->
   <string name="nova_onboarding_marketing_body_link_text_1">پین ہیل کبو</string>
+  <!-- Marketing onboarding primary button text. 'Firefox' is intentionally hardcoded. -->
+  <string name="nova_onboarding_marketing_primary_button_text" tools:ignore="BrandUsage,UnusedResources">Firefox اے کمک کبو</string>
   <!-- Marketing onboarding primary button text. -->
   <string name="nova_onboarding_marketing_primary_button_text_3">جی آؤ</string>
   <!-- Marketing onboarding secondary button text. -->
   <string name="nova_onboarding_marketing_secondary_button_text" tools:ignore="UnusedResources">آ خا منت واری</string>
   <!-- Marketing onboarding secondary button text. -->
   <string name="nova_onboarding_marketing_secondary_button_text_2">اخہ</string>
+  <!-- Notifications onboarding subtitle. 'Firefox' is intentionally hardcoded. -->
+  <string name="nova_onboarding_notifications_subtitle" tools:ignore="BrandUsage,UnusedResources">Firefox نا پوسکنا رازداری نا خاصیت اتے ہربو تاکہ نم ہمیشہ تیائبو کہ امر محفوظ سلیرے.</string>
   <!-- Notifications onboarding button. -->
   <string name="nova_onboarding_notifications_button">اعلاناتےملبو</string>
+  <plurals name="nova_onboarding_customize_prompt_body" tools:ignore="UnusedResources">
+    <!--
+      Customize prompt onboarding body.
+      %1$s is replaced by the product name (for example "Firefox"),
+      %2$,d is replaced by the number of trackers blocked. The comma represents the thousand
+      separator (e.g. 1,000 in English), and it will automatically use the correct character
+      for your locale (don't change or remove it).
+    -->
+    <item quantity="one">نما ویبگشت ٹی %1$s %2$,d ٹریکر اس تورے.</item>
+    <item quantity="other">نما ویبگشت ٹی %1$s %2$,d ٹریکر تورے.</item>
+  </plurals>
+  <!-- App icon onboarding title. -->
+  <string name="nova_onboarding_app_icon_prompt_title" tools:ignore="UnusedResources">ایپ کن تینا نشان اس گچین کبو</string>
+  <!--
+    Widget Picker
+
+    Widget description for widget picker screen
+  -->
+  <string name="widget_picket_description">زو نا پٹنگ اس کبو</string>
   <!--
     Search Widget
 
@@ -379,6 +440,12 @@
   <string name="preferences_search">پٹبو</string>
   <!-- Preference for settings related to Search engines -->
   <string name="preferences_search_engines">پٹ و پول نا اینجناک</string>
+  <!-- Settings item that adds the Firefox search widget to the device's home screen (tapping it opens the confirmation dialogue) -->
+  <string name="preferences_search_widget_in_home_screen">پٹنگ نا ویجٹ اے ہوم اسکرین ٹی شاغبو</string>
+  <!-- Settings item to add a search widget on the device's homescreen. -->
+  <string name="preferences_add_search_widget_from_settings">ہوم اسکرین نا ویجٹ</string>
+  <!-- Preference link to rating Fenix on the Play Store -->
+  <string name="preferences_rate">استار ایتبو Google Play ٹی</string>
   <!--
     Preference linking to about page for Fenix
     %1$s is the name of the app (for example "Firefox").
@@ -388,10 +455,20 @@
   <string name="preferences_https_only_off">بند</string>
   <!-- Text displayed that links to website containing documentation about "HTTPS-Only" mode -->
   <string name="preferences_http_only_learn_more">پین ہیل کبو</string>
+  <!-- Message shown in the error page for when trying to access a http website while https only mode is enabled. The message has two paragraphs. This is the first. -->
+  <string name="errorpage_httpsonly_message_title">زیات امکان اے کہ ویبڈس HTTPS اے سپورٹ کپک.</string>
+  <!-- Message shown in the error page for when trying to access a http website while https only mode is enabled. The message has two paragraphs. This is the second. -->
+  <string name="errorpage_httpsonly_message_summary">ولے دا ہم ممکن اے کہ جلہو کروک اس دا ٹی شامل مرے. اگہ نم ویبڈس برجا کیرے، تو ہچو حساس معلومات اس لکھپبو. اگہ نم برجا کیرے، تو HTTPS-Only موڈ دا ویبڈس کن عارضی طور ٹی بند مریک.</string>
+  <!-- Preference to override the Sync token server -->
+  <string name="preferences_override_sync_tokenserver">تینا ہمگام سرور</string>
   <!-- Preference category for account information -->
   <string name="preferences_category_account">اکاؤنٹ</string>
+  <!-- Preference category for sync controls. Sync can be translated, it's just short for ”Synchronization” in English. -->
+  <string name="preferences_category_sync_controls">ہمگام</string>
   <!-- Preference for changing where the AddressBar is positioned -->
   <string name="preferences_toolbar_2">ڈس بار نا جاگہ</string>
+  <!-- Preference for changing toolbar layout -->
+  <string name="preferences_toolbar_layout">ٹول بار نا ترتیب</string>
   <!-- Preference for changing default theme to dark or light mode -->
   <string name="preferences_theme">تیم</string>
   <!-- Preference for customizing the home screen -->
@@ -402,8 +479,26 @@
   <string name="preferences_translations">مٹ اک</string>
   <!-- Preference for data collection -->
   <string name="preferences_data_collection">ڈیٹا مچی</string>
+  <!-- Preference title for switch preference to show search suggestions -->
+  <string name="preferences_show_search_suggestions">پٹنگ نا سلہ سوجاک نشان ایتنگر</string>
+  <!-- Preference title for switch preference to show voice search button -->
+  <string name="preferences_show_voice_search">توار تون پٹنگ نشان ایتنگے</string>
+  <!-- Preference title for switch preference to show search suggestions also in private mode -->
+  <string name="preferences_show_search_suggestions_in_private">ڈکوئ سیشن اتیٹی نشان ایتنگے</string>
+  <!-- Preference title for switch preference to show trending search suggestions -->
+  <string name="preferences_show_trending_search_suggestions">مشہور تجویزاک نشان ایتنگر</string>
+  <!-- Preference title for switch preference to show recent search suggestions -->
+  <string name="preferences_show_recent_search_suggestions">زوتیاٹ نا پٹنگاک نشان ایتنگر</string>
+  <!-- Preference title for switch preference to show a clipboard suggestion when searching -->
+  <string name="preferences_show_clipboard_suggestions">کلپ بورڈ نا تجویزاک نشان ایتنگر</string>
   <!-- Preference title for switch preference to suggest bookmarks when searching -->
   <string name="preferences_search_bookmarks">نشانی تیئٹ پٹ</string>
+  <!-- Preference title for switch preference to suggest synced tabs when searching -->
+  <string name="preferences_search_synced_tabs">ہمگام ٹیباتیٹی پٹبو</string>
+  <!-- Preference for account settings -->
+  <string name="preferences_account_settings">اکاونٹ سیٹنگاک</string>
+  <!-- Preference for account and sync settings -->
+  <string name="preferences_account_and_sync_settings">اکاونٹ و ہمگام</string>
   <!-- Preference for link sharing -->
   <string name="preferences_link_sharing">لنک بشخنگ</string>
   <!-- Snackbar message shown when user shares a link -->
@@ -416,6 +511,15 @@
   <string name="preferences_open_links_in_apps_never">ہچ</string>
   <!-- Preference label for choosing whether links open in the YouTube app -->
   <string name="preferences_open_links_in_youtube">لنک اتے YouTube ایپ ٹی ملبو</string>
+  <!-- Preference title for downloads default location. -->
+  <string name="preferences_downloads_default_location_title">اصل ڈاونلوڈاتا ڈس</string>
+  <!--
+    Message shown as the summary of the download location preference when the
+    app has lost the permission to access a previously selected custom folder.
+  -->
+  <string name="preference_downloads_folder_permission_lost" tools:ignore="UnusedResources">نمے دا فولڈر اے استعمال کننگ نا اجازت اف. پین اس گچین کننگ کن ہربو.</string>
+  <!-- Message shown when no app is available to let the user pick a download folder. -->
+  <string name="preferences_downloads_no_folder_picker_available">دا ڈیوائس ٹی فولڈر گچین کروک ملنگ متو۔</string>
   <!-- Preference for extensions -->
   <string name="preferences_extensions">ودنگاک</string>
   <!-- Preference for notifications -->
@@ -424,14 +528,32 @@
   <string name="notifications_allowed_summary">اجازت ارے</string>
   <!-- Summary for notification preference indicating notifications are not allowed -->
   <string name="notifications_not_allowed_summary">اجازت اف</string>
+  <!-- Summary for local network access preference indicating access is allowed -->
+  <string name="local_network_access_allowed_summary">اجازت ارے</string>
+  <!-- Summary for local network access preference indicating access is not allowed -->
+  <string name="local_network_access_not_allowed_summary">اجازت اف</string>
   <!--
     Add-on Permissions
 
     The title of the origin permission option allowing a user to enable the extension to run on all sites
   -->
   <string name="addons_permissions_allow_for_all_sites">کل سائٹ اتئے اجازت ایت</string>
+  <!-- Button caption to abort the add-on collection configuration -->
+  <string name="customize_addon_collection_cancel">کینسل</string>
   <!-- Hint displayed on input field for custom collection name -->
   <string name="customize_addon_collection_hint">مچی نا پن</string>
+  <!-- Primary button on confirmation dialog. Tapping it uninstalls the selected extension. -->
+  <string name="addon_remove_dialog_confirm">مٹائفبو</string>
+  <!-- Secondary button on confirmation dialog. Tapping cancels the process of uninstalling the extension and closes the dialog window. -->
+  <string name="addon_remove_dialog_cancel">کینسل</string>
+  <!--
+    Customize Home
+
+    Title for the customize home screen section with privacy report.
+  -->
+  <string name="customize_toggle_privacy_report">رازداری نا رپورٹ</string>
+  <!-- Title for a customize home screen section. Continue is a section that displays the most recent browser tab, so users can continue browsing where they left off. -->
+  <string name="customize_toggle_continue">برجا</string>
   <!-- Title for the customize home screen section with bookmarks. -->
   <string name="customize_toggle_bookmarks">بک مارکاک</string>
   <!--
@@ -439,8 +561,22 @@
     a section where users see a list of tabs that they have visited in the past few days
   -->
   <string name="customize_toggle_recently_visited">زوتیاٹ ہروک</string>
+  <!-- Title for the customize home screen section with Pocket. -->
+  <string name="customize_toggle_pocket_3">قصہ غاک</string>
+  <!-- Title for the opening wallpaper settings screen -->
+  <string name="customize_wallpapers">وال پیپراک</string>
+  <!-- Title for the customize home screen section with sponsored shortcuts. -->
+  <string name="customize_toggle_contile">سرپرستی والا شارٹ کٹ اک</string>
+  <!-- Snackbar message for when wallpaper couldn't be downloaded -->
+  <string name="wallpaper_download_error_snackbar_message">وال پیپر ڈاونلوڈ کننگ متو</string>
   <!-- Text displayed that links to website containing documentation about the "Limited Edition" wallpapers. -->
   <string name="wallpaper_learn_more">پین ہیل کبو</string>
+  <!--
+    Icon picker
+
+    Title for the "Default" alternative app icon variant in the icon picker screen.
+  -->
+  <string name="alternative_app_icon_option_default">اصل</string>
   <!-- Title for the "Light" alternative app icon variant in the icon picker screen. -->
   <!-- Title for the "Dark" alternative app icon variant in the icon picker screen. -->
   <string name="alternative_app_icon_option_dark">تہار</string>
@@ -458,6 +594,30 @@
   <string name="restart_warning_dialog_button_positive_2">نشان اے بدل کبو</string>
   <!-- Dialog button text for cancelling app icon change -->
   <string name="restart_warning_dialog_button_negative">کینسل</string>
+  <!-- Error message snackbar shown after the user tried to apply the new icon but the Android OS threw an error while updating existing app shortcuts (e.g. private mode shortcut) -->
+  <string name="shortcuts_update_error">ایپ نا نشان اے اپڈیٹ کننگ ناکام مس. موجود شارٹ کٹ اتے کشبو و پدا واراس خلبو.</string>
+  <!--
+    This is a message shown to the user when too many errors have occurred with the extensions process and they have been disabled.
+    The user can decide if they would like to continue trying to start extensions or if they'd rather continue without them.
+    %1$s is the name of the app (for example "Firefox").
+  -->
+  <string name="extension_process_crash_dialog_message">اسہ یا زیات ودنگاک کاریم کننگ الار، و نما سسٹم اے ناپائدار کریر. %1$s ودنگ(اتے) پدا ملنگ نا کوشست کننگ ٹی ناکام مس.\n\nنما دا سیشن ٹی ودنگاک پدا ملنگپرور.\n\nودنگ اتے کشنگ یا نالائخ کننگ دا ویل اے جوڑ کننگ کرو.</string>
+  <!--
+    Account Preferences
+
+    Preference for managing your account via accounts.firefox.com
+  -->
+  <string name="preferences_manage_account">اکاونٹ اے نظم کبو</string>
+  <!-- Summary of the preference for managing your account via accounts.firefox.com. -->
+  <string name="preferences_manage_account_summary">تینا کلیت لوز اے بدل کبو، ڈیٹا مچ کننگ اے نظم کبو، یا تینا اکاونٹ اے مٹائفبو</string>
+  <!-- Preference for triggering sync -->
+  <string name="preferences_sync_now">داسہ ہمگام</string>
+  <!-- Preference category for sync -->
+  <string name="preferences_sync_category">گچین کبو کہ انت ہمگام مرے</string>
+  <!-- Preference title for the toggle that allows user to turn sync on or off for the device they are on -->
+  <string name="preferences_enable_sync_title">دا ڈیوائس اے ہمگام کبو</string>
+  <!-- Preference summary for the toggle that turns sync on or off for the device, shown when sync is on. -->
+  <string name="preferences_enable_sync_summary_sync_enabled">نما ڈیٹا نا بیک اپ مسنے و ہمگام ڈیوائس اتیا موجود اے.</string>
   <!-- Preference for syncing history -->
   <string name="preferences_sync_history">تاریخچہ</string>
   <!-- Preference for syncing bookmarks -->
@@ -466,10 +626,22 @@
   <string name="preferences_sync_logins_2">کلیت لوزاک</string>
   <!-- Preference for syncing tabs -->
   <string name="preferences_sync_tabs_2">ملوکا ٹیبآک</string>
+  <!-- Preference for signing out -->
+  <string name="preferences_sign_out">سائن اوٹ</string>
   <!-- Preference displays and allows changing current FxA device name -->
   <string name="preferences_sync_device_name">ڈیوائس نا پن</string>
   <!-- Preference category for Device name -->
   <string name="preferences_device_name_category">ڈیوائس نا پن</string>
+  <!-- Label indicating that sync is in progress -->
+  <string name="sync_syncing_in_progress">ہمگام مرسہ اے…</string>
+  <!-- Label summary indicating that sync failed. %s is the date stamp showing last time it succeeded. -->
+  <string name="sync_failed_summary">ہمگام ناکام مس۔ گڈیکو سرسہبی: %s</string>
+  <!-- Label summary showing never synced -->
+  <string name="sync_failed_never_synced_summary">ہمگام ناکام مس. گڈیکو ہمگام: ہچ</string>
+  <!-- Label summary the date we last synced. %s is date stamp showing last time sync was completed. -->
+  <string name="sync_last_synced_summary">گڈیکو ہمگام: %s</string>
+  <!-- Label summary showing never synced -->
+  <string name="sync_never_synced_summary">گڈیکو ہمگام: ہچ</string>
   <!--
     Text for displaying the default device name.
     %1$s is the name of the app (for example "Firefox"). %2$s is the device manufacturer name
@@ -478,8 +650,28 @@
   <string name="default_device_name_2">%2$s%3$s اٹے %1$s</string>
   <!-- Preference for syncing payment methods -->
   <string name="preferences_sync_credit_cards_2">پیسہ تننگ نا وڈاک</string>
+  <!-- Preference for syncing addresses -->
+  <string name="preferences_sync_address">ڈس اک</string>
+  <!--
+    Send Tab
+
+    Name of the "receive tabs" notification channel. Displayed in the "App notifications" system settings for the app
+  -->
+  <string name="fxa_received_tab_channel_name">رسینگوک ٹیباک</string>
+  <!-- The body for these is the URL of the tab received -->
+  <string name="fxa_tab_received_notification_name">ٹیب رسینگا</string>
+  <!-- %s is the device name -->
+  <string name="fxa_tab_received_from_notification_name">%s ان ٹیب</string>
   <!-- The body for a "closed synced tabs" notification. -->
   <string name="fxa_tabs_closed_text">ہر زوتیاٹ بندمروک ٹیب اتے</string>
+  <!--
+    Advanced Preferences
+
+    Preference for tracking protection exceptions
+  -->
+  <string name="preferences_tracking_protection_exceptions">استثنا غاک</string>
+  <!-- Text displayed when there are no exceptions, with learn more link that brings users to a tracking protection SUMO page -->
+  <string name="exceptions_empty_message_learn_more_link">پین ہیل کبو</string>
   <!-- Title for the crash reporting option in the privacy preferences dialog shown during onboarding. -->
   <string name="crash_reporting_snack_bar_message">رپرٹ رائ \u0020مس</string>
   <!--
@@ -488,6 +680,20 @@
     Header of the Sign in preference view
   -->
   <string name="preferences_sign_in">سائن ان</string>
+  <!--
+    Settings sign-in promo card
+
+    Sign-in promo card: Title inviting the user to sign in
+  -->
+  <string name="sign_in_promo_title">سائن ان</string>
+  <!-- Sign-in promo card: Body of the card listing what signing in allows the user to do -->
+  <string name="sign_in_promo_description">ٹیباک، نشانیک، کلیت لوزاک، و پین ہمگام کننگ شروع کبو.</string>
+  <!--
+    Pairing Feature strings
+
+    Instructions on how to access pairing
+  -->
+  <string name="pair_instructions_2"><![CDATA[دا <b>firefox.com/pair</b> اے نشان ایتنگوکا QR کوڈ اے اسکین کبو]]></string>
   <!--
     Toolbar Preferences
 
@@ -498,10 +704,26 @@
   <string name="preference_bottom_toolbar">شیف</string>
   <!-- Preference for using simple toolbar -->
   <string name="preference_simple_toolbar">سادہ</string>
+  <!-- Preference for showing the homepage search bar in the middle of the homepage -->
+  <string name="preference_homepage_search_location_middle">نیام</string>
+  <!-- Preference for showing the homepage search bar at the top of the homepage (combined with the address bar, already displayed at the top) -->
+  <string name="preference_homepage_search_location_top">برز</string>
+  <!-- Share shortcut in toolbar customization -->
+  <string name="toolbar_customize_shortcut_share">بشخبو</string>
   <!-- Add bookmark shortcut in toolbar customization -->
   <string name="toolbar_customize_shortcut_add_bookmark">نشانی اس شاغبو</string>
+  <!-- Translate shortcut in toolbar customization. "Translate" is a verb -->
+  <string name="toolbar_customize_shortcut_translate">مٹ کبو</string>
   <!-- Homepage shortcut in toolbar customization -->
   <string name="toolbar_customize_shortcut_homepage">مون پنہ</string>
+  <!-- Back shortcut in toolbar customization -->
+  <string name="toolbar_customize_shortcut_back">پدی</string>
+  <!--
+    App icon Preferences
+
+    Title for the preference that lets the user pick a new app icon
+  -->
+  <string name="preference_select_app_icon_title">ایپ نا نشان گچین کبو</string>
   <!--
     Theme Preferences
 
@@ -538,10 +760,17 @@
   <string name="library_desktop_bookmarks_unfiled">ایلو بکمارکاک</string>
   <!-- Option in Library to open History page -->
   <string name="library_history">تاریخچہ</string>
+  <!-- Content description (not visible, for screen readers etc.) for the check mark that replaces a site's icon in History and Recently closed tabs when the item is selected -->
+  <string name="library_item_selected_content_description">گچین مروک</string>
   <!-- Settings Page Title -->
   <string name="settings_title">سیٹنگاک</string>
   <!-- Content description (not visible, for screen readers etc.): "Close button for library settings" -->
   <string name="content_description_close_button">بند</string>
+  <!--
+    Message to warn users that a large number of tabs will be opened
+    %s will be replaced by app name.
+  -->
+  <string name="open_all_warning_message">داخس ٹیب ملنگ ان صفحہ غاتا لوڈ مننگ اسکان %s سست کننگ کیک. پکا ارے کہ برجا کننگ خوارے؟</string>
   <!-- Dialog button text for canceling open all tabs -->
   <string name="open_all_warning_cancel">کینسل</string>
   <!-- Option in library to open Recently Closed Tabs page -->
@@ -556,12 +785,16 @@
     %d is a placeholder for the number of tabs selected.
   -->
   <string name="recently_closed_tab">%d ٹیب</string>
+  <!-- Recently closed tabs screen message when there are no recently closed tabs -->
+  <string name="recently_closed_empty_message">داڑے ہچو زوتیاٹ بندکروک ٹیب اف</string>
   <!--
     Tab Management
 
     Title of preference for tabs management
   -->
   <string name="preferences_tabs">ٹیب آک</string>
+  <!-- Title of preference that allows a user to specify the tab layout -->
+  <string name="preferences_tab_layout">ٹیب نا ترتیب</string>
   <!-- Option for a list tab view -->
   <string name="tab_view_list">قطار</string>
   <!-- Option for a grid tab view -->
@@ -576,16 +809,71 @@
   <string name="close_tabs_after_one_week">ہفتہ اسے انپد</string>
   <!-- Option for auto closing tabs that will auto close tabs after one month -->
   <string name="close_tabs_after_one_month">تو اسے انپد</string>
+  <!-- Title of preference that allows a user to specify the auto-close settings for open tabs -->
+  <string name="preference_auto_close_tabs" tools:ignore="UnusedResources">ملوکا ٹیباک تینٹ بند مریر</string>
+  <!-- Content description (not visible, for screen readers etc.): Close tab button -->
+  <string name="tab_manager_close_tabs">بند</string>
+  <!--
+    Opening screen
+
+    Title of a preference that allows a user to choose what screen to show after opening the app
+  -->
+  <string name="preferences_opening_screen">ملنگ نا اسکرین</string>
   <!-- Option for always opening the homepage when re-opening the app -->
   <string name="opening_screen_homepage">مون نا پنہ</string>
   <!-- Option for always opening the user's last-open tab when re-opening the app -->
   <string name="opening_screen_last_tab">گڈیکو ٹیب</string>
+  <!-- Option for always opening the homepage when re-opening the app after four hours of inactivity -->
+  <string name="opening_screen_after_four_hours_of_inactivity">چار گھنٹہ نا بیکاری انپد مون پنہ</string>
+  <!-- Summary for tabs preference when auto closing tabs setting is set to auto close tabs after one day -->
+  <string name="close_tabs_after_one_day_summary">دے اسے انپد بند مریر</string>
+  <!-- Summary for tabs preference when auto closing tabs setting is set to auto close tabs after one week -->
+  <string name="close_tabs_after_one_week_summary">ہفتہ اسے انپد بند مریر</string>
+  <!-- Summary for tabs preference when auto closing tabs setting is set to auto close tabs after one month -->
+  <string name="close_tabs_after_one_month_summary">تو اسے انپد بند مریر</string>
+  <!-- Summary for homepage preference indicating opening the homepage when re-opening the app after four hours of inactivity -->
+  <string name="opening_screen_after_four_hours_of_inactivity_summary">چار گھنٹہ انپد مون منہ غئے ملنگک</string>
+  <!-- Title of the preference that allows a user to enable or disable the inactive tabs feature -->
+  <string name="preferences_inactive_tabs_toggle_title">بےکار ٹیباک</string>
+  <!-- Summary of the preference that allows a user to enable or disable the inactive tabs feature. -->
+  <string name="preferences_inactive_tabs_title">ٹیباک ہراتے نم اِرا ہفتہ ان ہرتنورے، بےکار بشخ اٹی سرفنگرہ.</string>
+  <!-- Title of the preference that allows a user to enable or disable the tab groups feature -->
+  <string name="preferences_tab_groups_title">ٹیب مچیک</string>
+  <!-- Summary of the preference that allows a user to enable or disable the tab groups feature -->
+  <string name="preferences_tab_groups_description">تینا ٹیباتے مچی اتیٹی ترتیب کبو ہراتا نم پن تخنگ و خوندی کننگ کیرے.</string>
+  <!--
+    Privacy report
+
+    Category header of a preference that allows a user to enable or disable the privacy report feature
+  -->
+  <string name="preferences_privacy_report">رازداری نا رپورٹ</string>
+  <!-- Title of the privacy report preference that allows a user to enable or disable the feature -->
+  <string name="preferences_privacy_report_title">رازداری نا رپورٹ اے لائخ کبو</string>
+  <!--
+    Studies
+
+    Title of the remove studies button
+  -->
+  <string name="studies_remove">مٹائفبو</string>
+  <!-- Learn more link for studies, links to an article for more information about studies. -->
+  <string name="studies_learn_more">پین ہیل کبو</string>
+  <!-- Learn more link for remote improvements, links to an article for more information about rollouts. -->
+  <string name="remote_improvements_learn_more">پین ہیل کبو</string>
+  <!--
+    Title for the list of tabs in the synced tabs used by a11y services
+    The %1$s will be replaced by the number of opened synced tabs
+  -->
+  <string name="tabs_header_synced_tabs_counter_title">ملوکا ہمگام ٹیباک: %1$s. ٹیب بدل کننگ کن دو خلبو.</string>
+  <!-- Content description (not visible, for screen readers etc.): Create tab group button. Opens the create tab group sheet when pressed -->
+  <string name="create_tab_group_content_description">ٹیب مچی اس جوڑ کبو</string>
   <!-- Text for the tab search bar placeholder -->
   <string name="tab_manager_search_bar_placeholder">ٹیباتیٹ پٹبو</string>
   <!-- Text shown in the menu to view recently closed tabs -->
   <string name="tab_tray_menu_recently_closed">زوتیاٹ بندکروکا ٹیب اک</string>
   <!-- Text shown in the menu for closing all tabs -->
   <string name="tab_tray_menu_item_close">کل ٹیباتے بند کبو</string>
+  <!-- Text shown on the cancel button in the Close all tabs confirmation dialog -->
+  <string name="tab_manager_close_all_tabs_dialog_cancel">کینسل</string>
   <!-- Content description (not visible, for screen readers etc.): Bookmarks selected tabs. -->
   <string name="tab_manager_multiselect_menu_item_bookmark_content_description">گچین ٹیب تے نشانی کبو</string>
   <!-- Content description (not visible, for screen readers etc.): Closes selected tabs. -->
@@ -594,14 +882,96 @@
   <string name="tab_manager_multiselect_menu_item_share">بشخبو</string>
   <!-- Text shown in the multiselect menu for adding selected tabs to collections. -->
   <string name="tab_manager_multiselect_menu_item_add_to_collection">مچی ٹی گچین کبو</string>
+  <!-- Text shown in the multiselect menu for adding selected tabs to a tab group. -->
+  <string name="tab_manager_multiselect_menu_item_add_to_tab_group">مچی ٹی شاغبو</string>
   <!-- Title text displayed for a homepage tab in the tabs tray. -->
   <string name="tab_tray_homepage_tab">مون پنہ</string>
   <!-- Text for button to enter multiselect mode in tabs tray -->
   <string name="tabs_tray_select_tabs">ٹیب اتے گچین کبو</string>
+  <!-- Text for tab manager search page when there are no results. -->
+  <string name="tab_manager_no_search_results">ہچو میل ملےتو.</string>
   <!-- Content description (not visible, for screen readers etc.): Close tab <title> button. %s is the tab title -->
   <string name="close_tab_title">%s ٹیب اے بند کبو</string>
+  <!-- Text for the button to open tabs of the selected collection -->
+  <string name="collection_open_tabs">ٹیب اتے ملبو</string>
+  <!-- Hint for adding name of a collection -->
+  <string name="collection_name_hint">مچی نا پن</string>
+  <!-- Text for the menu button to remove a top site -->
+  <string name="remove_top_site">مٹائفبو</string>
+  <!-- Text for the menu button to delete a top site from history -->
+  <string name="delete_from_history">تاریخچہ ان مٹائفبو</string>
+  <!-- Postfix for private WebApp titles. %1$s is the name of the app (for example "Firefox"). -->
+  <string name="pwa_site_controls_title_private">%1$s (ڈکوئ موڈ)</string>
+  <!-- Title for introducing tab groups via an onboarding card shown in the tab manager. -->
+  <string name="tab_group_onboarding_item_title">ٹیب مچی اس جوڑ کبو</string>
+  <!-- Description for tab groups onboarding shown in the tab manager when in list view. -->
+  <string name="tab_group_onboarding_list_item_description">مچی اس جوڑ کننگ کنبھاز ٹیب گچین کبو.</string>
+  <!-- Content description (accessibility label) for button to dismiss the tab group onboarding item. -->
+  <string name="tab_group_onboarding_item_dismiss_content_description">ٹیب مچی نا تعارف اے خلاس کبو</string>
+  <!-- The header text displayed on the tab groups page when no tab groups are open -->
+  <string name="tab_manager_empty_tab_groups_page_header">ٹیب مچی تے کم سکرول کننگ، زیات کاریم کن ہربو</string>
+  <!-- The description displayed on the tab groups page when no tab groups are open -->
+  <string name="tab_manager_empty_tab_groups_page_description">مچی اس جوڑ کننگ کن ٹیب گچین کبو. داڑے خوندی مریرہ، ہراوخت ہم کہ خوارے.</string>
+  <!-- Label for the tab group name field in the bottom sheet to create or edit a tab group. -->
+  <string name="create_tab_group_name_label">پن</string>
+  <!-- Title for adding more tabs to a tab group. -->
+  <string name="add_to_tab_group_title">شاغبو</string>
+  <plurals name="tab_group_tabs_count_subtitle">
+    <!--
+      Subtitle for the number of tabs in a tab group.
+      %1$d is the number of tabs in a tab group.
+    -->
+    <item quantity="one">%1$d ٹیب اس</item>
+    <item quantity="other">%1$d ٹیب</item>
+  </plurals>
+  <!-- Text shown on the cancel button in the Delete tab group confirmation dialog. -->
+  <string name="delete_tab_group_confirmation_dialog_cancel">کینسل</string>
+  <!-- Text shown on the cancel button in the Close last tab and delete tab group confirmation dialog. -->
+  <string name="close_tab_and_delete_group_confirmation_dialog_cancel">کینسل</string>
+  <!-- Text shown on the cancel button for the confirmation dialog shown when moving the last tab out of a group will delete the group. -->
+  <string name="move_last_tab_and_delete_group_confirmation_dialog_cancel">کینسل</string>
+  <!-- Content description for the three dot button next to a tab group" -->
+  <string name="tab_group_three_dot_button_content_description">پین اپشن</string>
+  <!--
+    Content description for the Expand button on the contracted menu for a tab group:
+    when tapped, tabs are displayed in an expanded grid or list view, taking up the full screen.
+  -->
+  <string name="tab_groups_strip_expand_group_content_description">ٹیباتے پورہ اسکرین ٹی نشان تننگ کن تالان کبو</string>
+  <!-- Text shown on the edit button for a tab group on the three dot menu -->
+  <string name="tab_group_three_dot_menu_edit">بدلی</string>
+  <!-- Text shown on the share button for a tab group on the three dot menu -->
+  <string name="tab_group_three_dot_menu_share">بشخبو</string>
+  <!-- Text shown on the close button for a tab group on the three dot menu -->
+  <string name="tab_group_three_dot_menu_close">بند</string>
+  <!-- Text shown on the cancel button in the Ungroup tab group confirmation dialog. -->
+  <string name="ungroup_tab_group_confirmation_dialog_cancel">کینسل</string>
+  <!--
+    Color labels for tab groups, used for accessibility and selection UI.
+
+    Tab group color: Yellow
+  -->
+  <string name="tab_group_color_yellow">پوشکن</string>
+  <!-- Tab group color: Orange -->
+  <string name="tab_group_color_orange">مالٹئ</string>
+  <!-- Tab group color: Red -->
+  <string name="tab_group_color_red">خیسن</string>
+  <!-- Tab group color: Pink -->
+  <string name="tab_group_color_pink">گلابی</string>
+  <!-- Tab group color: Purple -->
+  <string name="tab_group_color_purple">جامنی</string>
+  <!-- Tab group color: Blue -->
+  <string name="tab_group_color_blue">خرن</string>
+  <!-- Tab group color: Green -->
+  <string name="tab_group_color_green">گونکی</string>
+  <!-- Tab group color: Grey -->
+  <string name="tab_group_color_grey">سلیٹی</string>
   <!-- Text for the button to clear all history -->
   <string name="history_delete_all">تاریخچہ مٹائفبو</string>
+  <!--
+    History multi select title in app bar
+    %1$d is the number of bookmarks selected
+  -->
+  <string name="history_multi_select_title">%1$d گچین مروک</string>
   <!-- Text shown when no history exists -->
   <string name="history_empty_message">ہچو تاریخچہ اف</string>
   <!-- Text for the snackbar to confirm that a single download item has been removed. %1$s is the name of the download item. -->
@@ -610,14 +980,56 @@
   <string name="download_in_progress_snackbar">ڈاونلوڈ برجا اے…</string>
   <!-- Text for the snackbar to confirm that a download has completed. -->
   <string name="download_completed_snackbar">ڈاونلوڈ پورہ مس</string>
+  <!-- Text for the snackbar action button to open a completed download. -->
+  <string name="download_completed_snackbar_action_open">ملبو</string>
+  <!-- Text for the snackbar action button to undo deleting a download. -->
+  <string name="download_undo_delete_snackbar_action">ناکروک</string>
+  <!-- Text shown when no download exists -->
+  <string name="download_empty_message_2">داسکان ہچو ڈاونلوڈ اف</string>
+  <!--
+    History multi select title in app bar
+    %1$d is the number of downloads selected
+  -->
+  <string name="download_multi_select_title">%1$d گچین مروک</string>
   <!-- Title for the dialog that is shown when there is not enough storage space to download a file. -->
   <string name="download_file_has_not_enough_storage_dialog_title">داخس جاگہ اف</string>
+  <!--
+    Text for the confirm button in the dialog that is shown when there is not enough storage space to download a file.
+    This button will navigate the user to the device's storage management settings.
+  -->
+  <string name="download_file_has_not_enough_storage_dialog_confirm_button_text">فائلاتے نظم کبو</string>
+  <!--
+    Text for the cancel button in the dialog that is shown when there is not enough storage space to download a file.
+    This button will dismiss the dialog.
+  -->
+  <string name="download_file_has_not_enough_storage_dialog_cancel_button_text">کینسل</string>
+  <plurals name="downloads_delete_dialog_title">
+    <!-- Title for the download deletion confirmation dialog. The message changes depending on how many files are selected. %d is the number of files to be deleted. -->
+    <item quantity="one">فائل مٹائفنگے؟</item>
+    <item quantity="other">%d فائلاک مٹائفنگر؟</item>
+  </plurals>
   <!-- Text for the button to delete a single downloaded file item -->
   <string name="download_delete_item">مٹائف</string>
   <!-- Content description for the toolbar "Navigate back" button -->
   <string name="download_navigate_back_description">پدی انبو</string>
   <!-- Content description for retry download action button on the downloads screen -->
   <string name="download_retry_action">پدا واراس</string>
+  <string name="download_clear_search_description">صفا</string>
+  <!-- Text for the button to share the download URL -->
+  <string name="download_share_url">لنک بشخبو</string>
+  <!-- Text for the button to share the download file -->
+  <string name="download_share_file">فائل بشخبو</string>
+  <!-- Alert dialog confirmation before deleting multiple download items, this is the negative action. -->
+  <string name="download_delete_multi_select_dialog_cancel">کینسل</string>
+  <!-- Alert dialog confirmation before deleting a single download item or many download items, this is the negative action. -->
+  <string name="download_delete_dialog_cancel">کینسل</string>
+  <!-- Label for the name field in the alert dialog confirmation before renaming a download item. -->
+  <string name="download_rename_dialog_label">پن</string>
+  <string name="download_rename_dialog_cancel_button">کینسل</string>
+  <!-- Error message shown when a user tries to rename a downloaded file but only changes the casing (e.g., "file.txt" to "File.txt"). -->
+  <string name="download_rename_error_case_only_error">نما لکھوکا پن صرف مستر یا چنکا حرف اتے بدل کیک. فائل نا پین پن اس ہربو.</string>
+  <string name="change_file_extension_description">دا فائل اے پین ایپ اسیٹی ملنگ کیک و نما ڈیوائس کن خطرناک مننگ کیک.</string>
+  <string name="change_file_extension_cancel_button">کینسل</string>
   <!--
     Time period headers for downloads
 
@@ -640,6 +1052,8 @@
   <string name="download_content_type_filter_image">تصویراک</string>
   <!-- Text for the filter button to show only video files in the downloads list -->
   <string name="download_content_type_filter_video">ویڈیوک</string>
+  <!-- The description of the Web Compat Reporter feature, which has a "learn more" button text for navigating to a SUMO link to learn more about reporting a broken site. %1$s is the name of the app (for example "Firefox") and %2$s is the learn more button. -->
+  <string name="webcompat_reporter_description_3">نما رپورٹ %1$s نا ویل اتے سرپند مننگ و جوڑ کننگ ٹی ننے کمک کیک تاکہ کل کن جوان مرے. %2$s</string>
   <!-- The button text for navigating to the SUMO link to learn more about reporting a broken site. -->
   <string name="webcompat_reporter_learn_more">پین ہیل کبو</string>
   <!-- The button text for the cancel button to leave the Web Compat Reporter feature. -->
@@ -660,18 +1074,64 @@
   <string name="bookmark_sort_menu_a_to_z">A ان Z ترتیب ایت</string>
   <!-- Label for button to sort bookmarks in reverse alphabetical order in the bookmark sorting overflow menu. -->
   <string name="bookmark_sort_menu_z_to_a">Z ان A ترتیب ایت</string>
+  <!-- Label for button to import bookmarks from file. -->
+  <string name="bookmark_import_menu_button">فائل ان اتبو</string>
+  <!-- Snackbar message shown when a bookmark import attempt fails. -->
+  <string name="bookmark_import_failure_snackbar">نشانیک اتنگ متور. وا کوشست کبو.</string>
+  <!-- Default name for the folder created when importing bookmarks from a file. -->
+  <string name="bookmark_import_destination_default_name">نشانیک درآمد مسر</string>
+  <!--
+    Bookmark multi select title in app bar
+    %1$d is the number of bookmarks selected
+  -->
+  <string name="bookmarks_multi_select_title">%1$d گچین مروک</string>
   <!-- Bookmark editing screen title -->
   <string name="edit_bookmark_fragment_title">نشانی بدل کبو</string>
   <!-- Text indicating which folder a bookmark or folder will be saved in -->
   <string name="bookmark_save_in_label">ٹی خوندی</string>
+  <!-- Label for a text input field for a bookmark or folder name -->
+  <string name="bookmark_name_label_normal_case">پن</string>
+  <!--
+    Bookmark snackbar message on deletion
+    %1$s is the host part of the URL of the bookmark deleted, if any
+  -->
+  <string name="bookmark_deletion_snackbar_message">%1$s مٹائفنگا</string>
   <!-- Content description for the bookmark screen delete bookmark navigation bar button -->
   <string name="bookmark_delete_bookmark_content_description">نشانی مٹائفبو</string>
   <!-- Content description for bookmark search floating action button -->
   <string name="bookmark_search_button_content_description">نشانی تیئٹ پٹ</string>
+  <!-- Content description for the "close" button in bookmarks screen. -->
+  <string name="bookmark_close_button_content_description">نشانی تے بند کبو</string>
   <!-- Title for the bookmark list empty state -->
   <string name="bookmark_empty_list_title">داساکن ہچو نشانی اف</string>
+  <!-- Title for the bookmark list empty state at the root level. -->
+  <string name="bookmark_empty_list_root_title">تینا کل دوست انگا نشانی تے اوار تخبو</string>
   <!-- Bookmark screen folder description. %s is the count of bookmark folder children -->
   <string name="bookmarks_folder_description">فولڈر ٹی نشانیک: %s</string>
+  <!-- Text for the button to navigate to sync authentication -->
+  <string name="bookmark_empty_list_guest_cta">ہمگام کننگ کن سائن ان کبو</string>
+  <!-- Description for the bookmark list empty state when you're in an empty folder. -->
+  <string name="bookmark_empty_list_folder_description">ویبگشت نا وخت نشانی شاغبو تاکہ پدان تینا دوست انگا ویبڈس اتے پٹنگ کیرے.</string>
+  <!-- Bookmark snackbar message for moving a single item. %1$s is the title of the item being moved and %2$s is the new parent folder of the bookmark -->
+  <string name="bookmark_moved_single_item">دا %1$s %2$s اے سرفنگا</string>
+  <!-- Text for bookmark search page when there are no results. -->
+  <string name="bookmark_no_search_results">ہچو میل ملےتو.</string>
+  <!--
+    Site Permissions
+
+    Button label that take the user to the Android App setting
+  -->
+  <string name="phone_feature_go_to_settings">سیٹنگ اتے انبو</string>
+  <!-- Label that indicates that this option it the recommended one -->
+  <string name="phone_feature_recommended">تجویز مروک</string>
+  <!-- Text for the OK button on Clear permissions dialog -->
+  <string name="clear_permissions_positive">جوان</string>
+  <!-- Text for the cancel button on Clear permissions dialog -->
+  <string name="clear_permissions_negative">کینسل</string>
+  <!-- Text for the cancel button on Clear permission dialog -->
+  <string name="clear_permission_negative">کینسل</string>
+  <!-- Preference for altering video and audio autoplay for all websites -->
+  <string name="preference_browser_feature_autoplay">آٹو پلے</string>
   <!-- Preference for altering the camera access for all websites -->
   <string name="preference_phone_feature_camera">کیمرہ</string>
   <!-- Preference for altering the microphone access for all websites -->
@@ -680,12 +1140,48 @@
   <string name="preference_phone_feature_location">ڈس</string>
   <!-- Preference for altering the notification access for all websites -->
   <string name="preference_phone_feature_notification">اعلان</string>
+  <!-- Label that indicates that a permission must be blocked -->
+  <string name="preference_option_phone_feature_blocked">توننگوک</string>
+  <!-- Label that indicates that a permission must be allowed -->
+  <string name="preference_option_phone_feature_allowed">اجازت ارے</string>
   <!-- Label that indicates a permission is by the Android OS -->
   <string name="phone_feature_blocked_by_android">انڈرویڈ ان توروک اے</string>
   <!-- Summary of tracking protection preference if tracking protection is set to off -->
   <string name="tracking_protection_off">بند</string>
+  <!-- Summary of tracking protection preference if tracking protection is set to strict -->
+  <string name="tracking_protection_strict">سخت</string>
+  <!-- Label for global setting that indicates that all video and audio autoplay is allowed -->
+  <string name="preference_option_autoplay_allowed2">توار و ویڈیو نا اجازت مرے</string>
+  <!-- Label for site specific setting that indicates that all video and audio autoplay is allowed -->
+  <string name="quick_setting_option_autoplay_allowed">توار و ویڈیو نا اجازت مرے</string>
+  <!-- Label that indicates that video and audio autoplay is only allowed over Wi-Fi -->
+  <string name="preference_option_autoplay_allowed_wifi_only2">توار و ویڈیو صرف موبائل ڈیٹا ٹی توننگر</string>
+  <!-- Subtext that explains 'autoplay on Wi-Fi only' option -->
+  <string name="preference_option_autoplay_allowed_wifi_subtext">توار و ویڈیو Wi-Fi تون چلینگرہ</string>
+  <!-- Label for global setting that indicates that video autoplay is allowed, but audio autoplay is blocked -->
+  <string name="preference_option_autoplay_block_audio2">صرف توار توننگے</string>
+  <!-- Label for site specific setting that indicates that video autoplay is allowed, but audio autoplay is blocked -->
+  <string name="quick_setting_option_autoplay_block_audio">صرف توار توننگے</string>
+  <!-- Label for global setting that indicates that all video and audio autoplay is blocked -->
+  <string name="preference_option_autoplay_blocked3">توار و ویڈیو توننگر</string>
+  <!-- Label for site specific setting that indicates that all video and audio autoplay is blocked -->
+  <string name="quick_setting_option_autoplay_blocked">توار و ویڈیو توننگر</string>
+  <!-- Summary of delete browsing data on quit preference if it is set to on -->
+  <string name="delete_browsing_data_quit_on">ملوک</string>
+  <!-- Summary of delete browsing data on quit preference if it is set to off -->
+  <string name="delete_browsing_data_quit_off">بند</string>
+  <!-- Summary of studies preference if it is set to on -->
+  <string name="studies_on">ملوک</string>
+  <!-- Summary of studies data on quit preference if it is set to off -->
+  <string name="studies_off">بند</string>
+  <!-- Toggle if desktop site is turned on -->
+  <string name="browser_feature_desktop_site_on">ملوک</string>
   <!-- Toggle if desktop site is turned off -->
   <string name="browser_feature_desktop_site_off">بند</string>
+  <!-- Category header of a preference that allows a user to alter settings related to web permissions. -->
+  <string name="preferences_category_permissions">اجازت اک</string>
+  <!-- Preference for altering the default browsing mode. When enabled, the desktop site will always be requested. -->
+  <string name="preference_feature_desktop_mode_default">ہمیشہ ڈیسک ٹاپ ویبڈس خواست مرے</string>
   <!--
     Collections
 
@@ -694,18 +1190,87 @@
   <string name="collections_header">مچیک</string>
   <!-- Content description (not visible, for screen readers etc.): Opens the collection menu when pressed -->
   <string name="collection_menu_button_content_description">مچی مینو</string>
+  <!-- Title for the "select tabs" step of the collection creator -->
+  <string name="create_collection_select_tabs">ٹیب اتے گچین کبو</string>
   <!-- Title for the "select collection" step of the collection creator -->
   <string name="create_collection_select_collection">مچی ے گچین کر</string>
   <!-- Title for the "name collection" step of the collection creator -->
   <string name="create_collection_name_collection">مچی نا پن</string>
   <!-- Sub-header in the dialog to share a link to an app from the most-recent sorted list -->
   <string name="share_link_recent_apps_subheader">زوتیاٹ دو بروک</string>
+  <!-- Text for the copy link action in the share screen. -->
+  <string name="share_copy_link_to_clipboard">کلپ بورڈ ٹی کاپی کبو</string>
+  <!-- Toast shown after copying link to clipboard -->
+  <string name="toast_copy_link_to_clipboard">کلپ بورڈ ٹی کاپی مس</string>
+  <!-- An option from the share dialog to sign into sync -->
+  <string name="sync_sign_in">ہمگام کننگ کن سائن ان کبو</string>
+  <!-- An option from the share dialog to send link to all other sync devices -->
+  <string name="sync_send_to_all">کل ڈیوائس اتئے رائ کبو</string>
+  <!-- Content description announced when a device is selected in the share dialog -->
+  <string name="send_to_devices_device_selected_content_description">گچین مروک</string>
+  <!-- The dialog text shown when additional devices are not available -->
+  <string name="sync_connect_device_dialog" tools:ignore="BrandUsage">ٹیب اس رائ کننگ کن، کم ان کم اسہ پین ڈیوائس ٹی Firefox ٹی سائن ان کبو.</string>
+  <!-- Add new device screen title -->
+  <string name="sync_add_new_device_title">ڈیوائس اے رائ کبو</string>
+  <!-- Send tab to synced devices: Authentication error button - Allows user to re-authenticate -->
+  <string name="sync_send_tab_error_auth_button">سائن ان</string>
+  <!--
+    Text shown in the notification that pops up to remind the user to set fenix as default browser.
+    The app name is in the text, due to limitations with localizing Nimbus experiments
+  -->
+  <string name="nimbus_notification_default_browser_text" tools:ignore="BrandUsage,UnusedResources">دا Firefox اے تینا اصل ویبگشت کروک جوڑ کبو</string>
+  <!--
+    Privacy report notification
+
+    Name of the weekly privacy report notification channel. Displayed in the "App notifications" system settings for the app.
+  -->
+  <string name="notification_privacy_report_channel_name">رازداری نا رپورٹ</string>
+  <!-- Description of the weekly privacy report notification channel. Displayed in the "App notifications" system settings for the app. %1$s is the app name (e.g. Firefox) -->
+  <string name="notification_privacy_report_channel_description">دا %1$s نشان ایتک کہ نما ویبگشت نا ٹی اخس ٹریکر توننگار.</string>
+  <!--
+    Snackbar
+
+    Text shown in snackbar when user closes a tab
+  -->
+  <string name="snackbar_tab_closed">ٹیب بند مس</string>
+  <!-- Text shown in snackbar when user closes multiple inactive tabs. %1$s will be replaced with the number of tabs closed. -->
+  <string name="snackbar_num_tabs_closed">بند مروک ٹیباک: %1$s</string>
   <!-- Text shown in snackbar when user bookmarks a list of tabs. %s is the name of the folder the bookmark was saved into. -->
   <string name="snackbar_message_bookmarks_saved_in_2">نشانیک “%s” ٹی خوندی او</string>
+  <!-- Text shown in snackbar when user adds a site to shortcuts -->
+  <string name="snackbar_added_to_shortcuts">شارٹ کٹ تے ٹی شاغنگا!</string>
+  <!-- Text shown in snackbar when user closes a private tab -->
+  <string name="snackbar_private_tab_closed">ڈکوئ ٹیب بند مس</string>
+  <!-- Text shown in snackbar to undo deleting a tab, top site or collection -->
+  <string name="snackbar_deleted_undo">ناکروک</string>
+  <!-- Confirmation message displayed when user adds a page to a tab group. %1$s is the tab group's name. -->
+  <string name="snackbar_tab_added_to_group">شاغنگا %1$s ٹی</string>
+  <!-- Confirmation message displayed when user moves a page from one tab group to another. %1$s is the tab group's name. -->
+  <string name="snackbar_tab_moved_to_group">دا %1$s اے سرفنگا</string>
+  <!-- Button text displayed with a confirmation message when the user adds or moves a page to a tab group. Tapping it displays the tab group. -->
+  <string name="snackbar_action_view">ہربو</string>
+  <!-- Sample text for accessibility font size -->
+  <string name="accessibility_text_size_sample_text_1">دا متن نمونہ اسے. دا داڑے اندا ڑن ارے تاکہ خننگے ہرا وخت نم متن نا کچ اے ودفرے یا کم کیرے او امر خننگک.</string>
+  <!-- Summary for Accessibility Text Size Scaling Preference -->
+  <string name="preference_accessibility_text_size_summary">ویبڈس اتیا متن اے بھلن یا چنک کبو</string>
+  <!-- Title for Accessibility Text Size Scaling Preference -->
+  <string name="preference_accessibility_font_size_title">فانٹ نا کچ</string>
+  <!-- Title for Accessibility Text Automatic Size Scaling Preference -->
+  <string name="preference_accessibility_auto_size_2">تینٹ فونٹ نا کچ بدل مرے</string>
+  <!-- Summary for Accessibility Text Automatic Size Scaling Preference -->
+  <string name="preference_accessibility_auto_size_summary">فونٹ نا کچ نما Android نا سیٹنگا تون برابر مریک. داڑے فونٹ نا کچ \u0020اے نظم کننگ کن دادے نالائخ کبو.</string>
+  <!-- Radio button in the delete browsing data dialog to delete history items for the last hour. -->
+  <string name="delete_history_prompt_button_last_hour">گدرینگوکا گھنٹہ</string>
   <!-- Radio button in the delete browsing data dialog to delete history items for today and yesterday. -->
   <string name="delete_history_prompt_button_today_and_yesterday">درو و اینو</string>
   <!-- Title text for the Add To Homescreen dialog -->
   <string name="add_to_homescreen_title">ہوم اسکرین اے ات</string>
+  <!-- Cancel button text for the Add to Homescreen dialog -->
+  <string name="add_to_homescreen_cancel">کینسل</string>
+  <!-- Add button text for the Add to Homescreen dialog -->
+  <string name="add_to_homescreen_add">شاغبو</string>
+  <!-- Placeholder text for the TextView in the Add to Homescreen dialog -->
+  <string name="add_to_homescreen_text_placeholder">شارٹ کٹ نا پن</string>
   <!-- Preference for managing the settings for logins and passwords in Fenix -->
   <string name="preferences_passwords_logins_and_passwords_2">کلیت لوزاک</string>
   <!-- Hint for search box in passwords list -->
@@ -716,6 +1281,8 @@
   <string name="logins_password_copied">کلیت لوز کلیپبورڈ اٹ کاپی مس</string>
   <!-- Content description, used by tools like screenreaders, to press on the save new login button. -->
   <string name="add_login_save_new_login_button_content_description">پوسکن سائن ان اے خوندی کبو</string>
+  <!-- Content description, used by tools like screenreaders, to press on the clear search text button. -->
+  <string name="saved_logins_clear_search_text_button_content_description">پٹنگ نا متن اے صفا کبو</string>
   <!-- Content Description (for screenreaders etc) read for the button to reveal a password in logins -->
   <string name="saved_login_reveal_password">کلیت لوز اے نشان ایت</string>
   <!-- Content Description (for screenreaders etc) read for the button to hide a password in logins -->
@@ -726,8 +1293,18 @@
   <string name="translations_bottom_sheet_default_dropdown_selection">دووی اس گچین کر</string>
   <!-- Button text for the button that will take the user to a website to learn more about how translations works in the given app. %1$s is the name of the app (for example "Firefox"). -->
   <string name="translation_option_bottom_sheet_about_translations">%1$s ٹی مٹ و بدل نا باروٹ</string>
+  <!-- Content description (not visible, for screen readers etc.) for closing the translations bottom sheet. -->
+  <string name="translation_option_bottom_sheet_close_content_description">مٹ نا شیٹ اے بند کبو</string>
+  <!-- Button text for the button that will take the user to the never translate these sites dialog. On the never translate these sites dialog, the user can set if translations should never occur on certain websites. -->
+  <string name="translation_settings_automatic_never_translate_sites">دا ویبڈس اتے ہچ مٹ کپ</string>
   <!-- Button text for the button that will take the user to the download languages dialog. On the download languages dialog, the user can manage which languages they would like to download for translations. -->
   <string name="translation_settings_download_language">دووی تے ڈاونلوڈ کبو</string>
+  <!-- Clickable text for the translations settings item that links to a website. -->
+  <string name="translation_settings_control_learn_more">پین ہیل کبو</string>
+  <!-- The Delete site dialogue negative button will appear when the user clicks on a list item. The dialog will be dismissed. -->
+  <string name="never_translate_site_dialog_cancel_preference">کینسل</string>
+  <!-- Clickable text from the screen header that links to a website. -->
+  <string name="download_languages_header_learn_more_preference">پین ہیل کبو</string>
   <!-- The subhead of the download language preference screen will appear above the pivot language. -->
   <string name="download_languages_available_languages_preference">موجود آ دوویک</string>
   <!-- The subhead of the download language preference screen will appear above the items that were not downloaded. -->
