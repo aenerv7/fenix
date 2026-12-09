@@ -1,5 +1,169 @@
 # Fenix changes
 
+## 162.0-r1
+
+### 中文
+
+官方上游基线：`FIREFOX-ANDROID_162_0_RELEASE`（`28eab01ab96b`）。上游增量 16248 个文件（580279 行新增、
+417649 行删除）。
+
+#### 本版变更（同步官方 162.0）
+
+- 采用上游重写的主菜单：新的 `MenuFragment`、`MenuScaffold`、`MenuBuilder` 与按目标划分的菜单配置取代
+  `MenuDialogFragment`、`MainMenu`、`CustomTabMenu`、`MenuBanner` 与 `MenuNavigationMiddleware`；
+  默认浏览器横幅改为由 `DefaultBrowserMenuItemProvider` 提供的菜单项。
+- 上下文菜单的「在标签页群组中打开」抽取为 `TabGroupContextMenuCandidate`，并保留 fork 的动态标签：
+  按父标签是否已在群组中显示「在标签页群组中打开」或「新建标签页群组打开」。
+- 展开群组的动作与分享逻辑移入 `ExpandedTabGroupActionsBuilder` 与 `shareTabGroup` 扩展；分享缩略图的
+  ColorOS 兼容处理随上游实现保留，原先依赖已移除控制器 API 的私有实现删除。
+- `InteractableList` 改为带落位动画的实现；fork 的 `resetImmediately()` / `resetForItemChange()` 以
+  `resetImmediately` 形式保留，拖拽偏移缓存并入 `offsetFromLayout`。
+- `BaseBrowserFragment` 的 PIN/WebAuthn 提示改用 `ActivityResultLauncher`；画中画支持新增
+  `PictureInPictureActivity` 与 `PictureInPictureMiddleware`。
+- 构建工具链升级到 Gradle 9.9.1 与 JDK 25.0.5+8，`tools/fenix/mach-local.ps1` 指向新的 JDK。
+- 移除上游新近完成的 Wrexham A.F.C. 首页赛事组件（固定期限赞助活动）：`SportsWidgetState`、
+  `SportsWidgetReducer`、`AppAction.SportsWidgetAction`、`AppState.sportsWidgetState`、
+  `components/Sports`、`home/sports` UI、首页渲染、两个设置项、偏好键、Nimbus 特性、队徽图标与
+  25 条 `wrex_widget_*` 字符串全部删除；地址栏 sports 建议保留。
+- 上游新增的 41 条英文串中 39 条随合并进入，`contextmenu_open_in_tab_group` 因新候选代码引用而补回；
+  `values-zh-rCN` 补译 34 条，并清理合并引入的 2 条重复。
+- 版本号随基线为 `162.0`，沿用官方 arm64-v8a `versionCode 2016200154`。
+
+#### 上游改动（用户可见）
+
+- 主菜单支持自定义与分区管理：可隐藏分区、重置为默认菜单，并显示「无法隐藏此分区」提示。
+- 新增画中画：工具栏按钮与 `PictureInPictureActivity`。
+- 证书面板细分「颁发给」「验证者」「欧盟信任标记」；连接安全面板提供「查看证书详情」。
+- 账号设置新增登录推广卡与配对引导（扫码或邮箱登录）。
+- 标签页群组相关提示：添加到群组、移动到群组的 Snackbar 与「查看」操作。
+- 新增「将搜索小组件添加到主屏幕」设置项；崩溃报告对话框文案更新。
+
+#### 品牌与功能精简
+
+- 正式版 launcher、圆形图标、adaptive icon 与主题图标使用兔子品牌；新标签页左上角与关于页显示
+  「兔子 + Fenix」wordmark；Fenix Labs、关于页、主屏搜索小组件与 Custom Tab 的 “Powered by Fenix”
+  菜单项使用 Fenix 品牌；默认浏览器提示不显示 Mozilla 美术资源。
+- 界面与 Gecko 内置品牌资源中的产品名统一为 Fenix；上游来源与许可说明中必要的 Firefox、Mozilla、
+  GeckoView 名称保留。
+- 盾牌面板三种横幅状态仍为纯文本左对齐，不渲染上游狐狸插图；已防护状态的紫→橙渐变底板保留。
+- 密码、地址、信用卡与个人信息管理仍从 UI、Android 自动填充服务与默认同步数据范围中移除；新菜单中
+  `FenixMenuItem.Passwords` 仍映射到 `EmptyMenuItemProvider`，系统自动填充提供方列表仍不提供 Fenix。
+
+#### 标签页与标签页组
+
+- 标签页托盘只保留卡片（网格）布局；浏览器工具栏下方的标签页条仍使用原地重排列表。
+- 展开群组保留完整功能集：群组作用域多选、复用全部标签页样式的选择工具栏与二级菜单、选择期间的系统
+  返回键消费、手动收起只折叠群组，以及始终可见的新建标签页动作（`onAddNewTabClick` 保持非空）。
+- 群组底部弹窗只有全高与收起两种状态；群组内标签页的移出群组、关闭后清空群组、撤销恢复到原群组三条
+  存储动作保留，并在新的流程中间件中显式列为由托盘处理。
+- 拖拽落点以可见群组边界为准；列表与网格的拖拽状态在显示项变化时立即重置。
+
+#### 本地化
+
+- `values/strings.xml` 保留 fork 的 5 条本地串并补回 `contextmenu_open_in_tab_group`；72 个冲突 locale
+  保留 fork 措辞，其余 locale 采用上游翻译；`values-zh-rCN` 0 缺失、0 重复。
+
+#### 发布与验证
+
+- 仅发布 `arm64-v8a` APK，使用官方 162.0 多语言 GeckoView，沿用官方 `versionCode 2016200154` 与上游
+  `versionName 162.0`；未进行本地 GeckoView 编译或打包。
+- `fenix:spotlessKotlinCheck`、`fenix:compileDebugKotlin`、`fenix:compileDebugUnitTestKotlin` 与
+  `fenix:compileDebugAndroidTestKotlin` 通过。
+- `fenix:testDebugUnitTest`：7591 个测试，271 个失败，1878 个跳过；失败与 161.0.1-r1 同类，仍为 Robolectric/Windows 环境限制（249 个 megazord/Glean、11 个下载路径分隔符、5 个目录重命名、4 个 Robolectric SQLite、1 个 `markAsTriggered`、1 个 `PackageManager`）。
+- `docs/` 有 83 个文件变化，文档门禁用新输出目录重跑：`Failures: 0`、`Known Failures: 8`。
+- 162.0 基线把 `CLOBBER` 推进到 2026-12-02 合并日，因此先完成一次完整本地 Gecko 构建，随后
+  `fenix:assembleDebug` 与单元测试才可运行；发布 APK 仍使用固定官方 GeckoView 包，未在本地编译或打包
+  GeckoView。构建工具链升级到 Gradle 9.9.1 与 JDK 25.0.5+8。
+- APK：`Fenix-162.0-r1-arm64-v8a-release.apk`，大小 `135763707` 字节，SHA-256：`E5014AB1BB061B56B588E39C5DED8B1191E58BE1030ACA3FC34E444E8DC923C3`。
+
+### English
+
+Official upstream baseline: `FIREFOX-ANDROID_162_0_RELEASE` (`28eab01ab96b`). Upstream delta: 16248 files,
+580279 insertions, 417649 deletions.
+
+#### This change (the 162.0 sync)
+
+- Adopts the rewritten upstream menu: `MenuFragment`, `MenuScaffold`, `MenuBuilder`, and the per-target
+  configurations replace `MenuDialogFragment`, `MainMenu`, `CustomTabMenu`, `MenuBanner`, and
+  `MenuNavigationMiddleware`; the default-browser banner is now a menu item provided by
+  `DefaultBrowserMenuItemProvider`.
+- The "open in tab group" context menu candidate is extracted into `TabGroupContextMenuCandidate`, keeping
+  the fork's dynamic label ("Open in tab group" or "Open in new tab group" depending on the parent tab).
+- The expanded-group actions and sharing move into `ExpandedTabGroupActionsBuilder` and the `shareTabGroup`
+  extension; the fork's ColorOS thumbnail workaround is retained by the shared implementation, and the
+  obsolete controller-based private copy is removed.
+- `InteractableList` now animates the dropped item; the fork keeps `resetImmediately()` and
+  `resetForItemChange()`, implemented on top of the new drop animation, and the offset cache lives in
+  `offsetFromLayout`.
+- `BaseBrowserFragment` moves the PIN and WebAuthn prompt results to an `ActivityResultLauncher`, and
+  picture-in-picture arrives as `PictureInPictureActivity` plus `PictureInPictureMiddleware`.
+- The toolchain moves to Gradle 9.9.1 and JDK 25.0.5+8, with `tools/fenix/mach-local.ps1` pointing at it.
+- The now fully integrated Wrexham A.F.C. homepage widget, a fixed-term sponsorship campaign, is removed
+  again: `SportsWidgetState`, `SportsWidgetReducer`, `AppAction.SportsWidgetAction`,
+  `AppState.sportsWidgetState`, `components/Sports`, the `home/sports` UI, the homepage rendering, two
+  settings, preference keys, the Nimbus feature, badge artwork, and 25 `wrex_widget_*` strings. The
+  awesomebar sports suggestions are retained.
+- 39 of the 41 English strings the delta adds are in; `contextmenu_open_in_tab_group` is restored because
+  the new candidate refers to it. `values-zh-rCN` gained 34 translations and two merge-introduced
+  duplicates were collapsed.
+- The version is `162.0` and the upstream arm64-v8a `versionCode` is `2016200154`.
+
+#### Upstream changes (user-visible)
+
+- The main menu can be customized and organized by section: sections can be hidden, the menu can be reset
+  to its default, and "Can't hide this section" is shown where hiding is not allowed.
+- Picture-in-picture is available through a toolbar button and `PictureInPictureActivity`.
+- The certificate panel splits out "Issued to", "Verified by", and the EU trust mark, and the connection
+  security panel links to the certificate details.
+- Account settings gain a sign-in promo card and a sync pairing flow.
+- Tab group actions confirm with "Added to" / "Moved to" snackbars and a "View" action.
+- A new "Add search widget to Home screen" setting and refreshed crash dialog strings.
+
+#### Branding and feature reductions
+
+- The launcher, round icon, adaptive icon, and themed icon use the rabbit branding; the new tab and the
+  About page show the rabbit plus Fenix wordmark; Fenix Labs, the About page, the home-screen search
+  widget, and the Custom Tab "Powered by Fenix" item use Fenix branding; the default-browser prompt shows
+  no Mozilla artwork.
+- The product name is Fenix throughout the UI and Gecko's built-in brand resources; Firefox, Mozilla, and
+  GeckoView names remain where upstream provenance and licensing require them.
+- The three shield panel banner states stay text-only and left-aligned instead of drawing upstream's fox
+  illustrations; the protected state keeps its purple-to-orange gradient plate.
+- Passwords, addresses, credit cards, and personal information stay out of the UI, the Android autofill
+  service, and the default sync scope; `FenixMenuItem.Passwords` still maps to an `EmptyMenuItemProvider`
+  in the new menu, and Fenix is not offered as a system autofill provider.
+
+#### Tabs and tab groups
+
+- The tabs tray keeps only the grid layout; the browser tab strip keeps the in-place reorder list.
+- Expanded groups keep the full feature set: group-scoped multi-select, the selection toolbar and menu
+  reusing the all-tabs styling, Back consumed by the group while that toolbar is open, manual dismissal
+  collapsing only the group, and an always-visible new-tab action (`onAddNewTabClick` stays non-nullable).
+- The group bottom sheet has exactly two states, and the storage actions for tabs removed from a group,
+  tabs closed from a group, and undo restoring tabs into their group are kept and listed as tray-handled
+  in the new flow middleware.
+- Drop positions anchor to the visible group edge, and list and grid drag state resets immediately when
+  the displayed items change.
+
+#### Localization
+
+- `values/strings.xml` keeps the fork's 5 local strings and restores `contextmenu_open_in_tab_group`; the
+  72 conflicted locales keep the fork's wording and the remaining locales take upstream's translations;
+  `values-zh-rCN` has 0 missing and 0 duplicate names.
+
+#### Release and validation
+
+- Only the `arm64-v8a` APK is published, using the official 162.0 multi-locale GeckoView with the official
+  `versionCode 2016200154` and upstream `versionName 162.0`; no local GeckoView was compiled or packaged.
+- `fenix:spotlessKotlinCheck`, `fenix:compileDebugKotlin`, `fenix:compileDebugUnitTestKotlin`, and
+  `fenix:compileDebugAndroidTestKotlin` pass.
+- `fenix:testDebugUnitTest`: 7591 tests, 271 failures, 1878 skips; the failures match the 161.0.1-r1 categories and stay Robolectric-on-Windows environment limits (249 megazord/Glean, 11 download path separators, 5 directory renames, 4 Robolectric SQLite, 1 `markAsTriggered`, 1 `PackageManager`).
+- 83 files under `docs/` changed, so the documentation gate was rerun into a new output directory:
+  `Failures: 0` with `Known Failures: 8`.
+- The 162.0 baseline advances `CLOBBER` to the 2026-12-02 merge day, so one full local Gecko build was
+  completed before `fenix:assembleDebug` and the unit tests could run; the release APK still uses the
+  pinned official GeckoView package. The toolchain moves to Gradle 9.9.1 and JDK 25.0.5+8.
+- APK: `Fenix-162.0-r1-arm64-v8a-release.apk`, `135763707` bytes, SHA-256: `E5014AB1BB061B56B588E39C5DED8B1191E58BE1030ACA3FC34E444E8DC923C3`.
 ## 161.0.1-r1
 
 ### 中文

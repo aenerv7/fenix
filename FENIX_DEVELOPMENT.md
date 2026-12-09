@@ -174,6 +174,28 @@ are kept in [FENIX_CHANGELOG.md](FENIX_CHANGELOG.md).
 
 ### Current validation state
 
+The 162.0-r1 release synchronizes the official 162.0 baseline. The upstream delta spans 16248 files and
+`git apply --3way` rejected it, so the merge tree came from `git merge-tree`; 116 paths conflicted (72
+locale files, the English `values/strings.xml`, 12 delete/modify pairs for features the fork removes, and
+31 files under `mobile/android` and `python/`). The candidate changes 16225 files against its Fenix parent.
+The Wrexham A.F.C. homepage widget is now integrated across the app upstream and is removed at the product
+level again. [FENIX_UPSTREAM_SYNC.md](FENIX_UPSTREAM_SYNC.md) records the merge and the release pins.
+
+Validation: `fenix:spotlessKotlinCheck`, `fenix:compileDebugKotlin`, `fenix:compileDebugUnitTestKotlin`,
+`fenix:compileDebugAndroidTestKotlin`, and the arm64-v8a release build pass. 83 files under `docs/`
+changed, so the documentation gate was rerun into `artifacts/docs-full-20261209-2140` and reports
+`Failures: 0` with `Known Failures: 8`. `fenix:testDebugUnitTest` reports 7591 tests, 271 failures, and 1878 skips, matching the 161.0.1-r1 failure categories. The 162.0 baseline carries the
+2026-12-02 merge-day `CLOBBER`, so one full local Gecko build is required before `assembleDebug` and
+`testDebugUnitTest`; that build was completed and both tasks then pass. The release build still uses the
+pinned official GeckoView package. The build toolchain moved to Gradle 9.9.1 and JDK 25.0.5+8, so the
+repository-local `GRADLE_USER_HOME` gradle.properties must list the new JDK and `tools/fenix/mach-local.ps1`
+points at it.
+
+The arm64-v8a release uses the pinned official 162.0 GeckoView package through `-UseUpstreamGecko` and the
+exact official versionCode `2016200154`; no local GeckoView build is permitted because no Fenix-authored
+Gecko, C++, Rust, or Gecko locale source changed. The signed APK
+`Fenix-162.0-r1-arm64-v8a-release.apk` (135763707 bytes, SHA-256 `E5014AB1BB061B56B588E39C5DED8B1191E58BE1030ACA3FC34E444E8DC923C3`) supersedes
+`Fenix-161.0.1-r1-arm64-v8a-release.apk`.
 The 161.0.1-r1 release synchronizes the official 161.0.1 baseline on top of `161.0-r2`. The upstream
 delta spans 556 files and is almost entirely localization; 85 locale `values-*/strings.xml` files
 conflicted on line endings only, and the delta adds no English string, so each resolves to the fork. The

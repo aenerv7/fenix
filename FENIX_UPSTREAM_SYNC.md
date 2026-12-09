@@ -883,6 +883,82 @@ Gecko, C++, Rust, or Gecko locale source changed. The exact official arm64-v8a v
 and the official APK SHA-256 is
 `C4571CBB071D161E493932139821D09348962236023024EB796EA59B4EDC9C72`.
 
+## Firefox Android 162.0 synchronization
+
+The 162.0 update was prepared from the official `FIREFOX-ANDROID_162_0_RELEASE` tag (`28eab01ab96b`) on the
+candidate branch `sync/firefox-android-162.0`, starting from the 161.0.1-r1 tree. The upstream delta spans
+16248 files (4419 added, 1393 deleted, 10190 modified, 246 renamed; 580279 insertions, 417649 deletions).
+
+`git apply --3way` rejected the delta, so the tree came from `git merge-tree --write-tree` with the 161.0.1
+tag as the merge base. 116 paths conflicted: 72 locale `values-*/strings.xml`, the English
+`values/strings.xml`, 12 delete/modify pairs for features the fork removes, and 31 files under
+`mobile/android` and `python/`.
+
+### Conflicts
+
+Line endings again produced most of the locale conflicts: the fork's copies are CRLF and upstream's are
+LF. Each conflicted strings file was merged from line-ending-normalized copies with `git merge-file`, and
+the hunks that remained were re-translations of strings the fork carries, so they resolved to the fork.
+The English file gained 39 of the 41 strings the delta adds; `contextmenu_open_in_tab_group` was restored
+because the new `TabGroupContextMenuCandidate` refers to it. `values-zh-rCN` received 34 translations
+upstream does not carry, and two duplicates introduced by the merge were collapsed.
+
+The 12 delete/modify pairs are features the fork removes: the Wrexham widget files, `PasswordsMenuItemProvider`
+and its test, `ShowPlayStoreReviewPromptTest`, and the beta and release `AndroidManifest.xml` files. All of
+them stay deleted.
+
+### Upstream moves the fork adopts
+
+- The menu was rewritten: `MenuFragment`, `MenuScaffold`, `MenuBuilder`, the per-target menu configurations
+  under `components/menu/configuration`, and `CustomizeMenuFragment` replace `MenuDialogFragment`,
+  `MainMenu`, `CustomTabMenu`, `MenuBanner`, and `MenuNavigationMiddleware`, which upstream deleted. The
+  default-browser banner is now a menu item provided by `DefaultBrowserMenuItemProvider`.
+- `TabGroupContextMenuCandidate` extracts the "open in tab group" candidate from `BrowserFragment`, and
+  `ContextMenuCandidate.defaultCandidates` takes `additionalTabCandidates`.
+- `ExpandedTabGroupActions` moved to `ExpandedTabGroupActionsBuilder.kt`, and `shareTabGroup` became a
+  fragment extension that owns the ColorOS thumbnail workaround.
+- `InteractableList` was rewritten around a drop animation (`droppedItemOffset`, `dropProgress`,
+  `onDraggedItemPositioned`) and keeps the fork's offset-cache behaviour inside `offsetFromLayout`.
+- `BaseBrowserFragment` replaces the `onActivityResult` override with an `ActivityResultLauncher` for the
+  PIN and WebAuthn prompts, and picture-in-picture moved into `PictureInPictureActivity` with
+  `PictureInPictureMiddleware`.
+- The build toolchain moved to Gradle 9.9.1 and JDK 25.0.5+8; `tools/fenix/mach-local.ps1` points at the new
+  JDK and the repository-local `GRADLE_USER_HOME` lists it as a toolchain.
+
+### Fork behaviour reapplied
+
+- The list keeps `resetImmediately()` and `resetForItemChange()` on `ListInteractionState`, implemented on
+  top of the new drop animation.
+- The "open in tab group" candidate keeps the fork's dynamic label through `copy(labelProvider = ...)`, so
+  it reads "Open in tab group" or "Open in new tab group" depending on the parent tab.
+- `onAddNewTabClick` stays non-nullable in the new builder, so upstream's `else null` branch becomes `else {}`.
+- The tray's share action uses the shared `shareTabGroup`, which already contains the fork's ColorOS
+  thumbnail workaround, and the obsolete controller-based implementation is gone.
+- `FenixMenuItem.Passwords` still maps to an `EmptyMenuItemProvider`, the autofill service stays
+  unregistered, and the review prompt stays out.
+
+### Limited-time activity policy
+
+The Wrexham A.F.C. homepage widget is now integrated across the app: `SportsWidgetState` and
+`SportsWidgetReducer`, `AppAction.SportsWidgetAction`, `AppState.sportsWidgetState`,
+`Components.setupSportsWidgetState`, the `Sports` Merino fetcher wired in `FenixApplication`, the
+`home/sports` UI, `Homepage` rendering, and two settings. It is a fixed-term sponsorship campaign, so it is
+removed at the product level again: state, actions, reducer, fetcher, UI, settings, preference keys,
+Nimbus feature, badge artwork, and the 25 `wrex_widget_*` strings. The unrelated awesomebar sports
+suggestions are retained.
+
+### Release pins and hazards
+
+The release uses the pinned official 162.0 arm64-v8a GeckoView package recorded in
+`FENIX_UPSTREAM_GECKOVIEW.json`; local GeckoView packaging remains prohibited because no Fenix-authored
+Gecko, C++, Rust, or Gecko locale source changed. The exact official arm64-v8a versionCode is `2016200154`,
+and the official APK SHA-256 is
+`975C78FB3D2669750A83751BA5BD23C8D5A57B225E424980C5CEDCC2F1CC818E`.
+
+The delta advances `CLOBBER` to the 2026-12-02 merge day, so one full local Gecko build is required before
+`assembleDebug` and `testDebugUnitTest` can run. 83 files under `docs/` changed, so the documentation gate
+is rerun into a new output directory.
+
 ## Source-to-binary traceability
 
 If APKs are distributed, record their SHA-256 hashes and the exact Fenix tag in release notes. The
