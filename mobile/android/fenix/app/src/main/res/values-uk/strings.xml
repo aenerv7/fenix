@@ -1684,9 +1684,9 @@
   <!-- Tab group color: Pink -->
   <string name="tab_group_color_pink">Рожевий</string>
   <!-- Tab group color: Purple -->
-  <string name="tab_group_color_purple">Бузковий</string>
+  <string name="tab_group_color_purple">Пурпуровий</string>
   <!-- Tab group color: Blue -->
-  <string name="tab_group_color_blue">Блакитний</string>
+  <string name="tab_group_color_blue">Синій</string>
   <!-- Tab group color: Cyan -->
   <string name="tab_group_color_cyan">Бірюзовий</string>
   <!-- Tab group color: Green -->
@@ -2983,7 +2983,7 @@
     %1$.1f is the data remaining in GB (for example "8.3").
     %2$.1f is the total monthly allowance in GB (for example "50.0").
   -->
-  <string name="ip_protection_data_limit_value">Залишилося %1$.1f ГБ з %2$.1f ГБ</string>
+  <string name="ip_protection_data_limit_value" tools:ignore="UnusedResources">Залишилося %1$.1f ГБ з %2$.1f ГБ</string>
   <!--
     Text shown below the data usage bar describing when the monthly allowance resets.
     %1$.0f is the total monthly data allowance in GB (for example "50").

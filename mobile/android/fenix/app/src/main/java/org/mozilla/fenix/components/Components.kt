@@ -143,7 +143,7 @@ class Components(
             applicationScope,
         )
     }
-    val services by lazy { Services(context, core.store, backgroundServices.accountManager) }
+    val services by lazy { Services(context, core.store, backgroundServices.accountManager, settings) }
     val core by lazy {
         Core(context, analytics.crashReporter, strictMode, performance.visualCompletenessQueue, applicationScope)
     }
@@ -560,6 +560,7 @@ class Components(
                 DefaultTabRepository(
                     browserStore = core.store,
                     tabsUseCases = useCases.tabsUseCases,
+                    fenixBrowserUseCases = useCases.fenixBrowserUseCases,
                 ),
             tabGroupRepository = core.tabGroupRepository,
             isInactiveTabsEnabled = settings::inactiveTabsAreEnabled,

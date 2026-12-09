@@ -37,7 +37,8 @@ class TabGroupFlowTelemetryMiddleware : Middleware<TabGroupFlowState, TabGroupAc
                 tabGroupTelemetry.recordSaveClicked(context = store.state)
             }
 
-            is TabGroupAction.TabAddedToExistingTabGroup -> {
+            is TabGroupAction.TabAddedToExistingTabGroup,
+            is TabGroupAction.TabMovedToExistingTabGroup -> {
                 tabGroupTelemetry.recordTabAddedToGroup(1)
             }
 
@@ -74,6 +75,7 @@ class TabGroupFlowTelemetryMiddleware : Middleware<TabGroupFlowState, TabGroupAc
             is TabGroupAction.UngroupConfirmed,
             is TabGroupAction.UngroupConfirmationRequested,
             is TabGroupAction.NameChanged,
+            is TabGroupAction.TabGroupsUpdated,
             is TabGroupAction.CollectionsMigrationCardDismissed -> {}
         }
     }

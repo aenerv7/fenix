@@ -11,6 +11,14 @@
   <string name="bookmark_close_search_description">Doties atpakaļ un aizvērt meklēšanu</string>
   <!-- Placeholder text shown in search bar when using tabs search -->
   <string name="tab_search_hint">Meklēt cilnes</string>
+  <!-- Placeholder text shown in the search bar when using application search engines -->
+  <string name="application_search_hint">Ievadiet meklējamos vārdus</string>
+  <!-- The header text displayed on the private tabs page when no private tabs are open -->
+  <string name="tab_manager_empty_private_tabs_page_header">Privātā pārlūkošana</string>
+  <!-- The supplementary text displayed on the private tabs page when no private tabs are open. %1$s is the name of the app (for example "Firefox") -->
+  <string name="tab_manager_empty_private_tabs_page_description">%1$s neatcerēsies jūsu vēsturi vai sīkdatnes, taču tiks saglabātas jaunas grāmatzīmes.</string>
+  <!-- The header text displayed on the normal tabs page when no normal tabs are open -->
+  <string name="tab_manager_empty_normal_tabs_page_header">Izveidojiet jaunu cilni, lai sāktu meklēšanu</string>
   <!-- Tab tray multi select title in app bar. %1$d is the number of tabs selected -->
   <string name="tab_tray_multi_select_title">Atlasītas: %1$d</string>
   <!-- Label of button in create collection dialog for creating a new collection -->
@@ -42,6 +50,14 @@
   <string name="browser_menu_add_to_tab_group">Pievienot kopai</string>
   <!-- Browser menu label for moving a tab to a tab group -->
   <string name="browser_menu_move_to_tab_group">Pārvietot uz kopu</string>
+  <!-- Button in the banner prompting the user to set Firefox as their default browser (tapping it sets the app as default browser on the device) -->
+  <string name="browser_menu_default_banner_button">Padarīt par noklusējuma</string>
+  <!-- Title text in a banner displayed within the menu to promote the customize menu feature. -->
+  <string name="browser_menu_customize_banner_title">Izvēlne, kas Tev der</string>
+  <!-- Subtext in a banner within the menu to promote the customize menu feature. -->
+  <string name="browser_menu_customize_banner_subtitle">Samaini secību vai paslēp to, ko neizmanto!</string>
+  <!-- Label of the button in a banner within the menu to promote the customize menu feature. Tapping it opens the screen where the user can customize the menu. -->
+  <string name="browser_menu_customize_banner_button">Pielāgot izvēlni</string>
   <!-- Accessibility description for the toolbar button displayed when the page the user is on has a video that can be opened in a picture-in-picture window -->
   <string name="browser_toolbar_picture_in_picture">Attēls attēlā</string>
   <!-- Accessibility description for the toolbar button displayed while the current page's video is playing in a picture-in-picture window. Tapping the button closes that window. -->
@@ -164,6 +180,16 @@
   <string name="extension_process_crash_dialog_disable_extensions_button_text">Turpināt ar atspējotiem paplašinājumiem</string>
   <!-- Text shown in the snackbar action button that lets the user retry an add-on operation that just failed. -->
   <string name="addon_failure_retry_action">Atkārtot</string>
+  <!-- Sync preferences - Title of the error message displayed if syncing fails -->
+  <string name="account_sync_error_title">Nevarēja vienādot datus</string>
+  <!-- Sync preferences - Title of the error message displayed if syncing fails because the user needs to re-authenticate -->
+  <string name="account_error_title">Konta kļūda. Lūgums vēlreiz pieteikties, lai atsāktu vienādošanu.</string>
+  <!-- Sync preferences - Body of the sync error message. %1$s is the date of the last successful sync. -->
+  <string name="account_error_last_sync">Pēdējā vienādošana: %1$s</string>
+  <!-- Sync preferences - Body of the sync error message. Displayed after "Last sync:" (account_error_last_sync) instead of a date, when the account has never successfully synced in the past. -->
+  <string name="account_error_never_synced">nekad</string>
+  <!-- Sync preferences - Link button in the sync error message. Clicking it retries syncing. -->
+  <string name="account_sync_error_retry">Mēģināt vēlreiz</string>
   <!-- Preference category for sync controls -->
   <string name="preferences_category_sync">Vienādotie dati</string>
   <!-- Summary for the sync preference category. -->
@@ -424,8 +450,28 @@
   <string name="ip_protection_settings_title">Iebūvēts VPN</string>
   <!-- Link text that opens additional information about the browser VPN -->
   <string name="ip_protection_learn_more">Uzzināt vairāk</string>
+  <!--
+    Title for the VPN data reset upsell card that is shown when a user is using VPN without a Firefox account and their data gets refreshed.
+    %1$s is the data limit in gigabytes that they are allowed to use without an account (e.g 50)
+  -->
+  <string name="ip_protection_settings_message_gpi_reset_upsell_title">%1$s GB no VPN, atjaunots un gatavs izmantošanai</string>
+  <!-- Message for the VPN data reset upsell card that is shown when a user is using VPN without a Firefox account, and their data gets refreshed. -->
+  <string name="ip_protection_settings_message_gpi_reset_upsell_message">Ieslēdz VPN papildu privātuma uzlabošanai bez maksas katru mēnesi!</string>
   <!-- Accessibility description for the button that closes promotional banners or messages on the VPN settings screen (without triggering any effect) -->
   <string name="ip_protection_settings_message_dismiss">Noraidīt</string>
+  <!--
+    Title for the VPN sign-in upsell message.
+    %1$s is the VPN data limit in gigabytes after signing in (for example, 50).
+  -->
+  <string name="ip_protection_settings_message_gpi_upsell_title">Palielini VPN datu ierobežojumu līdz %1$s GB</string>
+  <!-- Action label for the VPN sign-in upsell message. -->
+  <string name="ip_protection_settings_message_gpi_upsell_action">Pieteikties</string>
+  <!--
+    Data usage shown on the browser VPN settings screen.
+    %1$.1f is the data remaining in GB (for example "8.3"). The remaining amount and its unit are shown in bold; keep the <b> and </b> tags around them
+    %2$.1f is the total monthly allowance in GB (for example "50.0").
+  -->
+  <string name="ip_protection_data_limit_value_styled"><![CDATA[Atlikuši <b>%1$.1f GB</b> no %2$.1f GB]]></string>
   <!-- Badge label shown in the menu item when the browser VPN has an error -->
   <string name="ip_protection_menu_error">Kļūda</string>
   <!-- Badge label shown in the VPN menu item when the user is eligible for the feature but needs to authenticate / authorize to enable it -->
@@ -605,39 +651,6 @@
 
   <!-- ==== End of Terms of use popup prompt. ==== -->
 
-  <!--
-    Sports widget
-
-    Label shown on the sports widget scoreboard when a match is currently being played live.
-  -->
-  <string name="wrex_widget_match_live">TIEŠRAIDE</string>
-  <!-- Label shown on the sports widget match status badge when the start of a match has been delayed. -->
-  <string name="wrex_widget_match_delayed">Kavējas</string>
-  <!-- Label shown on the sports widget match status badge when a match has been suspended after it started. -->
-  <string name="wrex_widget_match_suspended">Apturēts</string>
-  <!-- Label shown on the sports widget match status badge when a match has been postponed to a later date. -->
-  <string name="wrex_widget_match_postponed">Atlikts</string>
-  <!-- Sports widget menu item to view the team's match results. -->
-  <string name="wrex_widget_results">Iznākumi</string>
-  <!-- Sports widget menu item to view the league standings table. -->
-  <string name="wrex_widget_standings">Kopvērtējums</string>
-  <!-- Sports widget menu item to browse the team's wallpapers. -->
-  <string name="wrex_widget_wallpapers">Tapetes</string>
-  <!-- Sports widget menu item to remove the widget from the homepage. -->
-  <string name="wrex_widget_remove_widget">Noņemt logrīku</string>
-  <!-- Content description (for accessibility, not displayed) for the overflow (more options) menu button on the sports widget card. -->
-  <string name="wrex_widget_more_options_content_description">Vairāk iespēju</string>
-  <!--
-    Content description (for accessibility, not displayed) used for the sports widget card header announcing a live match.
-    %s is the name of the competition the match belongs to (e.g. "FA Cup").
-  -->
-  <string name="wrex_widget_live_game_content_description">%s, spēle tiešraidē</string>
-  <!--
-    Content description (for accessibility, not displayed) for a paginated item.
-    %1$s is the name of the competition the match belongs to (e.g. "FA Cup"),
-    %2$d is the current page number, and %3$d is the total number of pages.
-  -->
-  <string name="wrex_widget_page_position_content_description">%1$s, %2$d. lapa no %3$d</string>
   <!--
     Collections migration homepage card
 

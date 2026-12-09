@@ -2978,7 +2978,7 @@
     %1$.1f is the data remaining in GB (for example "8.3").
     %2$.1f is the total monthly allowance in GB (for example "50.0").
   -->
-  <string name="ip_protection_data_limit_value">เหลือ %1$.1f GB จาก %2$.1f GB</string>
+  <string name="ip_protection_data_limit_value" tools:ignore="UnusedResources">เหลือ %1$.1f GB จาก %2$.1f GB</string>
   <!--
     Text shown below the data usage bar describing when the monthly allowance resets.
     %1$.0f is the total monthly data allowance in GB (for example "50").
@@ -4281,22 +4281,6 @@
   <string name="terms_of_use_prompt_body_line_two_alternative_link" tools:ignore="UnusedResources">ที่นี่</string>
   <!-- ==== End of Terms of use popup prompt. ==== -->
 
-  <!--
-    Sports widget
-
-    Label shown on the sports widget scoreboard when a match is currently being played live.
-  -->
-  <string name="wrex_widget_match_live">สด</string>
-  <!-- Label shown on the sports widget match status badge when the start of a match has been delayed. -->
-  <string name="wrex_widget_match_delayed">ล่าช้า</string>
-  <!-- Label shown on the sports widget match status badge when a match has been suspended after it started. -->
-  <string name="wrex_widget_match_suspended">ถูกระงับ</string>
-  <!-- Label shown on the sports widget match status badge when a match has been postponed to a later date. -->
-  <string name="wrex_widget_match_postponed">เลื่อนออกไป</string>
-  <!-- Sports widget action label to refresh match data after an error. -->
-  <string name="wrex_widget_error_refresh">เรียกใหม่</string>
-  <!-- Sports widget menu item to view the team's match results. -->
-  <string name="wrex_widget_results">ผลลัพธ์</string>
   <!--
     Privacy notice homepage banner
 

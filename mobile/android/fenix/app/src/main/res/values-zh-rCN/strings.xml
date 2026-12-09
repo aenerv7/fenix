@@ -2996,7 +2996,7 @@
   <!-- Title of warning dialog if users have no device authentication set up -->
   <string name="logins_warning_dialog_title_2">保护您保存的密码</string>
   <!-- Message of warning dialog if users have no device authentication set up -->
-  <string name="logins_warning_dialog_message_2">设置设备锁定图案、PIN 或密码以保护您保存的密码，避免他人盗用。</string>
+  <string name="logins_warning_dialog_message_2">请设置设备锁定图案、PIN 或密码，以保护您保存的密码，防止他人在取得设备后获知。</string>
   <!-- Negative button to ignore warning dialog if users have no device authentication set up -->
   <string name="logins_warning_dialog_later">稍后</string>
   <!-- Positive button to send users to set up a pin of warning dialog if users have no device authentication set up -->
@@ -3060,7 +3060,7 @@
     %1$.1f is the data remaining in GB (for example "8.3").
     %2$.1f is the total monthly allowance in GB (for example "50.0").
   -->
-  <string name="ip_protection_data_limit_value">剩余 %1$.1f GB / %2$.1f GB</string>
+  <string name="ip_protection_data_limit_value" tools:ignore="UnusedResources">剩余 %1$.1f GB / %2$.1f GB</string>
   <!--
     Text shown below the data usage bar describing when the monthly allowance resets.
     %1$.0f is the total monthly data allowance in GB (for example "50").
@@ -3179,6 +3179,10 @@
   <string name="preferences_credit_cards_save_and_autofill_cards_2">保存和填写付款方式</string>
   <!-- Preference summary for saving and autofilling payment method data. %s is the name of the app (for example "Firefox"). -->
   <string name="preferences_credit_cards_save_and_autofill_cards_summary_2">%s 会加密您保存的所有付款方式</string>
+  <!-- Preference for saving the security codes of credit cards. -->
+  <string name="preferences_credit_cards_save_security_codes">保存安全码</string>
+  <!-- Preference summary for saving the security codes of credit cards. %s is the name of the app (for example "Firefox"). -->
+  <string name="preferences_credit_cards_save_security_codes_summary">%s 会加密保存卡号和安全码，以便日后快速支付</string>
   <!-- Preference option for syncing credit cards across devices. This is displayed when the user is not signed into sync -->
   <string name="preferences_credit_cards_sync_cards_across_devices">跨设备同步信用卡信息</string>
   <!-- Preference option for syncing credit cards across devices. This is displayed when the user is signed into sync -->
@@ -3215,6 +3219,8 @@
   <string name="credit_cards_expiration_date_year">到期年份</string>
   <!-- The header for the name on the credit card -->
   <string name="credit_cards_name_on_card">卡面姓名</string>
+  <!-- The header for the optional security code of a credit card. CVV is the abbreviation of the card security code. -->
+  <string name="credit_cards_cvv_optional">CVV（选填）</string>
   <!-- The text for the "Delete card" menu item for deleting a credit card -->
   <string name="credit_cards_menu_delete_card">删除卡片</string>
   <!-- The text for the "Delete card" button for deleting a credit card -->
@@ -3231,20 +3237,30 @@
   <string name="credit_cards_cancel_button">取消</string>
   <!-- Title of the "Saved cards" screen -->
   <string name="credit_cards_saved_cards">保存的卡片</string>
+  <!-- Text in the saved cards list that indicates the security code for a credit card is being stored -->
+  <string name="credit_cards_cvv_saved">CVV 已保存</string>
   <!-- Error message for card number validation -->
   <string name="credit_cards_number_validation_error_message_2">请输入有效卡号</string>
   <!-- Error message for card name on card validation -->
   <string name="credit_cards_name_on_card_validation_error_message_2">请输入姓名</string>
+  <!-- Error message for a credit card security code that does not meet the 3-digit length requirement. -->
+  <string name="credit_cards_cvv_validation_error_message">安全码必须为 3 位数字</string>
+  <!-- Error message for a credit card security code that does not meet the 4-digit length requirement (used for American Express cards only) -->
+  <string name="credit_cards_cvv_amex_validation_error_message">美国运通卡的安全码应为 4 位数字</string>
   <!-- Message displayed in biometric prompt displayed for authentication before allowing users to view their saved credit cards -->
   <string name="credit_cards_biometric_prompt_message">解锁后即可查看保存的卡片信息</string>
   <!-- Title of warning dialog if users have no device authentication set up -->
   <string name="credit_cards_warning_dialog_title_2">保护您保存的付款方式</string>
   <!-- Message of warning dialog if users have no device authentication set up -->
-  <string name="credit_cards_warning_dialog_message_3">设置设备锁定图案、PIN 或密码以保护您保存的付款方式，避免他人盗用。</string>
+  <string name="credit_cards_warning_dialog_message_3">请设置设备锁定图案、PIN 或密码，以保护您保存的付款方式，防止他人在取得设备后获知。</string>
   <!-- Positive button to send users to set up a pin of warning dialog if users have no device authentication set up -->
   <string name="credit_cards_warning_dialog_set_up_now">立即设置</string>
   <!-- Negative button to ignore warning dialog if users have no device authentication set up -->
   <string name="credit_cards_warning_dialog_later">以后再说</string>
+  <!-- Title of the dialog shown on Android Automotive OS (in cars) when users have no device authentication set up and try to access their saved passwords, payment methods, or sign in to their account -->
+  <string name="automotive_authentication_setup_dialog_title">保护敏感数据</string>
+  <!-- Message of the dialog shown on Android Automotive OS (in cars) when users have no device authentication set up and try to access their saved passwords, payment methods, or sign in to their account -->
+  <string name="automotive_authentication_setup_dialog_message">请设置设备锁定图案、PIN 或密码，以保护您保存的敏感数据，防止他人在驾驶您的车时获知。</string>
   <!-- Title of PIN verification dialog to direct users to re-enter their device credentials to access their credit cards -->
   <string name="credit_cards_biometric_prompt_message_pin">解锁设备</string>
   <!-- Message displayed in biometric prompt for authentication, before allowing users to use their stored payment method information -->
@@ -4772,9 +4788,7 @@
 <string name="ai_controls_listen_to_page_description">你的设备可能会使用 AI 朗读内容。文本和音频不会外泄。</string>
 <string name="ai_controls_listen_to_page_title">朗读页面</string>
 <string name="automotive_authentication_setup_dialog_cancel">取消</string>
-<string name="automotive_authentication_setup_dialog_message">设置设备解锁图案、PIN 或密码，以防他人在驾驶你的汽车时访问你保存的敏感数据。</string>
 <string name="automotive_authentication_setup_dialog_set_up_now">立即设置</string>
-<string name="automotive_authentication_setup_dialog_title">保护你的敏感数据</string>
 <string name="browser_menu_extension_review_update_description">查看设置以更新</string>
 <string name="browser_menu_extensions_review_update_description">查看 %1$s 的更新</string>
 <string name="browser_menu_read_or_listen">阅读模式，阅读或朗读页面</string>
@@ -4792,4 +4806,38 @@
 <string name="preferences_menu">菜单</string>
 <string name="preferences_open_links_in_youtube">在 YouTube 应用中打开链接</string>
 <string name="reader_mode_panel_content_description_2">阅读模式选项</string>
+<string name="browser_menu_move_to_tab_group">移动到群组</string>
+<string name="browser_menu_preview_heading_content_description">菜单预览，此处无法激活项目。</string>
+<string name="browser_menu_section_accounts_and_settings">账户与设置</string>
+<string name="browser_menu_section_library">我的足迹</string>
+<string name="browser_menu_section_new_tab">新建标签页</string>
+<string name="browser_menu_section_page_controls">页面控制</string>
+<string name="browser_menu_section_tools">工具</string>
+<string name="browser_toolbar_picture_in_picture">画中画</string>
+<string name="browser_toolbar_picture_in_picture_close">关闭画中画</string>
+<string name="certificate_details_panel_eu_trust_mark_content_description">欧盟信任标志</string>
+<string name="certificate_details_panel_issued_to_label">证书颁发给：</string>
+<string name="certificate_details_panel_verified_by_label">验证者：</string>
+<string name="collections_migration_card_close_button_content_description">关闭</string>
+<string name="connection_security_panel_view_certificate_details">查看证书详情</string>
+<string name="contextmenu_open_in_tab_group">在标签页群组中打开</string>
+<string name="customize_menu_cannot_hide_section">无法隐藏此分区</string>
+<string name="menu_customize_reset_dialog_cancel">取消</string>
+<string name="menu_customize_reset_dialog_message">此操作会移除自定义设置，且无法撤销。</string>
+<string name="menu_customize_reset_dialog_reset">重置</string>
+<string name="menu_customize_reset_dialog_title">重置为默认菜单？</string>
+<string name="nova_onboarding_sync_pairing_body"><![CDATA[没有二维码？请在计算机上打开 <b>firefox.com/pair</b>。]]></string>
+<string name="nova_onboarding_sync_pairing_email_button">使用邮箱登录</string>
+<string name="nova_onboarding_sync_pairing_scan_button">扫描配对码</string>
+<string name="nova_onboarding_sync_pairing_title">扫描以完成与计算机的配对</string>
+<string name="preferences_enable_sync_summary_sync_disabled_2">正在使用你的账户中保存的数据。</string>
+<string name="preferences_search_widget_in_home_screen">将搜索小组件添加到主屏幕</string>
+<string name="sign_in_promo_description">开始同步标签页、书签、密码等内容。</string>
+<string name="sign_in_promo_title">登录</string>
+<string name="snackbar_action_view">查看</string>
+<string name="snackbar_tab_added_to_group">已添加到 %1$s</string>
+<string name="snackbar_tab_moved_to_group">已移动到 %1$s</string>
+<string name="unsubmitted_crash_dialog_positive_button_3">发送崩溃报告</string>
+<string name="unsubmitted_crash_requested_by_devs_dialog_never_button_2">不再显示</string>
+<string name="unsubmitted_crash_requested_by_devs_learn_more_2">详细了解</string>
 </resources>

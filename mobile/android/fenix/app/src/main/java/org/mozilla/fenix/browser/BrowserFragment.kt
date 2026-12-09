@@ -208,7 +208,11 @@ class BrowserFragment : BaseBrowserFragment(), UserInteractionHandler, SystemIns
     }
 
     private fun setupToolbarSwipeBehavior(settings: Settings, components: Components) {
-        if (!settings.isTabStripEnabled && settings.isSwipeToolbarToSwitchTabsEnabled) {
+        if (
+            !settings.isTabStripEnabled &&
+                !settings.shouldShowTabGroupsStrip &&
+                settings.isSwipeToolbarToSwitchTabsEnabled
+        ) {
             binding.gestureLayout.addGestureListener(
                 ToolbarHorizontalGesturesHandler(
                     activity = requireActivity(),
@@ -395,8 +399,12 @@ class BrowserFragment : BaseBrowserFragment(), UserInteractionHandler, SystemIns
                             ),
                     )
             },
-            navigateToIpProtection = {
-                IPProtectionBottomSheetFragment.showPrompt(fragment = this, surface = IPProtectionSurface.BROWSER)
+            navigateToIpProtection = { promptDetails ->
+                IPProtectionBottomSheetFragment.showPrompt(
+                    fragment = this,
+                    surface = IPProtectionSurface.BROWSER,
+                    promptDetails = promptDetails,
+                )
             },
         )
     }
@@ -530,105 +538,41 @@ class BrowserFragment : BaseBrowserFragment(), UserInteractionHandler, SystemIns
                 requireContext(),
                 { true },
             )
-        val tabsUseCases = context.components.useCases.tabsUseCases
-        val tabGroupLinkUseCases = context.components.core.tabGroupLinkUseCases
-        val snackbarDelegate = ContextMenuSnackbarDelegate()
-        val defaultCandidates =
-            if (requireComponents.settings.nativeShareSheetEnabled && isSystemShareSheetSupported) {
-                NativeShareSheetContextMenuCandidate.defaultCandidates(
-                    context = context,
-                    tabsUseCases = tabsUseCases,
-                    contextMenuUseCases = context.components.useCases.contextMenuUseCases,
-                    shareUseCases = context.components.useCases.shareUseCases,
-                    getShareItems = {
-                        listOf(
-                            ShareData(
-                                title = context.getString(contextMenuR.string.mozac_feature_contextmenu_share_link),
-                                text = it,
-                                url = it,
-                                private = getCurrentTab()?.content?.private == true,
-                            )
-                        )
-                    },
-                    snackBarParentView = view,
-                    snackbarDelegate = snackbarDelegate,
-                    downloadsLocation = {
-                        DownloadLocationManager(
-                                requireComponents.settings,
-                                requireContext().contentResolver,
-                            )
-                            .defaultLocation
-                    },
-                    navigateToShareFragment = ::navigateToShareFragment,
-                )
-            } else {
-                ContextMenuCandidate.defaultCandidates(
-                    context = context,
-                    tabsUseCases = tabsUseCases,
-                    contextMenuUseCases = context.components.useCases.contextMenuUseCases,
-                    snackBarParentView = view,
-                    snackbarDelegate = snackbarDelegate,
-                    downloadsLocation = {
-                        DownloadLocationManager(
-                                requireComponents.settings,
-                                requireContext().contentResolver,
-                            )
-                            .defaultLocation
-                    },
-                )
-            }
-        val openInNewTabCandidate =
-            ContextMenuCandidate.createOpenInNewTabCandidate(
+        val tabGroupCandidates = listOf(createOpenInNewTabInGroupCandidate(context))
+        return if (requireComponents.settings.nativeShareSheetEnabled && isSystemShareSheetSupported) {
+            NativeShareSheetContextMenuCandidate.defaultCandidates(
                 context = context,
-                tabsUseCases = tabsUseCases,
+                tabsUseCases = context.components.useCases.tabsUseCases,
+                contextMenuUseCases = context.components.useCases.contextMenuUseCases,
+                shareUseCases = context.components.useCases.shareUseCases,
+                getShareItems = {
+                    listOf(
+                        ShareData(
+                            title = context.getString(contextMenuR.string.mozac_feature_contextmenu_share_link),
+                            text = it,
+                            url = it,
+                            private = getCurrentTab()?.content?.private == true,
+                        )
+                    )
+                },
                 snackBarParentView = view,
-                snackbarDelegate = snackbarDelegate,
-                parentId = { null },
+                snackbarDelegate = ContextMenuSnackbarDelegate(),
+                downloadsLocation = ::defaultDownloadsLocation,
+                navigateToShareFragment = ::navigateToShareFragment,
+                additionalTabCandidates = tabGroupCandidates,
             )
-        val openInTabGroupCandidate =
-            ContextMenuCandidate.createOpenInNewTabCandidate(
-                    context = context,
-                    tabsUseCases = tabsUseCases,
-                    snackBarParentView = view,
-                    snackbarDelegate = snackbarDelegate,
-                    additionalValidation = { _, _ -> context.components.settings.tabGroupsEnabled },
-                    parentId = { null },
-                    onTabCreated = { parent, tabId ->
-                        viewLifecycleOwner.lifecycleScope.launch {
-                            tabGroupLinkUseCases.addTabToGroupOrCreateGroup(
-                                parentTabId = parent.id,
-                                tabId = tabId,
-                                newGroupTitle = { groupNumber ->
-                                    context.getString(R.string.create_tab_group_form_default_name, groupNumber)
-                                },
-                            )
-                        }
-                    },
-                )
-                .copy(
-                    id = "fenix.contextmenu.open_in_tab_group",
-                    label = context.getString(R.string.context_menu_open_link_in_tab_group),
-                    labelProvider = { parent, _ ->
-                        val label =
-                            if (tabGroupLinkUseCases.isTabInGroup(parent.id)) {
-                                R.string.context_menu_open_link_in_tab_group
-                            } else {
-                                R.string.context_menu_open_link_in_new_tab_group
-                            }
-                        context.getString(label)
-                    },
-                )
-
-        val candidatesWithTabGroup = defaultCandidates.flatMap { candidate ->
-            if (candidate.id == openInNewTabCandidate.id) {
-                listOf(openInTabGroupCandidate, openInNewTabCandidate)
-            } else {
-                listOf(candidate)
-            }
-        }
-
-        return candidatesWithTabGroup +
-            ContextMenuCandidate.createOpenInExternalAppCandidate(
+        } else {
+            ContextMenuCandidate.defaultCandidates(
+                context = context,
+                tabsUseCases = context.components.useCases.tabsUseCases,
+                contextMenuUseCases = context.components.useCases.contextMenuUseCases,
+                snackBarParentView = view,
+                snackbarDelegate = ContextMenuSnackbarDelegate(),
+                downloadsLocation = ::defaultDownloadsLocation,
+                additionalTabCandidates = tabGroupCandidates,
+            )
+        } +
+            createOpenInExternalAppCandidate(
                 requireContext(),
                 contextMenuCandidateAppLinksUseCases,
             ) +
@@ -666,6 +610,31 @@ class BrowserFragment : BaseBrowserFragment(), UserInteractionHandler, SystemIns
                 navOptions = NavOptions.Builder().setPopUpTo(popUpToId, false).build(),
             )
     }
+
+    private fun defaultDownloadsLocation() =
+        DownloadLocationManager(requireComponents.settings, requireContext().contentResolver).defaultLocation
+
+    private fun createOpenInNewTabInGroupCandidate(context: Context) =
+        TabGroupContextMenuCandidate.createOpenInNewTabInGroupCandidate(
+                resources = context.resources,
+                tabGroupsEnabled = context.components.settings.tabGroupsEnabled,
+                tabGroupsStripEnabled = context.components.settings.tabGroupsStripEnabled,
+                tabsUseCases = context.components.useCases.tabsUseCases,
+                tabDataCoordinator = context.components.tabDataCoordinator,
+                appStore = context.components.appStore,
+                scope = viewLifecycleOwner.lifecycleScope,
+            )
+            .copy(
+                labelProvider = { parent, _ ->
+                    val label =
+                        if (context.components.core.tabGroupLinkUseCases.isTabInGroup(parent.id)) {
+                            R.string.context_menu_open_link_in_tab_group
+                        } else {
+                            R.string.context_menu_open_link_in_new_tab_group
+                        }
+                    context.getString(label)
+                }
+            )
 
     private fun createOpenWithGoogleLensCandidate(context: Context) =
         ContextMenuCandidate(

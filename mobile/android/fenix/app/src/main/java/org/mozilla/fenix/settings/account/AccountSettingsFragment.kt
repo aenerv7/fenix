@@ -58,10 +58,17 @@ class AccountSettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFr
     private lateinit var accountManager: FxaAccountManager
     private lateinit var accountSettingsStore: AccountSettingsFragmentStore
     private lateinit var accountSettingsInteractor: AccountSettingsInteractor
+
+    private val deviceConstellation by lazy {
+        accountManager.authenticatedAccount()?.deviceConstellation()
+    }
     private val args by navArgs<AccountSettingsFragmentArgs>()
 
     private val isNewUiEnabled: Boolean
         get() = requireComponents.settings.accountSettingsNewUi
+
+    private val isSyncDecouplingEnabled: Boolean
+        get() = requireComponents.settings.syncDecouplingEnabled
 
     // Navigate away from this fragment when we encounter auth problems or logout events.
     private val accountStateObserver =
@@ -164,7 +171,9 @@ class AccountSettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFr
                             } else {
                                 LastSyncTime.Success(getLastSynced(requireContext()))
                             },
-                        deviceName = requireComponents.backgroundServices.defaultDeviceName(requireContext()),
+                        deviceName =
+                            deviceConstellation?.state()?.currentDevice?.displayName
+                                ?: requireComponents.backgroundServices.defaultDeviceName(requireContext()),
                     )
                 ) {
                     AccountSettingsFragmentStore(it)
@@ -187,7 +196,6 @@ class AccountSettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFr
         setupPreferenceListeners()
     }
 
-    @Suppress("LongMethod", "CyclomaticComplexMethod")
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         val isNewUiEnabled = requireComponents.settings.accountSettingsNewUi
         val layout =
@@ -197,6 +205,13 @@ class AccountSettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFr
                 R.xml.account_settings_preferences_old_ui
             }
         setPreferencesFromResource(layout, rootKey)
+        setPreferencesVisibility()
+    }
+
+    private fun setPreferencesVisibility() {
+        if (isNewUiEnabled) {
+            requirePreference<Preference>(R.string.pref_key_sync_enable_sync).isVisible = isSyncDecouplingEnabled
+        }
     }
 
     override fun onDisplayPreferenceDialog(preference: Preference) {
@@ -251,15 +266,8 @@ class AccountSettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFr
     }
 
     private fun setupDeviceNamePreferenceListeners() {
-        val deviceConstellation = accountManager.authenticatedAccount()?.deviceConstellation()
-
         requirePreference<EditTextPreference>(R.string.pref_key_sync_device_name).apply {
             onPreferenceChangeListener = getChangeListenerForDeviceName()
-            deviceConstellation?.state()?.currentDevice?.let { device ->
-                summary = device.displayName
-                text = device.displayName
-                accountSettingsStore.dispatch(AccountSettingsFragmentAction.UpdateDeviceName(device.displayName))
-            }
             setOnBindEditTextListener { editText ->
                 editText.filters = arrayOf(InputFilter.LengthFilter(DEVICE_NAME_MAX_LENGTH))
                 editText.minHeight = pixelSizeFor(R.dimen.account_settings_device_name_min_height)
@@ -274,7 +282,7 @@ class AccountSettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFr
     }
 
     private fun setupDeviceSyncPreferenceListener() {
-        if (isNewUiEnabled) {
+        if (isNewUiEnabled && isSyncDecouplingEnabled) {
             requirePreference<TwoStatePreference>(R.string.pref_key_sync_enable_sync).apply {
                 setDeviceSyncSummary(isChecked)
 
@@ -292,7 +300,7 @@ class AccountSettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFr
                 if (checked) {
                     getString(R.string.preferences_enable_sync_summary_sync_enabled)
                 } else {
-                    getString(R.string.preferences_enable_sync_summary_sync_disabled, getString(R.string.firefox))
+                    getString(R.string.preferences_enable_sync_summary_sync_disabled_2)
                 }
         }
     }
@@ -388,7 +396,7 @@ class AccountSettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFr
             // Trigger a sync.
             requireComponents.backgroundServices.accountManager.syncNow(SyncReason.User)
             // Poll for device events & update devices.
-            accountManager.authenticatedAccount()?.deviceConstellation()?.run {
+            deviceConstellation?.run {
                 refreshDevices()
                 pollForCommands()
             }
@@ -407,9 +415,8 @@ class AccountSettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFr
         // This may fail, and we'll have a disparity in the UI until `updateDeviceName` is called.
         viewLifecycleOwner.lifecycleScope.launch(Main) {
             context?.let {
-                accountManager.authenticatedAccount()?.deviceConstellation()?.setDeviceName(newDeviceName, it)
+                deviceConstellation?.setDeviceName(newDeviceName, it)
             }
-            accountSettingsStore.dispatch(AccountSettingsFragmentAction.UpdateDeviceName(newDeviceName))
         }
         return true
     }
@@ -528,8 +535,9 @@ class AccountSettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFr
         }
 
     private fun updateDeviceName(state: AccountSettingsFragmentState) {
-        val preferenceDeviceName = requirePreference<Preference>(R.string.pref_key_sync_device_name)
+        val preferenceDeviceName = requirePreference<EditTextPreference>(R.string.pref_key_sync_device_name)
         preferenceDeviceName.summary = state.deviceName
+        preferenceDeviceName.text = state.deviceName
     }
 
     private fun updateLastSyncTimePref(state: AccountSettingsFragmentState) {

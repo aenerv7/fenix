@@ -75,5 +75,6 @@ PYTHON_UNITTEST_MANIFESTS += [
     "moztreedocs/test/python.toml",
     "rb/test/python.toml",
     "tryselect/test/python.toml",
+    "ts/test/python/python.toml",
     "update-packaging/test/python.toml",
 ]

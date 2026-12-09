@@ -3118,7 +3118,7 @@
     %1$.1f is the data remaining in GB (for example "8.3").
     %2$.1f is the total monthly allowance in GB (for example "50.0").
   -->
-  <string name="ip_protection_data_limit_value">%1$.1f GB /%2$.1f GB قالدى</string>
+  <string name="ip_protection_data_limit_value" tools:ignore="UnusedResources">%1$.1f GB /%2$.1f GB قالدى</string>
   <!--
     Text shown below the data usage bar describing when the monthly allowance resets.
     %1$.0f is the total monthly data allowance in GB (for example "50").
@@ -4547,81 +4547,6 @@
   <string name="terms_of_use_prompt_body_line_two_alternative_link" tools:ignore="UnusedResources">بۇ جاي</string>
   <!-- ==== End of Terms of use popup prompt. ==== -->
 
-  <!--
-    Sports widget
-
-    Label shown on the sports widget scoreboard when a match is currently being played live.
-  -->
-  <string name="wrex_widget_match_live">شۇئان</string>
-  <!-- Label shown on the sports widget match status badge when the start of a match has been delayed. -->
-  <string name="wrex_widget_match_delayed">كېچىكتۈرۈلدى</string>
-  <!-- Label shown on the sports widget match status badge when a match has been suspended after it started. -->
-  <string name="wrex_widget_match_suspended">ۋاقىتلىق توختىتىلغان</string>
-  <!-- Label shown on the sports widget match status badge when a match has been postponed to a later date. -->
-  <string name="wrex_widget_match_postponed">كېچىكتۈرۈلدى</string>
-  <!-- Label shown on the sports widget match status badge when a match has been canceled. -->
-  <string name="wrex_widget_match_canceled">بىكار قىلىندى</string>
-  <!-- Sports widget action label to refresh match data after an error. -->
-  <string name="wrex_widget_error_refresh">يېڭىلا</string>
-  <!-- Sports widget menu item to view the team's match results. -->
-  <string name="wrex_widget_results">نەتىجە</string>
-  <!-- Sports widget menu item to view the league standings table. -->
-  <string name="wrex_widget_standings">رەت تەرتىپى</string>
-  <!-- Sports widget menu item to browse the team's wallpapers. -->
-  <string name="wrex_widget_wallpapers">تام قەغىزى</string>
-  <!-- Sports widget menu item to remove the widget from the homepage. -->
-  <string name="wrex_widget_remove_widget">ئەپچىنى چىقىرىۋەت</string>
-  <!-- Sports widget match status label shown at full-time (abbreviated) - indicates the match has ended, after regulation and extra time have been played -->
-  <string name="wrex_widget_match_full_time_short">ئاخىرقى مۇسابىقە</string>
-  <!-- Sports widget match status label shown during half-time of a match. -->
-  <string name="wrex_widget_match_half_time">ئوتتۇرا مەيدان مۇسابىقە</string>
-  <!-- Sports widget match status label shown during extra time of a match (abbreviated) -->
-  <string name="wrex_widget_match_extra_time_short">ئۇزارتىلغان مۇسابىقە</string>
-  <!-- Sports widget match status label shown during penalties of a match. -->
-  <string name="wrex_widget_match_penalties">جازا توپ</string>
-  <!-- Content description (for accessibility, not displayed) for the overflow (more options) menu button on the sports widget card. -->
-  <string name="wrex_widget_more_options_content_description">تېخىمۇ كۆپ تاللانما</string>
-  <!--
-    Content description (for accessibility, not displayed) announcing a soccer match.
-    %1$s is the home team name, %2$s is the away team name, %3$s is trailing context
-    (e.g. formatted score "1 - 2 (Full time)", upcoming match info "Jun 19 5:00 PM",
-    or a match status like "Full time").
-  -->
-  <string name="wrex_widget_match_content_description">%1$s - %2$s، %3$s</string>
-  <!--
-    Content description (for accessibility, not displayed) used for the sports widget card header announcing a live match.
-    %s is the name of the competition the match belongs to (e.g. "FA Cup").
-  -->
-  <string name="wrex_widget_live_game_content_description">%s، نەق مەيدان مۇسابىقە</string>
-  <!--
-    Content description (for accessibility, not displayed) announcing a live score.
-    %1$s is the home team name, %2$d is the home team score, %3$s is the away team name, %4$d is the away team score,
-    and %5$s is the match elapsed time (e.g. 72 minutes).
-  -->
-  <string name="wrex_widget_live_score_content_description">%1$s %2$d، %3$s %4$d، %5$s، شۇئان</string>
-  <!--
-    Content description (for accessibility, not displayed) announcing the elapsed minutes of a live match.
-    %1$s is the clock value, which may be a plain number (e.g. "72") or include extra time (e.g. "90+3").
-  -->
-  <string name="wrex_widget_match_elapsed_minutes">مۇسابىقە ۋاقتى(مىنۇت): %1$s</string>
-  <!--
-    Content description (for accessibility, not displayed) for a paginated item.
-    %1$s is the name of the competition the match belongs to (e.g. "FA Cup"),
-    %2$d is the current page number, and %3$d is the total number of pages.
-  -->
-  <string name="wrex_widget_page_position_content_description">%1$s، %2$d/%3$d بەت</string>
-  <!-- Sports widget error card title shown when the user is offline. -->
-  <string name="wrex_widget_error_connection_offline_title">توردا ئەمەستەك قىلىسىز</string>
-  <!-- Sports widget error card description shown when the user is offline. -->
-  <string name="wrex_widget_error_connection_offline_description">ئىنتېرنېت باغلىنىشىڭىزنى تەكشۈرۈپ ئاندىن قايتا سىناڭ.</string>
-  <!-- Sports widget error card title shown when match data fails to load. -->
-  <string name="wrex_widget_error_load_failed_title">ھازىر مۇسابىقە ئۇچۇرىنى كۆرسىتەلمەيدۇ</string>
-  <!-- Sports widget error card description suggesting to refresh after match information could not be displayed. -->
-  <string name="wrex_widget_error_try_refreshing">قايتا يېڭىلاڭ ياكى سەل تۇرۇپ تەكشۈرۈڭ.</string>
-  <!-- Sports widget error card title shown when the latest match results fail to load. -->
-  <string name="wrex_widget_error_results_load_failed_title">ھازىر نەتىجىنى كۆرسىتەلمەيدۇ</string>
-  <!-- Content description (for accessibility, not displayed) for teams which have not yet been determined in the match schedule. -->
-  <string name="wrex_widget_team_to_be_determined">كوماندا بېكىتىلىدۇ</string>
   <!--
     Privacy notice homepage banner
 

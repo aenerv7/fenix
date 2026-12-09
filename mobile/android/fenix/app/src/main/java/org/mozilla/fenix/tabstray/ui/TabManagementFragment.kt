@@ -5,9 +5,6 @@
 package org.mozilla.fenix.tabstray.ui
 
 import android.content.Intent
-import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.Paint
 import android.os.Build
 import android.os.Bundle
 import android.view.Gravity
@@ -44,7 +41,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
-import androidx.core.graphics.createBitmap
 import androidx.core.view.ViewCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -59,9 +55,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.scene.DialogSceneStrategy
 import androidx.navigation3.ui.NavDisplay
 import com.google.android.material.R as materialR
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import mozilla.appservices.places.BookmarkRoot
 import mozilla.components.compose.base.modifier.thenConditional
 import mozilla.components.compose.base.snackbar.displaySnackbar
@@ -78,7 +72,6 @@ import mozilla.components.support.ktx.android.view.createWindowInsetsController
 import mozilla.components.support.ktx.android.view.setNavigationBarTheme
 import mozilla.components.support.ktx.android.view.setStatusBarTheme
 import mozilla.components.support.ktx.android.view.setSystemBarsBackground
-import mozilla.components.support.utils.BuildManufacturerChecker
 import mozilla.components.support.utils.ext.pixelSizeFor
 import mozilla.telemetry.glean.private.NoExtras
 import org.mozilla.fenix.Config
@@ -88,7 +81,6 @@ import org.mozilla.fenix.HomeActivity
 import org.mozilla.fenix.R
 import org.mozilla.fenix.bookmarks.friendlyRootTitle
 import org.mozilla.fenix.components.appstate.AppAction
-import org.mozilla.fenix.components.share.CacheHelper
 import org.mozilla.fenix.compose.navigation.BottomSheetSceneStrategy
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.ext.hideToolbar
@@ -112,6 +104,8 @@ import org.mozilla.fenix.tabgroups.EditTabGroup
 import org.mozilla.fenix.tabgroups.ExpandedTabGroup
 import org.mozilla.fenix.tabgroups.ExpandedTabGroupActions
 import org.mozilla.fenix.tabgroups.UngroupTabGroupConfirmationDialog
+import org.mozilla.fenix.tabgroups.expandedTabGroupActions
+import org.mozilla.fenix.tabgroups.shareTabGroup
 import org.mozilla.fenix.tabstray.InactiveTabsBinding
 import org.mozilla.fenix.tabstray.PbmLockStatusBinding
 import org.mozilla.fenix.tabstray.TabManagerCfrController
@@ -127,6 +121,7 @@ import org.mozilla.fenix.tabstray.data.toTabStorageUpdate
 import org.mozilla.fenix.tabstray.navigation.TabManagerNavDestination
 import org.mozilla.fenix.tabstray.redux.action.TabGroupAction
 import org.mozilla.fenix.tabstray.redux.action.TabsTrayAction
+import org.mozilla.fenix.tabstray.redux.ext.withExpandedTabGroup
 import org.mozilla.fenix.tabstray.redux.ext.withStorageUpdate
 import org.mozilla.fenix.tabstray.redux.middleware.CollectionsMigrationMiddleware
 import org.mozilla.fenix.tabstray.redux.middleware.TabManagerUiStateStorageMiddleware
@@ -137,7 +132,6 @@ import org.mozilla.fenix.tabstray.redux.state.Page
 import org.mozilla.fenix.tabstray.redux.state.TabGroupFormState
 import org.mozilla.fenix.tabstray.redux.state.TabsTrayState
 import org.mozilla.fenix.tabstray.redux.store.TabsTrayStore
-import org.mozilla.fenix.tabstray.repository.uistate.DefaultTabManagerUiStateRepository
 import org.mozilla.fenix.tabstray.syncedtabs.SyncedTabsIntegration
 import org.mozilla.fenix.tabstray.ui.animation.defaultPredictivePopTransitionSpec
 import org.mozilla.fenix.tabstray.ui.animation.defaultTransitionSpec
@@ -583,9 +577,15 @@ class TabManagementFragment : Fragment() {
 
         val expandedGroupActions =
             expandedTabGroupActions(
-                handleTabClick = handleTabClick,
-                expandedGroupDotColor = expandedGroupDotColor,
-                expandedGroup = expandedGroup,
+                group = expandedGroup,
+                homepageAsNewTabEnabled = tabsTrayStore.state.config.homepageAsNewTabEnabled,
+                dispatch = tabsTrayStore::dispatch,
+                addNewHomepageTab = {
+                    requireComponents.useCases.fenixBrowserUseCases.addNewHomepageTab(private = false)
+                },
+                onTabClick = handleTabClick,
+                onShareClick = { handleShareTabGroupClick(group = expandedGroup, dotColor = expandedGroupDotColor) },
+                onAddNewTabCompleted = { tabManagerController.handleNavigateToHome() },
             )
 
         ExpandedTabGroup(
@@ -680,6 +680,7 @@ class TabManagementFragment : Fragment() {
                     TabGroupAction.TabAddedToExistingTabGroup(
                         tabId = newTabId,
                         groupId = expandedGroup.id,
+                        groupTitle = expandedGroup.title,
                     )
                 )
                 tabManagerController.handleNavigateToHome()
@@ -758,10 +759,16 @@ class TabManagementFragment : Fragment() {
             onOpenNewPrivateTabClicked = tabManagerInteractor::onPrivateTabsFabClicked,
             onSyncedTabsFabClicked = tabManagerInteractor::onSyncedTabsFabClicked,
             onUnlockPbmClick = { verifyUser(fallbackVerification = verificationResultLauncher) },
-            onShareTabGroupClick = { group -> shareTabGroup(group, tabGroupDotColors.getValue(group.theme)) },
+            onShareTabGroupClick = { group ->
+                handleShareTabGroupClick(group = group, dotColor = tabGroupDotColors.getValue(group.theme))
+            },
             trackersBlockedCount = trackersBlockedCount,
             onPrivacyReportTapped = tabManagerController::onPrivacyReportTapped,
         )
+    }
+
+    private fun handleShareTabGroupClick(group: TabsTrayItem.TabGroup, dotColor: Int) {
+        shareTabGroup(group = group, dotColor = dotColor)
     }
 
     private fun handleItemClick(item: TabsTrayItem, handleTabClick: (TabsTrayItem.Tab) -> Unit) {
@@ -818,11 +825,7 @@ class TabManagementFragment : Fragment() {
                             mainScope = lifecycleScope,
                         ),
                         TabManagerUiStateStorageMiddleware(
-                            uiStateRepository =
-                                DefaultTabManagerUiStateRepository(
-                                    context = requireContext().applicationContext,
-                                    stateFlowScope = lifecycleScope,
-                                ),
+                            uiStateRepository = requireComponents.core.tabManagerUiStateRepository,
                             scope = lifecycleScope,
                         ),
                         CollectionsMigrationMiddleware(repository = requireComponents.collectionsMigrationRepository),
@@ -886,7 +889,7 @@ class TabManagementFragment : Fragment() {
                     ),
             )
 
-        return baseState.withStorageUpdate(storageUpdate = tabStorageUpdate)
+        return baseState.withStorageUpdate(storageUpdate = tabStorageUpdate).withExpandedTabGroup(args.groupId)
     }
 
     /**
@@ -952,58 +955,6 @@ class TabManagementFragment : Fragment() {
             is TabManagerNavDestination.ExpandedTabGroup -> destination.group.tabs.any { it.id == focusedTabId }
             else -> false
         }
-    }
-
-    private fun shareTabGroup(
-        group: TabsTrayItem.TabGroup,
-        @ColorInt dotColor: Int,
-    ) {
-        // ColorOS-based devices render the system share sheet's content-preview image as a
-        // large graphic rather than a small icon, so we omit the thumbnail on these devices.
-        if (isColorOsBasedDevice) {
-            tabManagerController.handleShareTabGroupClicked(group, dotColor, thumbnailUri = null)
-            return
-        }
-
-        val context = requireContext()
-
-        viewLifecycleOwner.lifecycleScope.launch {
-            val thumbnailUri =
-                withContext(Dispatchers.IO) {
-                    runCatching {
-                        CacheHelper()
-                            .saveBitmapToCache(
-                                context = context,
-                                bitmap = createTabGroupDotBitmap(dotColor),
-                                name = "tab_group_share_thumbnail_$dotColor",
-                            )
-                    }
-                        .getOrNull()
-                }
-
-            if (thumbnailUri == null) {
-                recordBreadcrumb("Failed to build tab group share thumbnail")
-            }
-
-            tabManagerController.handleShareTabGroupClicked(group, dotColor, thumbnailUri)
-        }
-    }
-
-    /** Whether this device runs a ColorOS-based OS. */
-    private val isColorOsBasedDevice: Boolean
-        get() = BuildManufacturerChecker().let { it.isOppo() || it.isOnePlus() || it.isRealme() }
-
-    private fun createTabGroupDotBitmap(@ColorInt color: Int): Bitmap {
-        val bitmap = createBitmap(TAB_GROUP_SHARE_DOT_SIZE_PX, TAB_GROUP_SHARE_DOT_SIZE_PX)
-        val radius = TAB_GROUP_SHARE_DOT_SIZE_PX / 2f
-        Canvas(bitmap)
-            .drawCircle(
-                radius,
-                radius,
-                radius,
-                Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color },
-            )
-        return bitmap
     }
 
     override fun onPause() {
@@ -1456,7 +1407,6 @@ class TabManagementFragment : Fragment() {
     private companion object {
         private const val DOWNLOAD_CANCEL_DIALOG_FRAGMENT_TAG = "DOWNLOAD_CANCEL_DIALOG_FRAGMENT_TAG"
         private const val TAB_MANAGER_FEATURE_NAME = "Tab Manager"
-        private const val TAB_GROUP_SHARE_DOT_SIZE_PX = 128
     }
 }
 

@@ -3058,7 +3058,7 @@
     %1$.1f is the data remaining in GB (for example "8.3").
     %2$.1f is the total monthly allowance in GB (for example "50.0").
   -->
-  <string name="ip_protection_data_limit_value">%1$.1f GB / %2$.1f GB maradt</string>
+  <string name="ip_protection_data_limit_value" tools:ignore="UnusedResources">%1$.1f GB / %2$.1f GB maradt</string>
   <!--
     Text shown below the data usage bar describing when the monthly allowance resets.
     %1$.0f is the total monthly data allowance in GB (for example "50").
@@ -4066,7 +4066,7 @@
   <!-- The survey completion header -->
   <string name="micro_survey_survey_header_confirmation" tools:ignore="UnusedResources">A felmérés kész</string>
   <!-- The survey completion confirmation text -->
-  <string name="micro_survey_feedback_confirmation">Köszönjük visszajelzését.</string>
+  <string name="micro_survey_feedback_confirmation">Köszönjük visszajelzését!</string>
   <!-- Option for likert scale -->
   <string name="likert_scale_option_1" tools:ignore="UnusedResources">Nagyon elégedett</string>
   <!-- Option for likert scale -->

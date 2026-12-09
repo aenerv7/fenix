@@ -49,6 +49,8 @@ class BackgroundServicesTest {
     fun setup() {
         MockKAnnotations.init(this)
         every { settings.signedInFxaAccount = any() } just Runs
+        every { settings.lastAuthFlowEntrypoint } returns null
+        every { settings.lastAuthFlowEntrypoint = any() } just Runs
 
         val mockComponents: Components = mockk()
         every { mockComponents.settings } returns settings
@@ -72,6 +74,7 @@ class BackgroundServicesTest {
         assertEquals(1, SyncAuth.signIn.testGetValue()!!.size)
         assertEquals(null, SyncAuth.signIn.testGetValue()!!.single().extra)
         verify { settings.signedInFxaAccount = true }
+        verify { settings.lastAuthFlowEntrypoint }
         confirmVerified(settings)
     }
 
@@ -83,6 +86,7 @@ class BackgroundServicesTest {
         assertEquals(1, SyncAuth.signUp.testGetValue()!!.size)
         assertEquals(null, SyncAuth.signUp.testGetValue()!!.single().extra)
         verify { settings.signedInFxaAccount = true }
+        verify { settings.lastAuthFlowEntrypoint }
         confirmVerified(settings)
     }
 
@@ -94,6 +98,7 @@ class BackgroundServicesTest {
         assertEquals(1, SyncAuth.paired.testGetValue()!!.size)
         assertEquals(null, SyncAuth.paired.testGetValue()!!.single().extra)
         verify { settings.signedInFxaAccount = true }
+        verify { settings.lastAuthFlowEntrypoint }
         confirmVerified(settings)
     }
 

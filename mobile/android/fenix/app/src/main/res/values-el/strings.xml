@@ -338,7 +338,7 @@
   <!-- Accessibility description for the toolbar button displayed while the current page's video is playing in a picture-in-picture window. Tapping the button closes that window. -->
   <string name="browser_toolbar_picture_in_picture_close">Κλείσιμο εικόνας εντός εικόνας</string>
   <!-- CFR description for the browser toolbar describing the "Shake to summarize feature" -->
-  <string name="browser_toolbar_summarize_cfr_description">Ανακινήστε τη συσκευή σας για να συνοψίσετε αυτήν τη σελίδα σε δευτερόλεπτα.⚡️</string>
+  <string name="browser_toolbar_summarize_cfr_description">Ανακινήστε τη συσκευή σας για να συνοψίσετε αυτήν τη σελίδα σε δευτερόλεπτα. ⚡️</string>
   <!--
     Translation Toolbar
 
@@ -3060,7 +3060,7 @@
     %1$.1f is the data remaining in GB (for example "8.3").
     %2$.1f is the total monthly allowance in GB (for example "50.0").
   -->
-  <string name="ip_protection_data_limit_value">Απομένουν %1$.1f GB από %2$.1f GB</string>
+  <string name="ip_protection_data_limit_value" tools:ignore="UnusedResources">Απομένουν %1$.1f GB από %2$.1f GB</string>
   <!--
     Text shown below the data usage bar describing when the monthly allowance resets.
     %1$.0f is the total monthly data allowance in GB (for example "50").

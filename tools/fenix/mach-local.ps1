@@ -8,7 +8,7 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $state = Join-Path $root ".mozbuild"
 $sdk = Join-Path $state "android-sdk-windows"
 $ndk = Join-Path $state "android-ndk-r30"
-$jdk = Join-Path $state "jdk\jdk-17.0.20.1+1"
+$jdk = Join-Path $state "jdk\jdk-25.0.5+8"
 
 @(
     ".mozbuild",
