@@ -163,6 +163,10 @@ allowed_warnings:
     # comments of application-services, so these have to be fixed there.
     - "rust-components/api/js/db_crypto\\.md:.*: WARNING: Inline (literal|interpreted text or phrase reference) start-string without end-string"
     - "rust-components/api/js/remote_settings\\.md:.*: WARNING: Bullet list ends without a blank line"
+    # The python_api_exclude entry below does not stop autodoc from trying to
+    # import this hyphenated module name, so its two warnings stay allowlisted.
+    - "WARNING: invalid signature for automodule \\('mozbuild.action.xpidl-process'\\)"
+    - "WARNING: don't know which module to import for autodocumenting 'mozbuild.action.xpidl-process'"
 
 # Paths to exclude from documentation staging to avoid duplicate builds
 exclude_patterns:
@@ -227,4 +231,3 @@ js_source_paths:
     # https://github.com/pyodide/sphinx-js/issues/242 or a variant of it.
     - toolkit/components/search/SearchService.sys.mjs
     - toolkit/components/uniffi-bindgen-gecko-js/components/generated
-
