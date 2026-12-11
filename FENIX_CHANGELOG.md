@@ -1,5 +1,43 @@
 # Fenix changes
 
+## 162.0-r2
+
+### 中文
+
+官方上游基线：`FIREFOX-ANDROID_162_0_RELEASE`（`28eab01ab96b`）。
+
+#### 本版变更
+
+- 修复展开标签页组右上角 `+` 按钮在默认配置（未开启 HNT）下点击无反应的问题：`ExpandedTabGroupActionsBuilder` 不再在 `homepageAsNewTabEnabled` 为 `false` 时返回空操作，并移除 `TabManagementFragment` 中遗留的未调用私有实现。
+- 修复从外部流（`TabGroupFlowFragment`）打开展开标签页组时系统返回键被吞掉无法关闭弹窗的问题，同时补齐 `+` 按钮点击后的主页跳转。
+- 修复 162.0 主菜单重写后两处品牌回退：`DefaultBrowserMenuItemProvider` 与 `MenuBanner` 不再渲染 Mozilla 默认浏览器狐狸插图，关闭按钮垂直居中于右侧；Custom Tab 的 “Powered by Fenix” 归属菜单项恢复为兔子图标。
+- 全局替换或隐藏其余用户可见界面中的 Mozilla / Firefox 美术资产：标签页条、标签页网格、缩略图回退、分享二维码、使用条款弹窗、微调查、研究问卷与拦截计数卡片统一替换为兔子图标；书签空态/搜索无结果、下载空态、标签搜索无结果、设置搜索无结果、账号登录推广卡、发送到设备空态/错误态、启动崩溃页、合集迁移卡、标签页组引导卡、IP 保护与 AI 控制面板隐藏上游狐狸插图，同时修正启动崩溃页与 IP 保护推广卡中的产品名引用。
+- 清理上游已实现或已删除的过时代码与孤儿文件：移除 `TabGroupLinkUseCases.addTabToGroupOrCreateGroup`、`ContextMenuCandidate.createOpenInNewTabCandidate` 未使用的 `parentId`/`onTabCreated` 参数、`TabManagerFloatingToolbar` 冗余拆分、8 个上游已删除的孤儿源码/资源文件及 3 个对应单测，并恢复 22 个非 Android 脚本的文件权限漂移与 `longfox` 格式化漂移。
+
+#### 发布与验证
+
+- 仅发布 `arm64-v8a` APK，使用固定官方 162.0 多语言 GeckoView（99 个 Gecko 语言包），沿用官方 `versionCode 2016200154` 与上游 `versionName 162.0`；未在本地编译或打包 GeckoView。
+- `fenix:spotlessKotlinCheck`、`fenix:compileDebugKotlin`、`fenix:compileDebugUnitTestKotlin`、`fenix:compileDebugAndroidTestKotlin` 与定向单元测试全部通过；`lintVitalRelease`、v2/v3 签名与多语言包校验通过。
+- APK：`Fenix-162.0-r2-arm64-v8a-release.apk`，大小 `135482007` 字节，SHA-256：`AFF17617E1F3CBDDD2C7EC1F8B3F9006ECDE04468514D88C12ADCE1E26FF8855`。
+
+### English
+
+Official upstream baseline: `FIREFOX-ANDROID_162_0_RELEASE` (`28eab01ab96b`).
+
+#### This change
+
+- Fixed the expanded tab group header `+` button doing nothing when `homepageAsNewTabEnabled` is `false` (the default): `ExpandedTabGroupActionsBuilder` now always creates and adds the new homepage tab to the group, and the dead private `expandedTabGroupActions` copy in `TabManagementFragment` is removed.
+- Fixed system Back being swallowed in `TabGroupFlowFragment`'s expanded tab group sheet by wiring `onBack` to `TabGroupAction.NavigateBackInvoked`, and wired `onAddNewTabCompleted` to navigate home.
+- Fixed two branding regressions introduced by the 162.0 menu rewrite: `DefaultBrowserMenuItemProvider` and `MenuBanner` now omit the Mozilla fox illustration with the dismiss button vertically centered on the right, and the Custom Tab "Powered by Fenix" attribution uses the Fenix rabbit icon.
+- Replaced or hid remaining user-facing Mozilla / Firefox artwork across the app: tab strip, tab grid, thumbnail fallback, share QR code, Terms of Use sheet, microsurveys, research survey, and trackers-blocked card now use the rabbit mark; empty/error/promo fox illustrations in Bookmarks, Downloads, Tab Search, Settings Search, Account Sign-In promo, Send to Devices, Startup Crash, Collections Migration, Tab Group Onboarding, IP Protection, and AI Controls are hidden cleanly, and product-name strings in Startup Crash and IP Protection promo now use Fenix.
+- Cleaned up upstream-superseded code and orphan files: removed unused `TabGroupLinkUseCases.addTabToGroupOrCreateGroup`, unused `parentId`/`onTabCreated` parameters in `ContextMenuCandidate.createOpenInNewTabCandidate`, unnecessary `NewTabFloatingActionButton` extraction in `TabManagerFloatingToolbar`, 8 upstream-deleted orphan source/resource files plus 3 orphan unit tests, and restored 22 file-mode-only non-Android scripts and `longfox` formatting drift.
+
+#### Release and validation
+
+- Publishes only `arm64-v8a` using the pinned official 162.0 multi-locale GeckoView (99 Gecko locales), official `versionCode 2016200154`, and upstream `versionName 162.0`; no local GeckoView was compiled or packaged.
+- `fenix:spotlessKotlinCheck`, `fenix:compileDebugKotlin`, `fenix:compileDebugUnitTestKotlin`, `fenix:compileDebugAndroidTestKotlin`, targeted unit tests, `lintVitalRelease`, v2/v3 signing, and multi-locale verification all pass.
+- APK: `Fenix-162.0-r2-arm64-v8a-release.apk`, `135482007` bytes, SHA-256: `AFF17617E1F3CBDDD2C7EC1F8B3F9006ECDE04468514D88C12ADCE1E26FF8855`.
+
 ## 162.0-r1
 
 ### 中文

@@ -174,6 +174,10 @@ are kept in [FENIX_CHANGELOG.md](FENIX_CHANGELOG.md).
 
 ### Current validation state
 
+The 162.0-r2 release fixes the four 162.0 regressions (expanded tab group `+` no-op when HNT is disabled, `TabGroupFlowFragment` Back key swallowed, default-browser menu banner fox illustration, and Custom Tab `ic_firefox` attribution), replaces or hides all remaining user-facing Mozilla/Firefox artwork across Fenix, and cleans up upstream-superseded code, 8 orphan source/resource files, 3 orphan unit tests, and file-mode/formatting drift.
+
+Validation: `fenix:spotlessKotlinCheck`, `fenix:compileDebugKotlin`, `fenix:compileDebugUnitTestKotlin`, `fenix:compileDebugAndroidTestKotlin`, targeted unit tests (`ExpandedTabGroupActionsBuilderTest`, `ExpandedTabGroupTest`, `TabGroupFlowFragmentTest`, `TabGroupLinkUseCasesTest`, `TabManagementFragmentTest`, `TabManagementBackTest`, `DefaultBrowserMenuItemProviderTest`, `ProtectionPanelTest`), and the arm64-v8a release build (`-UseUpstreamGecko`, 99 Gecko locales verified) all pass. `docs/` did not change, so the 162.0-r1 documentation gate result (`Failures: 0`, `Known Failures: 8`) carries forward. The signed APK `Fenix-162.0-r2-arm64-v8a-release.apk` (135482007 bytes, SHA-256 `AFF17617E1F3CBDDD2C7EC1F8B3F9006ECDE04468514D88C12ADCE1E26FF8855`) supersedes `Fenix-162.0-r1-arm64-v8a-release.apk`.
+
 The 162.0-r1 release synchronizes the official 162.0 baseline. The upstream delta spans 16248 files and
 `git apply --3way` rejected it, so the merge tree came from `git merge-tree`; 116 paths conflicted (72
 locale files, the English `values/strings.xml`, 12 delete/modify pairs for features the fork removes, and
