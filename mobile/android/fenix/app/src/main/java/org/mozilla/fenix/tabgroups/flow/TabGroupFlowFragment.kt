@@ -19,6 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.compose.content
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.entryProvider
@@ -28,9 +29,11 @@ import mozilla.components.compose.base.theme.layout.AcornWindowSize
 import mozilla.components.compose.draggable.NoOpItemInteractionHandler
 import mozilla.components.lib.state.helpers.StoreProvider.Companion.storeProvider
 import mozilla.components.support.base.feature.ViewBoundFeatureWrapper
+import org.mozilla.fenix.NavGraphDirections
 import org.mozilla.fenix.R
 import org.mozilla.fenix.compose.navigation.BottomSheetSceneStrategy
 import org.mozilla.fenix.ext.requireComponents
+import org.mozilla.fenix.ext.runIfFragmentIsAttached
 import org.mozilla.fenix.tabgroups.AddToTabGroup
 import org.mozilla.fenix.tabgroups.EditTabGroup
 import org.mozilla.fenix.tabgroups.EnrichedTabGroupBinding
@@ -179,8 +182,14 @@ class TabGroupFlowFragment : DialogFragment() {
                         store.dispatch(TabGroupAction.NavigateBackInvoked)
                     },
                     onShareClick = { shareTabGroup(group = expandedGroup, dotColor = dotColor) },
+                    onAddNewTabCompleted = {
+                        runIfFragmentIsAttached {
+                            findNavController().navigate(NavGraphDirections.actionGlobalHome())
+                        }
+                    },
                 ),
             itemInteractionHandler = NoOpItemInteractionHandler,
+            onBack = { store.dispatch(TabGroupAction.NavigateBackInvoked) },
         )
     }
 

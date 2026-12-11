@@ -4,7 +4,6 @@
 
 package org.mozilla.fenix.startupCrash
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -13,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
@@ -53,10 +51,6 @@ internal fun StartupCrashScreen(store: StartupCrashStore) {
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            ScreenImg()
-
-            Spacer(modifier = Modifier.height(FirefoxTheme.layout.space.static300))
-
             ScreenText()
 
             Spacer(modifier = Modifier.height(FirefoxTheme.layout.space.static400))
@@ -103,7 +97,7 @@ private fun ReopenButton(store: StartupCrashStore) {
         text =
             stringResource(
                 R.string.startup_crash_restart,
-                stringResource(R.string.firefox),
+                stringResource(R.string.fenix),
             ),
         modifier = Modifier.fillMaxWidth(),
         icon = painterResource(iconsR.drawable.mozac_ic_checkmark_24),
@@ -129,16 +123,6 @@ private fun CircularLoadButton() {
 }
 
 @Composable
-private fun ScreenImg() {
-    Image(
-        modifier = Modifier.width(200.dp).height(175.dp),
-        alignment = Alignment.TopCenter,
-        painter = painterResource(id = R.drawable.ic_kit_plug_error),
-        contentDescription = null,
-    )
-}
-
-@Composable
 private fun ScreenText() {
     Column(
         verticalArrangement = Arrangement.spacedBy(FirefoxTheme.layout.space.static200),
@@ -149,7 +133,7 @@ private fun ScreenText() {
             text =
                 stringResource(
                     R.string.startup_crash_title,
-                    stringResource(R.string.firefox),
+                    stringResource(R.string.fenix),
                 ),
             style = FirefoxTheme.typography.headline5,
         )
@@ -158,7 +142,7 @@ private fun ScreenText() {
             text =
                 stringResource(
                     R.string.startup_crash_body,
-                    stringResource(R.string.firefox),
+                    stringResource(R.string.fenix),
                 ),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             style = FirefoxTheme.typography.body2,

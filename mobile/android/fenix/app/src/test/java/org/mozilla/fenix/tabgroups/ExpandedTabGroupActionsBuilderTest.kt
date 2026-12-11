@@ -8,7 +8,6 @@ import androidx.navigation.NavController
 import io.mockk.mockk
 import io.mockk.verify
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.CoroutineScope
@@ -147,18 +146,29 @@ class ExpandedTabGroupActionsBuilderTest {
     }
 
     @Test
-    fun `GIVEN HNT is disabled WHEN add tab is clicked THEN nothing is dispatched`() {
+    fun `GIVEN HNT is disabled WHEN add tab is clicked THEN a new tab is still opened and added to the group`() {
         var added = false
         val actions =
             buildActions(
                 homepageAsNewTabEnabled = false,
+                addNewHomepageTab = { "new-tab" },
                 onAddNewTabCompleted = { added = true },
             )
 
         actions.onAddNewTabClick()
 
-        assertTrue(dispatched.isEmpty())
-        assertFalse(added)
+        assertEquals(
+            expected =
+                listOf<TabGroupAction>(
+                    TabGroupAction.TabAddedToExistingTabGroup(
+                        tabId = "new-tab",
+                        groupId = group.id,
+                        groupTitle = group.title,
+                    )
+                ),
+            actual = dispatched,
+        )
+        assertTrue(added)
     }
 
     @Test

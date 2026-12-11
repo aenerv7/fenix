@@ -191,7 +191,7 @@ class MenuFragment : BottomSheetDialogFragment() {
                                         R.string.browser_menu_powered_by2,
                                         listOf(context.getString(R.string.app_name)),
                                     ),
-                                icon = MenuItemIconRes(R.drawable.ic_firefox),
+                                icon = MenuItemIconRes(R.drawable.fenix_labs_rabbit),
                                 showAtTop = context.isToolbarAtBottom(),
                             )
                         } else {

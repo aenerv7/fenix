@@ -6,7 +6,6 @@
 
 package org.mozilla.fenix.settings
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -19,7 +18,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
@@ -495,7 +493,7 @@ private fun VpnPromoCard(
     PromoCard(
         description = null,
         modifier = modifier.fillMaxWidth(),
-        title = stringResource(R.string.ip_protection_promo_headline, stringResource(R.string.firefox)),
+        title = stringResource(R.string.ip_protection_promo_headline, stringResource(R.string.fenix)),
         footer =
             stringResource(R.string.ip_protection_onboarding_body_promo, promoDate, learnMoreText) to
                 LinkTextState(
@@ -503,20 +501,6 @@ private fun VpnPromoCard(
                     url = "",
                     onClick = { onLearnMoreClick() },
                 ),
-        illustration = {
-            Image(
-                painter =
-                    painterResource(
-                        if (isActive) {
-                            R.drawable.ic_kit_shield_on_state
-                        } else {
-                            R.drawable.ic_kit_shield_off_state
-                        }
-                    ),
-                contentDescription = null,
-                modifier = Modifier.size(PROMO_ILLUSTRATION_SIZE),
-            )
-        },
         verticalAlignment = Alignment.CenterVertically,
     )
 }

@@ -104,7 +104,7 @@ fun ThumbnailImage(
     if (inComposePreview || LocalUnderTest.current) {
         Box(modifier = modifier, contentAlignment = Alignment.Center) {
             Image(
-                painter = painterResource(id = R.drawable.ic_firefox),
+                painter = painterResource(id = R.drawable.fenix_labs_rabbit),
                 contentDescription = null,
                 modifier = modifier.size(FallbackIconSize),
                 contentScale = contentScale,
@@ -194,7 +194,7 @@ private fun FallbackContent(
             )
         } else if (tabUrl == ABOUT_HOME_URL) {
             Image(
-                painter = painterResource(id = R.drawable.ic_firefox),
+                painter = painterResource(id = R.drawable.fenix_labs_rabbit),
                 contentDescription = null,
                 modifier = Modifier.size(FallbackIconSize).clip(MaterialTheme.shapes.small),
             )

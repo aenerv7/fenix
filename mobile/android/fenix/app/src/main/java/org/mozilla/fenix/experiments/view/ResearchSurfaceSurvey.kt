@@ -112,7 +112,7 @@ fun ResearchSurfaceSurvey(
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         Image(
-                            painter = painterResource(R.drawable.ic_firefox),
+                            painter = painterResource(R.drawable.fenix_labs_rabbit),
                             contentDescription = null,
                             modifier = Modifier.height(112.dp).width(108.dp),
                         )

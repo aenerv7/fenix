@@ -146,10 +146,10 @@ fun TrackersBlockedCard(
         Box(contentAlignment = Alignment.TopStart) {
             if (isPlayingAnimation) {
                 Image(
-                    painter = painterResource(R.drawable.expressive_firefox),
+                    painter = painterResource(R.drawable.fenix_labs_rabbit),
                     contentDescription = null,
                     modifier =
-                        Modifier.testTag(LONGFOX_FOX_IMAGE_TEST_TAG).offset {
+                        Modifier.testTag(LONGFOX_FOX_IMAGE_TEST_TAG).size(24.dp).offset {
                             IntOffset(
                                 x = foxHorizontalOffset.toPx().roundToInt(),
                                 y = ((-peekHeight.toPx()) + (foxOffsetY.value * peekHeight.toPx())).roundToInt(),
@@ -328,10 +328,10 @@ private fun TrackersBlockedCardInteractivePreview() {
             ) {
                 Box(contentAlignment = Alignment.TopStart) {
                     Image(
-                        painter = painterResource(R.drawable.expressive_firefox),
+                        painter = painterResource(R.drawable.fenix_labs_rabbit),
                         contentDescription = null,
                         modifier =
-                            Modifier.offset {
+                            Modifier.size(24.dp).offset {
                                 IntOffset(
                                     x = 14.dp.toPx().roundToInt(),
                                     y =

@@ -1060,12 +1060,6 @@ private fun NoSearchResults() {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Image(
-                modifier = Modifier.size(77.dp),
-                painter = painterResource(R.drawable.kit_search_error),
-                contentDescription = null,
-            )
-
             Text(
                 text = stringResource(R.string.bookmark_no_search_results),
                 textAlign = TextAlign.Center,
@@ -1086,14 +1080,6 @@ private fun RootEmptyContent(
     dispatcher: (BookmarksAction) -> Unit,
     showSignIn: Boolean,
 ) {
-    Image(
-        painter = painterResource(R.drawable.ic_kit_bookmarks_empty_state),
-        modifier = Modifier.width(204.dp).height(182.dp),
-        contentDescription = null,
-    )
-
-    Spacer(modifier = Modifier.height(FirefoxTheme.layout.space.static200))
-
     Text(
         text = stringResource(R.string.bookmark_empty_list_root_title),
         color = MaterialTheme.colorScheme.onSurface,

@@ -13,7 +13,6 @@ import mozilla.components.compose.menu.data.MenuItem
 import mozilla.components.compose.menu.data.MenuItemSummary
 import mozilla.components.compose.menu.data.MenuItemTitle
 import mozilla.components.compose.menu.store.MenuEvent
-import mozilla.components.compose.menu.ui.MenuItemIconRes
 import org.mozilla.fenix.R
 import org.mozilla.fenix.components.menu.MenuHost
 import org.mozilla.fenix.components.menu.MenuItemProvider
@@ -48,7 +47,7 @@ class DefaultBrowserMenuItemProvider(
                                     text = Text.Resource(R.string.browser_menu_default_banner_subtitle_2),
                                     maxLines = 3,
                                 ),
-                            icon = MenuItemIconRes(R.drawable.firefox_as_default_banner_illustration),
+                            icon = null,
                             onClickEvent = DefaultBrowserMenuBannerClicked,
                             onDismissEvent = DefaultBrowserMenuBannerDismissed,
                         )

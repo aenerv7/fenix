@@ -250,35 +250,6 @@ class ContextMenuCandidateTest {
     }
 
     @Test
-    fun `Candidate Open Link in New Tab supports a custom parent and tab created callback`() {
-        val parent = createTab("https://www.mozilla.org")
-        val store = BrowserStore(
-            initialState = BrowserState(tabs = listOf(parent)),
-            middleware = EngineMiddleware.create(engine = mock()),
-        )
-        var callbackParentId: String? = null
-        var callbackTabId: String? = null
-        val openInNewTab = ContextMenuCandidate.createOpenInNewTabCandidate(
-            context = testContext,
-            tabsUseCases = TabsUseCases(store),
-            snackBarParentView = CoordinatorLayout(testContext),
-            snackbarDelegate = snackbarDelegate,
-            parentId = { null },
-            onTabCreated = { callbackParent, callbackTab ->
-                callbackParentId = callbackParent.id
-                callbackTabId = callbackTab
-            },
-        )
-
-        openInNewTab.action(parent, HitResult.UNKNOWN("https://firefox.com"))
-
-        val createdTab = store.state.tabs.last()
-        assertNull(createdTab.parentId)
-        assertEquals(parent.id, callbackParentId)
-        assertEquals(createdTab.id, callbackTabId)
-    }
-
-    @Test
     fun `Candidate 'Open Link in New Tab' action properly executes and shows snackbar`() {
         val store =
             BrowserStore(

@@ -70,22 +70,17 @@ fun expandedTabGroupActions(
         onEditTabGroupClick = { dispatch(TabGroupAction.EditTabGroupClicked(group = group)) },
         onCloseTabGroupClick = { dispatch(TabGroupAction.CloseTabGroupClicked(group = group)) },
         onUngroupTabGroupClick = { dispatch(TabGroupAction.UngroupRequested(group = group)) },
-        onAddNewTabClick =
-            if (homepageAsNewTabEnabled) {
-                {
-                    val newTabId = addNewHomepageTab()
-                    dispatch(
-                        TabGroupAction.TabAddedToExistingTabGroup(
-                            tabId = newTabId,
-                            groupId = group.id,
-                            groupTitle = group.title,
-                        )
-                    )
-                    onAddNewTabCompleted()
-                }
-            } else {
-                {}
-            },
+        onAddNewTabClick = {
+            val newTabId = addNewHomepageTab()
+            dispatch(
+                TabGroupAction.TabAddedToExistingTabGroup(
+                    tabId = newTabId,
+                    groupId = group.id,
+                    groupTitle = group.title,
+                )
+            )
+            onAddNewTabCompleted()
+        },
         onShareTabGroupClick = onShareClick,
     )
 

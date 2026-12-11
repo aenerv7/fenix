@@ -109,7 +109,7 @@ data class StandardMenuItem(
 data class BannerMenuItem(
     override val title: MenuItemTitle,
     override val summary: MenuItemSummary,
-    override val icon: MenuItemIcon,
+    override val icon: MenuItemIcon? = null,
     override val onClickEvent: MenuEvent,
     val onDismissEvent: MenuEvent,
 ) : MenuItem() {

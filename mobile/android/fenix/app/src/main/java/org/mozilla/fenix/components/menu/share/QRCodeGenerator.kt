@@ -123,13 +123,13 @@ class QRCodeGenerator {
         val centerYBg: Float = (height - centeredBitmapBackground.height) * 0.5f
         canvas.drawBitmap(centeredBitmapBackground, centerXBg, centerYBg, paint)
 
-        val firefoxIcon = AppCompatResources.getDrawable(context, R.drawable.expressive_firefox)
+        val brandIcon = AppCompatResources.getDrawable(context, R.drawable.fenix_labs_rabbit)
         val centeredBitmap = createBitmap(LOGO_SIZE, LOGO_SIZE)
         val centeredCanvas = Canvas(centeredBitmap)
-        firefoxIcon?.setBounds(0, 0, LOGO_SIZE, LOGO_SIZE)
-        firefoxIcon?.draw(centeredCanvas)
+        brandIcon?.setBounds(0, 0, LOGO_SIZE, LOGO_SIZE)
+        brandIcon?.draw(centeredCanvas)
         val centerXLogo: Float = (width - centeredBitmap.width) * 0.5f
-        val centerYLogo: Float = centerYBg + centeredBitmapBackground.height - centeredBitmap.height
+        val centerYLogo: Float = (height - centeredBitmap.height) * 0.5f
         canvas.drawBitmap(centeredBitmap, centerXLogo, centerYLogo, paint)
     }
 

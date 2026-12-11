@@ -14,7 +14,6 @@ import android.view.ViewGroup
 import android.view.Window
 import androidx.activity.compose.BackHandler
 import androidx.activity.result.ActivityResultLauncher
-import androidx.annotation.ColorInt
 import androidx.annotation.UiThread
 import androidx.annotation.VisibleForTesting
 import androidx.biometric.BiometricManager
@@ -102,7 +101,6 @@ import org.mozilla.fenix.tabgroups.CloseLastTabAndDeleteTabGroupConfirmationDial
 import org.mozilla.fenix.tabgroups.DeleteTabGroupConfirmationDialog
 import org.mozilla.fenix.tabgroups.EditTabGroup
 import org.mozilla.fenix.tabgroups.ExpandedTabGroup
-import org.mozilla.fenix.tabgroups.ExpandedTabGroupActions
 import org.mozilla.fenix.tabgroups.UngroupTabGroupConfirmationDialog
 import org.mozilla.fenix.tabgroups.expandedTabGroupActions
 import org.mozilla.fenix.tabgroups.shareTabGroup
@@ -643,51 +641,6 @@ class TabManagementFragment : Fragment() {
                 )
             },
             snackbarHostState = snackbarHostState,
-        )
-    }
-
-    private fun expandedTabGroupActions(
-        handleTabClick: (TabsTrayItem.Tab) -> Unit,
-        expandedGroup: TabsTrayItem.TabGroup,
-        @ColorInt expandedGroupDotColor: Int,
-    ): ExpandedTabGroupActions {
-        return ExpandedTabGroupActions(
-            onItemClick = {
-                when (it) {
-                    is TabsTrayItem.Tab -> handleTabClick(it)
-
-                    else -> {}
-                }
-            },
-            onTabClose = { tab ->
-                tabsTrayStore.dispatch(TabGroupAction.TabClosed(tab = tab, group = expandedGroup))
-            },
-            onDeleteTabGroupClick = {
-                tabsTrayStore.dispatch(TabGroupAction.DeleteClicked(expandedGroup))
-            },
-            onEditTabGroupClick = {
-                tabsTrayStore.dispatch(action = TabGroupAction.EditTabGroupClicked(group = expandedGroup))
-            },
-            onCloseTabGroupClick = {
-                tabsTrayStore.dispatch(action = TabGroupAction.CloseTabGroupClicked(group = expandedGroup))
-            },
-            onUngroupTabGroupClick = {
-                tabsTrayStore.dispatch(action = TabGroupAction.UngroupRequested(group = expandedGroup))
-            },
-            onAddNewTabClick = {
-                val newTabId = requireComponents.useCases.fenixBrowserUseCases.addNewHomepageTab(private = false)
-                tabsTrayStore.dispatch(
-                    TabGroupAction.TabAddedToExistingTabGroup(
-                        tabId = newTabId,
-                        groupId = expandedGroup.id,
-                        groupTitle = expandedGroup.title,
-                    )
-                )
-                tabManagerController.handleNavigateToHome()
-            },
-            onShareTabGroupClick = {
-                shareTabGroup(expandedGroup, expandedGroupDotColor)
-            },
         )
     }
 

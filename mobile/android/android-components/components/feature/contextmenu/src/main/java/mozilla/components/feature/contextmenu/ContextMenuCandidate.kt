@@ -121,10 +121,8 @@ data class ContextMenuCandidate(
          * @param tabsUseCases [TabsUseCases] used for adding new tabs.
          * @param snackBarParentView The view in which to find a suitable parent for displaying the `Snackbar`.
          * @param snackbarDelegate [SnackbarDelegate] used to actually show a `Snackbar`.
-         * @param additionalValidation Callback for the final validation in deciding whether this menu option
-         * will be shown. Will only be called if all the intrinsic validations passed.
-         * @param parentId Returns the ID to use as the new tab's parent.
-         * @param onTabCreated Invoked after the new tab has been created.
+         * @param additionalValidation Callback for the final validation in deciding whether this menu option will be
+         *   shown. Will only be called if all the intrinsic validations passed.
          */
         fun createOpenInNewTabCandidate(
             context: Context,
@@ -132,39 +130,37 @@ data class ContextMenuCandidate(
             snackBarParentView: View,
             snackbarDelegate: SnackbarDelegate = DefaultSnackbarDelegate(),
             additionalValidation: (SessionState, HitResult) -> Boolean = { _, _ -> true },
-            parentId: (SessionState) -> String? = { it.id },
-            onTabCreated: (SessionState, String) -> Unit = { _, _ -> },
-        ) = ContextMenuCandidate(
-            id = "mozac.feature.contextmenu.open_in_new_tab",
-            label = context.getString(R.string.mozac_feature_contextmenu_open_link_in_new_tab),
-            showFor = { tab, hitResult ->
-                tab.isUrlSchemeAllowed(hitResult.getLink()) &&
-                    hitResult.isHttpLink() &&
-                    !tab.content.private &&
-                    additionalValidation(tab, hitResult)
-            },
-            action = { parent, hitResult ->
-                val tab = tabsUseCases.addTab(
-                    hitResult.getLink(),
-                    selectTab = false,
-                    startLoading = true,
-                    textDirectiveUserActivation = true,
-                    parentId = parentId(parent),
-                    contextId = parent.contextId,
-                )
+        ) =
+            ContextMenuCandidate(
+                id = "mozac.feature.contextmenu.open_in_new_tab",
+                label = context.getString(R.string.mozac_feature_contextmenu_open_link_in_new_tab),
+                showFor = { tab, hitResult ->
+                    tab.isUrlSchemeAllowed(hitResult.getLink()) &&
+                        hitResult.isHttpLink() &&
+                        !tab.content.private &&
+                        additionalValidation(tab, hitResult)
+                },
+                action = { parent, hitResult ->
+                    val tab =
+                        tabsUseCases.addTab(
+                            hitResult.getLink(),
+                            selectTab = false,
+                            startLoading = true,
+                            textDirectiveUserActivation = true,
+                            parentId = parent.id,
+                            contextId = parent.contextId,
+                        )
 
-                onTabCreated(parent, tab)
-
-                snackbarDelegate.show(
-                    snackBarParentView = snackBarParentView,
-                    text = R.string.mozac_feature_contextmenu_snackbar_new_tab_opened,
-                    duration = Snackbar.LENGTH_LONG,
-                    action = R.string.mozac_feature_contextmenu_snackbar_action_switch,
-                ) {
-                    tabsUseCases.selectTab(tab)
-                }
-            },
-        )
+                    snackbarDelegate.show(
+                        snackBarParentView = snackBarParentView,
+                        text = R.string.mozac_feature_contextmenu_snackbar_new_tab_opened,
+                        duration = Snackbar.LENGTH_LONG,
+                        action = R.string.mozac_feature_contextmenu_snackbar_action_switch,
+                    ) {
+                        tabsUseCases.selectTab(tab)
+                    }
+                },
+            )
 
         /**
          * Context Menu item: "Open Link in Private Tab".

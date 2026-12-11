@@ -5,16 +5,9 @@
 package org.mozilla.fenix.tabgroups
 
 import kotlinx.coroutines.flow.first
-import mozilla.components.feature.tabgroups.storage.data.TabGroup
 import mozilla.components.feature.tabgroups.storage.repository.TabGroupRepository
-import mozilla.components.support.utils.DateTimeProvider
-import mozilla.components.support.utils.DefaultDateTimeProvider
-import org.mozilla.fenix.tabstray.data.TabGroupTheme
 
-class TabGroupLinkUseCases(
-    private val tabGroupRepository: TabGroupRepository,
-    private val dateTimeProvider: DateTimeProvider = DefaultDateTimeProvider(),
-) {
+class TabGroupLinkUseCases(private val tabGroupRepository: TabGroupRepository) {
     suspend fun isTabInGroup(tabId: String): Boolean =
         tabGroupRepository.tabGroupDataFlow.first().tabGroupAssignments.containsKey(tabId)
 
@@ -26,38 +19,4 @@ class TabGroupLinkUseCases(
             tabGroupId = groupId,
         )
     }
-
-    suspend fun addTabToGroupOrCreateGroup(
-        parentTabId: String,
-        tabId: String,
-        newGroupTitle: (Int) -> String,
-    ) {
-        val tabGroupData = tabGroupRepository.tabGroupDataFlow.first()
-        val groupId = tabGroupData.tabGroupAssignments[parentTabId]
-
-        if (groupId != null) {
-            tabGroupRepository.addTabGroupAssignment(
-                tabId = tabId,
-                tabGroupId = groupId,
-            )
-            return
-        }
-
-        val lastTheme = tabGroupData.tabGroups.maxByOrNull { it.lastModified }?.theme?.toTabGroupTheme()
-        val newTheme = lastTheme?.next() ?: TabGroupTheme.default
-        val tabGroup =
-            TabGroup(
-                title = newGroupTitle(tabGroupData.tabGroups.size + 1),
-                theme = newTheme.name,
-                lastModified = dateTimeProvider.currentTimeMillis(),
-                tabIds = listOf(parentTabId, tabId),
-            )
-
-        tabGroupRepository.createTabGroupWithTabs(tabGroup = tabGroup)
-    }
-
-    private fun String.toTabGroupTheme(): TabGroupTheme = runCatching {
-        TabGroupTheme.valueOf(this)
-    }
-        .getOrDefault(TabGroupTheme.default)
 }

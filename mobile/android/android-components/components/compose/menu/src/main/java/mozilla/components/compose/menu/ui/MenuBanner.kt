@@ -29,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.LayoutDirection
 import mozilla.components.compose.base.button.IconButton
 import mozilla.components.compose.base.text.Text as AcornText
@@ -52,7 +53,7 @@ import mozilla.components.ui.icons.R as iconsR
 fun MenuBanner(
     title: AcornText,
     summary: MenuItemSummary,
-    icon: MenuItemIcon,
+    icon: MenuItemIcon?,
     onClick: () -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
@@ -71,6 +72,7 @@ fun MenuBanner(
                         Modifier.weight(1f)
                             .padding(
                                 start = AcornTheme.layout.space.static300,
+                                end = if (icon == null) AcornTheme.layout.space.static600 else 0.dp,
                                 top = AcornTheme.layout.space.static150,
                                 bottom = dimensionResource(R.dimen.mozac_menu_banner_bottom_padding),
                             )
@@ -94,33 +96,41 @@ fun MenuBanner(
                     )
                 }
 
-                Image(
-                    painter = icon.painter,
-                    contentDescription = null,
-                    modifier =
-                        Modifier.align(Alignment.Bottom)
-                            .padding(end = AcornTheme.layout.space.static200)
-                            .graphicsLayer(scaleX = if (isRtl) 1f else -1f),
-                )
+                if (icon != null) {
+                    Image(
+                        painter = icon.painter,
+                        contentDescription = null,
+                        modifier =
+                            Modifier.align(Alignment.Bottom)
+                                .padding(end = AcornTheme.layout.space.static200)
+                                .graphicsLayer(scaleX = if (isRtl) 1f else -1f),
+                    )
+                }
             }
 
             IconButton(
                 onClick = onDismiss,
                 contentDescription = stringResource(R.string.mozac_menu_banner_dismiss_description),
                 modifier =
-                    Modifier.align(Alignment.TopEnd).size(AcornTheme.layout.size.static600).semantics(
-                        mergeDescendants = true
-                    ) {},
+                    Modifier.align(if (icon == null) Alignment.CenterEnd else Alignment.TopEnd)
+                        .size(AcornTheme.layout.size.static600)
+                        .semantics(
+                            mergeDescendants = true
+                        ) {},
             ) {
                 Icon(
                     painter = painterResource(id = iconsR.drawable.mozac_ic_cross_20),
                     contentDescription = null,
                     modifier =
-                        Modifier.padding(
-                                top = AcornTheme.layout.space.static100,
-                                end = AcornTheme.layout.space.static150,
-                            )
-                            .align(Alignment.TopEnd),
+                        if (icon == null) {
+                            Modifier
+                        } else {
+                            Modifier.padding(
+                                    top = AcornTheme.layout.space.static100,
+                                    end = AcornTheme.layout.space.static150,
+                                )
+                                .align(Alignment.TopEnd)
+                        },
                     tint = MaterialTheme.colorScheme.secondary,
                 )
             }

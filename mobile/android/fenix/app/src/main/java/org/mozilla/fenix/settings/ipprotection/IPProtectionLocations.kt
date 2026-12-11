@@ -4,16 +4,13 @@
 
 package org.mozilla.fenix.settings.ipprotection
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -170,13 +167,6 @@ private fun LocationsEmptyState() {
                     ),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Image(
-                painter = painterResource(R.drawable.kit_search_error),
-                contentDescription = null, // Decorative only
-            )
-
-            Spacer(modifier = Modifier.height(FirefoxTheme.layout.space.static200))
-
             Column(
                 verticalArrangement = Arrangement.spacedBy(FirefoxTheme.layout.space.static50),
                 horizontalAlignment = Alignment.CenterHorizontally,

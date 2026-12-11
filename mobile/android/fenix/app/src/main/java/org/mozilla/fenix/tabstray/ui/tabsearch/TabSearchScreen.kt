@@ -4,7 +4,6 @@
 
 package org.mozilla.fenix.tabstray.ui.tabsearch
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -255,12 +254,6 @@ private fun EmptyTabSearchResults(modifier: Modifier = Modifier) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Image(
-                modifier = Modifier.size(77.dp),
-                painter = painterResource(R.drawable.fox_exclamation_alert),
-                contentDescription = null,
-            )
-
             Text(
                 text = stringResource(R.string.tab_manager_no_search_results),
                 textAlign = TextAlign.Center,

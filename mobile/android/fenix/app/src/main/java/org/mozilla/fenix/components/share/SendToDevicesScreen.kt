@@ -4,7 +4,6 @@
 
 package org.mozilla.fenix.components.share
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -212,12 +211,6 @@ private fun NoDevicesAvailableScreen(onLearnMoreClicked: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(20.dp),
         modifier = Modifier.padding(bottom = FirefoxTheme.layout.space.static400),
     ) {
-        Image(
-            painter = painterResource(id = R.drawable.kit_devices_sync),
-            contentDescription = null,
-            modifier = Modifier.width(210.dp).align(Alignment.CenterHorizontally),
-        )
-
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 text = stringResource(id = R.string.sync_send_tab_empty_state_title),
@@ -262,11 +255,6 @@ private fun ReconnectToSyncScreen(
             ),
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
-        Image(
-            painter = painterResource(id = R.drawable.kit_devices_sync_error),
-            contentDescription = null,
-            modifier = Modifier.align(Alignment.CenterHorizontally),
-        )
         Text(
             text = stringResource(R.string.sync_send_tab_error_auth_title),
             style = FirefoxTheme.typography.headline6,
@@ -305,11 +293,6 @@ private fun NoInternetConnectionScreen(onRetryClicked: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(20.dp),
         modifier = Modifier.fillMaxWidth().padding(bottom = FirefoxTheme.layout.space.static400),
     ) {
-        Image(
-            painter = painterResource(id = R.drawable.kit_plug_error),
-            contentDescription = null,
-            modifier = Modifier.width(176.dp).align(Alignment.CenterHorizontally),
-        )
         Column(
             verticalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.width(284.dp).align(Alignment.CenterHorizontally),

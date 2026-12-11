@@ -152,7 +152,7 @@ private fun BottomSheetContent(
         }
 
         Image(
-            painter = painterResource(id = R.drawable.ic_firefox),
+            painter = painterResource(id = R.drawable.fenix_labs_rabbit),
             contentDescription = null,
             modifier = Modifier.size(36.dp).align(Alignment.CenterHorizontally),
         )
