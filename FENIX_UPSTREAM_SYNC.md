@@ -959,6 +959,35 @@ The delta advances `CLOBBER` to the 2026-12-02 merge day, so one full local Geck
 `assembleDebug` and `testDebugUnitTest` can run. 83 files under `docs/` changed, so the documentation gate
 is rerun into a new output directory.
 
+## Firefox Android 162.0.1 synchronization
+
+The 162.0.1 update was prepared from the official `FIREFOX-ANDROID_162_0_1_RELEASE` tag (`ce6adfe35a90`)
+on the candidate branch `sync/firefox-android-162.0.1`, starting from the 162.0-r2 tree. The upstream delta
+spans 525 files (17071 insertions, 9762 deletions). Apart from the version stamps, localization, and Remote
+Settings/Merino manifest updates, the Android code changes cover the QWAC/Trust Panel certificate details
+improvements (`CertificateDetails.kt`, `TrustPanelState.kt`, `Settings.kt`, `nimbus.fml.yaml`,
+`preference_keys.xml`, `secret_settings_preferences.xml`), the `ListenMediaSessionService` media-button
+guard, and `GeckoInputStream` / `WebExecutorSupport` fixes.
+
+The tree came from `git merge-tree --write-tree` with the 162.0 tag as the merge base. 86 paths conflicted
+and all of them are `values-*/strings.xml` locale files (CRLF vs LF line endings and re-translations). The
+delta changes no English string in `values/strings.xml`, so all 86 conflicted locales resolve to the fork
+and `values-zh-rCN` keeps zero missing and zero duplicate entries. The candidate changes 442 files against
+its Fenix parent (the 525 upstream files minus the 86 locale files that stay at fork content, plus
+`FENIX_UPSTREAM_RELEASE`, `FENIX_UPSTREAM_VERSION_CODES.json`, and `FENIX_UPSTREAM_GECKOVIEW.json`).
+
+The 5 non-locale files modified by both the fork and upstream (`nimbus.fml.yaml`, `Settings.kt`,
+`preference_keys.xml`, `secret_settings_preferences.xml`, `python/sites/mach.txt`) were audited: all fork
+modifications remain valid and none duplicate upstream 162.0.1 changes. The delta adds no campaign,
+tournament, or other fixed-term activity, so the activity-removal policy had nothing to remove. `CLOBBER`
+and `docs/` are unchanged, so the documentation gate keeps the 162.0 result.
+
+The release uses the pinned official 162.0.1 arm64-v8a GeckoView package recorded in
+`FENIX_UPSTREAM_GECKOVIEW.json`; local GeckoView compilation remains prohibited because no Fenix-authored
+Gecko, C++, Rust, or Gecko locale source changed. The exact official arm64-v8a versionCode is `2016202074`,
+and the official APK SHA-256 is
+`60E24DEC0E021C3E06CF6D33B3AC82BAD2E8CBF5BAE618EE2CF50B673F5A7600`.
+
 ## Source-to-binary traceability
 
 If APKs are distributed, record their SHA-256 hashes and the exact Fenix tag in release notes. The

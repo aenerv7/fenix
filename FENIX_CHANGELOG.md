@@ -1,5 +1,41 @@
 # Fenix changes
 
+## 162.0.1-r1
+
+### 中文
+
+官方上游基线：`FIREFOX-ANDROID_162_0_1_RELEASE`（`ce6adfe35a90`）。上游增量 525 个文件（17071 行新增、9762 行删除）。
+
+#### 本版变更（同步官方 162.0.1）
+
+- 合并官方 Firefox Android 162.0.1 正式版增量：包含信任面板证书详情与欧盟 QWAC 信任标记改进（证书缺少组织/地区/国家时回退显示通用名、仅在安全页面且存在可展示证书详情时可打开详情页、QWAC UI 改为由 Nimbus 控制）、`ListenMediaSessionService` 空播放状态媒体按键防护、`GeckoInputStream` / `WebExecutorSupport` 修复、Remote Settings / Merino 清单与本地化更新。
+- 核对本仓库改动与上游 162.0.1 的 5 处非语言文件交集（`nimbus.fml.yaml`、`Settings.kt`、`preference_keys.xml`、`secret_settings_preferences.xml`、`python/sites/mach.txt`），确认本仓库所有修改均仍然有效且无重复；未引入固定期限活动。
+- 86 个冲突文件均为 `values-*/strings.xml`；上游未改动英文 `values/strings.xml`，冲突语言文件保留本仓库版本，`values-zh-rCN` 保持 0 缺失、0 重复。
+- 沿用官方 arm64-v8a `versionCode 2016202074` 与上游 `versionName 162.0.1`。
+
+#### 发布与验证
+
+- 仅发布 `arm64-v8a` APK，使用固定官方 162.0.1 多语言 GeckoView（99 个 Gecko 语言包），沿用官方 `versionCode 2016202074` 与上游 `versionName 162.0.1`；未在本地编译或打包 GeckoView。
+- `fenix:spotlessKotlinCheck`、`fenix:compileDebugKotlin`、`fenix:compileDebugUnitTestKotlin` 与定向单元测试（`CertificateDetailsTest`、`CertificateIssuedToTest`、`ExpandedTabGroupTest`、`BottomSheetSceneStrategyTest`、`TabGroupSheetBackTest`、`TabStorageMiddlewareTest`）全部通过；`lintVitalRelease`、v2/v3 签名与多语言包校验通过。
+- APK：`Fenix-162.0.1-r1-arm64-v8a-release.apk`，大小 `135543447` 字节，SHA-256：`20D4E555900955561BF3A93B79C6FCF4742B313C25035806C44BADE6815EA417`。
+
+### English
+
+Official upstream baseline: `FIREFOX-ANDROID_162_0_1_RELEASE` (`ce6adfe35a90`). Upstream delta spans 525 files (17071 insertions, 9762 deletions).
+
+#### This change (sync official 162.0.1)
+
+- Merged the official Firefox Android 162.0.1 release delta: Trust Panel certificate details and EU QWAC trust mark improvements (common-name fallback when organization/locality/country are absent, gating certificate details on secure pages with displayable details, moving QWAC UI to Nimbus), `ListenMediaSessionService` media-button guard when nothing is loaded, `GeckoInputStream` / `WebExecutorSupport` fixes, Remote Settings / Merino manifest updates, and localization updates.
+- Audited all 5 non-locale files touched by both the fork and upstream (`nimbus.fml.yaml`, `Settings.kt`, `preference_keys.xml`, `secret_settings_preferences.xml`, `python/sites/mach.txt`) and confirmed all fork changes remain valid with no duplication; no fixed-term activity was introduced.
+- All 86 conflicted files were `values-*/strings.xml`; upstream changed no English string in `values/strings.xml`, so conflicted locales keep the fork content and `values-zh-rCN` keeps 0 missing and 0 duplicate entries.
+- Keeps the official arm64-v8a `versionCode 2016202074` and upstream `versionName 162.0.1`.
+
+#### Release and validation
+
+- Publishes only `arm64-v8a` using the pinned official 162.0.1 multi-locale GeckoView (99 Gecko locales), official `versionCode 2016202074`, and upstream `versionName 162.0.1`; no local GeckoView was compiled or packaged.
+- `fenix:spotlessKotlinCheck`, `fenix:compileDebugKotlin`, `fenix:compileDebugUnitTestKotlin`, targeted unit tests (`CertificateDetailsTest`, `CertificateIssuedToTest`, `ExpandedTabGroupTest`, `BottomSheetSceneStrategyTest`, `TabGroupSheetBackTest`, `TabStorageMiddlewareTest`), `lintVitalRelease`, v2/v3 signing, and multi-locale verification all pass.
+- APK: `Fenix-162.0.1-r1-arm64-v8a-release.apk`, `135543447` bytes, SHA-256: `20D4E555900955561BF3A93B79C6FCF4742B313C25035806C44BADE6815EA417`.
+
 ## 162.0-r2
 
 ### 中文
