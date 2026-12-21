@@ -1,4 +1,22 @@
-# Fenix changes
+# DwarfRabbit changes
+
+## 162.0.2-r1
+
+### 中文
+
+- 合并 Firefox Android `FIREFOX-ANDROID_162_0_2_RELEASE`（`240969af5975`）的 43 个文件，包含 Android 在 Glean 初始化前读取时间的修复和 Gecko 更新。
+- Fenix 更名为 DwarfRabbit，沿用原来的侏儒兔图标。统一各语言的应用名称以及首页、关于页和解锁页字标。包名和签名不变，可覆盖安装。保留 Firefox 来源说明及其他设备配对指引。
+- 仅发布 `arm64-v8a`，沿用官方 `versionName 162.0.2`、`versionCode 2016202818` 和 99 种语言的官方 GeckoView。简体中文无缺失、无重复。
+- Spotless、Debug 编译、`lintVitalRelease` 与 v2/v3 签名验证通过。定向测试 108 项通过、0 项失败；Windows 跳过 169 项依赖 Glean 的测试。
+
+### English
+
+- Merged all 43 files from Firefox Android `FIREFOX-ANDROID_162_0_2_RELEASE` (`240969af5975`), including Android fixes for timing before Glean initialization and Gecko updates.
+- Renamed Fenix to DwarfRabbit across locales and updated the home, About and unlock wordmarks. Kept the rabbit icon, package and signing identity for in-place upgrades. Preserved Firefox attribution and pairing instructions for other devices.
+- The `arm64-v8a` APK uses the official `versionName 162.0.2`, `versionCode 2016202818` and pinned GeckoView with 99 locales. No missing or duplicate Simplified Chinese strings.
+- Spotless, debug compilation, `lintVitalRelease` and v2/v3 verification passed. Targeted tests: 108 passed, 0 failed, 169 Glean-dependent tests skipped on Windows.
+
+`DwarfRabbit-162.0.2-r1-arm64-v8a-release.apk` · 135592599 bytes · SHA-256: `62DEB4D0C329CEA95AC2FE7E68B5E5CAE9AD8CF30D4398428BBF689D1EB8EA76`
 
 ## 162.0.1-r1
 

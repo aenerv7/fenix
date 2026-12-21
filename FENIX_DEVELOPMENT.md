@@ -1,13 +1,13 @@
-# Fenix development
+# DwarfRabbit development
 
 ## Scope
 
-Fenix is maintained as a focused Android fork. Use `fenix:*` Gradle tasks and do not build Focus.
+DwarfRabbit is maintained as a focused Android fork. Use `fenix:*` Gradle tasks and do not build Focus.
 Mozilla's general Firefox source documentation remains authoritative for the rest of the tree.
 
 ## Current fork customization summary
 
-The current upstream baseline is Firefox Android 160.0 (`FIREFOX-ANDROID_160_0_RELEASE`). The first
+The current upstream baseline is Firefox Android 162.0.2 (`FIREFOX-ANDROID_162_0_2_RELEASE`). The first
 upstream synchronization, including manual conflict resolution and the limited-time activity policy,
 is recorded in [FENIX_UPSTREAM_SYNC.md](FENIX_UPSTREAM_SYNC.md). Release-by-release user-facing notes
 are kept in [FENIX_CHANGELOG.md](FENIX_CHANGELOG.md).
@@ -33,9 +33,9 @@ are kept in [FENIX_CHANGELOG.md](FENIX_CHANGELOG.md).
 
 ### Branding and localization
 
-- Visible Mozilla Firefox fox assets are removed from the fork's user-facing surfaces. Fenix Labs,
-  the About screen, the home-screen search widget, Custom Tab "Powered by Fenix" menu item, and
-  launcher assets use the Fenix rabbit branding;
+- Visible Mozilla Firefox fox assets are removed from the fork's user-facing surfaces. DwarfRabbit Labs,
+  the About screen, the home-screen search widget, Custom Tab "Powered by DwarfRabbit" menu item, and
+  launcher assets use the rabbit icon;
   the default-browser prompt no longer displays Mozilla artwork. The Labs and in-app rabbit mark is
   background-free; the launcher foreground uses a transparent canvas with the rabbit scaled to 80% so
   the app icon is not oversized. The widget and launcher variants must be checked separately because
@@ -47,13 +47,13 @@ are kept in [FENIX_CHANGELOG.md](FENIX_CHANGELOG.md).
   plate. The protected banner's purple-to-orange gradient plate is drawn by Compose and is kept.
 - The add-widget preview must remain a wide horizontal search field. Its rabbit belongs in a larger,
   contained left icon area, while the runtime layouts reserve separate space for the search text and
-  microphone action. The Fenix Labs welcome banner is text-only; the rabbit is reserved for the Labs
+  microphone action. The DwarfRabbit Labs welcome banner is text-only; the rabbit is reserved for the Labs
   empty state instead of being used as a small banner decoration.
 - The default-browser prompt no longer reserves space for the removed fox artwork; its close button
   is vertically centered at the right edge.
-- The About Fenix screen displays the fork revision after the upstream version line using localized
+- The About DwarfRabbit screen displays the fork revision after the upstream version line using localized
   Android resources. This revision is display metadata only and never changes `versionName` or
-  `versionCode`. The About "What's new" link and text refer to Fenix rather than Firefox.
+  `versionCode`. The About "What's new" link and text refer to DwarfRabbit rather than Firefox.
 - Release notes are always bilingual: a complete `## 中文` section followed by an equivalent
   `## English` section.
 - Simplified Chinese is a fork-maintained locale, not an upstream passthrough: `values-zh-rCN`
@@ -65,7 +65,7 @@ are kept in [FENIX_CHANGELOG.md](FENIX_CHANGELOG.md).
   each translated string, and the file must keep LF line endings. Other shipped locales are upstream's
   partially translated set; per-string English fallback there is expected and not a defect.
 - Because GitHub keeps only one release, the retained release notes must list all effective
-  user-facing Fenix changes relative to the exact official upstream baseline, not only changes since
+  user-facing DwarfRabbit changes relative to the exact official upstream baseline, not only changes since
   the previous `rN`. Exclude intermediate behavior that was later reverted, and keep artifact metadata
   and validation results current for the retained APK.
   Before replacing an `rN`, derive the notes from the final source tree and baseline diff, verify that
@@ -150,7 +150,7 @@ are kept in [FENIX_CHANGELOG.md](FENIX_CHANGELOG.md).
 ### Release and GeckoView decisions
 
 - Keep the exact upstream ABI-specific `versionCode`; the fork `rN` suffix is only release metadata
-  shown in About Fenix. Changing `versionCode` would break normal overwrite and downgrade paths.
+  shown in About DwarfRabbit. Changing `versionCode` would break normal overwrite and downgrade paths.
 - Any Fenix source change after a revision was published is a new `rN`: bump the revision and publish
   its own release instead of re-uploading over the existing asset. The suffix reaches the APK through
   `BuildConfig.FENIX_RELEASE_REVISION`, so the published binary and the revision it reports must match;
@@ -173,6 +173,15 @@ are kept in [FENIX_CHANGELOG.md](FENIX_CHANGELOG.md).
   reusable build caches.
 
 ### Current validation state
+
+DwarfRabbit 162.0.2-r1 uses the official 162.0.2 baseline. Spotless, debug compilation (app, JVM
+and instrumentation tests), `lintVitalRelease`, and the signed arm64-v8a build passed. Of 277 targeted
+JVM tests, 108 passed and 169 Glean-dependent tests were skipped on Windows. The release APK has
+156 application labels, all DwarfRabbit. Its package and signing certificate match 162.0.1-r1.
+All three pinned Gecko entries match the official APK; 99 Gecko locales were verified. See
+[FENIX_CHANGELOG.md](FENIX_CHANGELOG.md) for the artifact digest.
+
+### Previous validation results
 
 The 162.0.1-r1 release synchronizes the official 162.0.1 baseline (`FIREFOX-ANDROID_162_0_1_RELEASE`, `ce6adfe35a90`). The upstream delta spans 525 files; `git merge-tree` with `FIREFOX-ANDROID_162_0_RELEASE` as the base merged all non-locale files cleanly, and all 86 conflicted `values-*/strings.xml` locale files resolved to the fork because upstream changed no English string in `values/strings.xml`. The 5 non-locale files touched by both the fork and upstream (`nimbus.fml.yaml`, `Settings.kt`, `preference_keys.xml`, `secret_settings_preferences.xml`, `python/sites/mach.txt`) were audited and retain all fork changes with no duplication.
 

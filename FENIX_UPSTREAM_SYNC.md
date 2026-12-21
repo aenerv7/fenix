@@ -2,7 +2,7 @@
 
 ## Release model
 
-Fenix uses official Firefox Android release tags as immutable baselines:
+DwarfRabbit uses official Firefox Android release tags as immutable baselines:
 
 ```text
 FIREFOX-ANDROID_154_0_1_RELEASE  + Fenix QoL commits = fenix-154.0.1-r1
@@ -987,6 +987,18 @@ The release uses the pinned official 162.0.1 arm64-v8a GeckoView package recorde
 Gecko, C++, Rust, or Gecko locale source changed. The exact official arm64-v8a versionCode is `2016202074`,
 and the official APK SHA-256 is
 `60E24DEC0E021C3E06CF6D33B3AC82BAD2E8CBF5BAE618EE2CF50B673F5A7600`.
+
+## 162.0.2 synchronization
+
+`FIREFOX-ANDROID_162_0_2_RELEASE` (`240969af5975604545e2a230c17bcb3868808f45`) changed 43 files
+(+3621/-1270) from 162.0.1. None overlapped the fork. All 43 merged paths matched the tag. No new
+fixed-term activity was introduced. `CLOBBER` and `docs/` were unchanged, so the 162.0 documentation
+gate carries forward. The subsequent DwarfRabbit rename did not modify Gecko sources or locales.
+
+The official arm64-v8a APK (`versionCode 2016202818`, SHA-256
+`1443ACB8C0FDB4EB47252D44BAF71A9B3FB17506F58BBB731A1D748F60AAD13D`) was verified against the
+Mozilla signing certificate and pinned in `FENIX_UPSTREAM_GECKOVIEW.json`. The release uses
+`-UseUpstreamGecko`; `assets/omni.ja`, `libmozglue.so`, and `libxul.so` match the official package.
 
 ## Source-to-binary traceability
 
