@@ -191,6 +191,18 @@
       }
     }
   },
+  "162.0.2": {
+    "arm64-v8a": {
+      "url": "https://archive.mozilla.org/pub/fenix/releases/162.0.2/android/fenix-162.0.2-android-arm64-v8a/fenix-162.0.2.multi.android-arm64-v8a.apk",
+      "apkSha256": "1443ACB8C0FDB4EB47252D44BAF71A9B3FB17506F58BBB731A1D748F60AAD13D",
+      "certificateSha256": "A78B62A5165B4494B2FEAD9E76A280D22D937FEE6251AECE599446B2EA319B04",
+      "entries": {
+        "assets/omni.ja": "E3EBFA7BA6F785CAEC71FA6C78D42A85FBF9C2576C14231CA1E2102E655D8F33",
+        "lib/arm64-v8a/libmozglue.so": "980A9D5916929E727B708BBD78F4D845BB754DBFB8BAE676FC498AF130DCAA5F",
+        "lib/arm64-v8a/libxul.so": "DE0529AD93C6B551FB47A6AEC75D16BA1A9491DA743FD656564FEB605E6C29F1"
+      }
+    }
+  },
   "162.0.1": {
     "arm64-v8a": {
       "url": "https://archive.mozilla.org/pub/fenix/releases/162.0.1/android/fenix-162.0.1-android-arm64-v8a/fenix-162.0.1.multi.android-arm64-v8a.apk",
