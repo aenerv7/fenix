@@ -148,7 +148,7 @@ class SettingsSubMenuSearchRobot {
             TAG,
             "verifyAddressBarSectionHeader: Trying to verify that the \"Address bar - Firefox Suggest\" heading is displayed",
         )
-        onView(withText("Address bar - Firefox Suggest")).check(matches(isDisplayed()))
+        onView(withText(R.string.preference_search_address_bar_fx_suggest)).check(matches(isDisplayed()))
         Log.i(
             TAG,
             "verifyAddressBarSectionHeader: Verified that the \"Address bar - Firefox Suggest\" heading is displayed",

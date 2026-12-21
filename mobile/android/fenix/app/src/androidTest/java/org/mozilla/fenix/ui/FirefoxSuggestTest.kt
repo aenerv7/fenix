@@ -8,6 +8,7 @@ import androidx.compose.ui.test.junit4.v2.AndroidComposeTestRule as AndroidCompo
 import org.junit.Ignore
 import org.junit.Rule
 import org.junit.Test
+import org.mozilla.fenix.R
 import org.mozilla.fenix.customannotations.SmokeTest
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.helpers.AppAndSystemHelper.runWithCondition
@@ -15,6 +16,7 @@ import org.mozilla.fenix.helpers.DataGenerationHelper.getSponsoredFxSuggestPlace
 import org.mozilla.fenix.helpers.FenixTestRule
 import org.mozilla.fenix.helpers.HomeActivityTestRule
 import org.mozilla.fenix.helpers.TestHelper
+import org.mozilla.fenix.helpers.TestHelper.appContext
 import org.mozilla.fenix.helpers.perf.DetectMemoryLeaksRule
 import org.mozilla.fenix.ui.robots.homeScreen
 
@@ -122,7 +124,7 @@ class FirefoxSuggestTest {
                     verifySponsoredSuggestionsResults(
                         searchSuggestions =
                             arrayOf(
-                                "Firefox Suggest",
+                                appContext.getString(R.string.firefox_suggest_header),
                                 sponsoredKeyWords.getValue(sponsoredKeyWord)[0],
                                 "Sponsored",
                             ),
@@ -144,7 +146,7 @@ class FirefoxSuggestTest {
                     verifySponsoredSuggestionsResults(
                         searchSuggestions =
                             arrayOf(
-                                "Firefox Suggest",
+                                appContext.getString(R.string.firefox_suggest_header),
                                 sponsoredKeyWords.getValue(sponsoredKeyWord)[0],
                                 "Sponsored",
                             ),
@@ -166,7 +168,7 @@ class FirefoxSuggestTest {
                     verifySponsoredSuggestionsResults(
                         searchSuggestions =
                             arrayOf(
-                                "Firefox Suggest",
+                                appContext.getString(R.string.firefox_suggest_header),
                                 sponsoredKeyWords.getValue(sponsoredKeyWord)[0],
                                 "Sponsored",
                             ),
@@ -193,7 +195,7 @@ class FirefoxSuggestTest {
                     verifySponsoredSuggestionsResults(
                         searchSuggestions =
                             arrayOf(
-                                "Firefox Suggest",
+                                appContext.getString(R.string.firefox_suggest_header),
                                 sponsoredKeyWords.getValue(sponsoredKeyWord)[0],
                                 "Sponsored",
                             ),
@@ -218,7 +220,7 @@ class FirefoxSuggestTest {
                     verifySponsoredSuggestionsResults(
                         searchSuggestions =
                             arrayOf(
-                                "Firefox Suggest",
+                                appContext.getString(R.string.firefox_suggest_header),
                                 nonSponsoredKeyWords.getValue(nonSponsoredKeyWord)[0],
                             ),
                         searchTerm = nonSponsoredKeyWord,
@@ -240,7 +242,7 @@ class FirefoxSuggestTest {
                     verifySponsoredSuggestionsResults(
                         searchSuggestions =
                             arrayOf(
-                                "Firefox Suggest",
+                                appContext.getString(R.string.firefox_suggest_header),
                                 nonSponsoredKeyWords.getValue(nonSponsoredKeyWord)[0],
                             ),
                         searchTerm = nonSponsoredKeyWord.dropLast(1),
@@ -261,7 +263,7 @@ class FirefoxSuggestTest {
                     verifySponsoredSuggestionsResults(
                         searchSuggestions =
                             arrayOf(
-                                "Firefox Suggest",
+                                appContext.getString(R.string.firefox_suggest_header),
                                 nonSponsoredKeyWords.getValue(nonSponsoredKeyWord)[0],
                             ),
                         searchTerm = nonSponsoredKeyWord,

@@ -40,7 +40,7 @@ class LoginExceptionsViewTest {
     @Test
     fun `sets empty message text`() {
         assertEquals(
-            "Firefox Fenix won’t save passwords for sites listed here.",
+            "DwarfRabbit won’t save passwords for sites listed here.",
             view.binding.exceptionsEmptyMessage.text,
         )
         assertIs<LoginExceptionsAdapter>(view.binding.exceptionsList.adapter)

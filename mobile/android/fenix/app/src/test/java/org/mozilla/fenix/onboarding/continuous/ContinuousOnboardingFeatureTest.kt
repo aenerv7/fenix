@@ -278,9 +278,9 @@ class ContinuousOnboardingFeatureTest {
         val expectedState =
             OnboardingPageState(
                 imageRes = R.drawable.nova_onboarding_notifications,
-                title = "Notifications help you stay safer with Firefox",
+                title = "Notifications help you stay safer with DwarfRabbit",
                 description =
-                    "Discover the latest privacy features in Firefox so you’re always up to date on how to stay protected.",
+                    "Discover the latest privacy features in DwarfRabbit so you’re always up to date on how to stay protected.",
                 primaryButton =
                     Action(
                         text = "Turn on notifications",

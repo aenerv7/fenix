@@ -64,7 +64,7 @@ New-Item -ItemType Directory -Force -Path $signedDirectory | Out-Null
 try {
     foreach ($variant in $selectedVariants) {
         $source = Join-Path $unsignedDirectory $variant.Value
-        $target = Join-Path $signedDirectory "Fenix-$VersionName-$($variant.Key)-release.apk"
+        $target = Join-Path $signedDirectory "DwarfRabbit-$VersionName-$($variant.Key)-release.apk"
 
         if (-not (Test-Path -LiteralPath $source)) {
             throw "Missing unsigned APK: $source"

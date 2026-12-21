@@ -441,7 +441,7 @@
   -->
   <string name="onboarding_home_content_description_close_button">Bigire</string>
   <!-- Title for the privacy preferences dialog shown during onboarding. Note: The word "Firefox" should NOT be translated. -->
-  <string name="onboarding_preferences_dialog_title" tools:ignore="BrandUsage">Alîkariya me bike ku em Fenixê çêtir bikin</string>
+  <string name="onboarding_preferences_dialog_title" tools:ignore="BrandUsage">Alîkariya me bike ku em DwarfRabbitê çêtir bikin</string>
   <!-- Title for the crash reporting option in the privacy preferences dialog shown during onboarding. -->
   <string name="onboarding_preferences_dialog_crash_reporting_title">Raporên têkçûnê bixweber bişîne</string>
   <!-- Description for the crash reporting option in the privacy preferences dialog shown during onboarding. -->
@@ -456,13 +456,13 @@
   <!-- Positive button label for the privacy preferences dialog shown during onboarding. -->
   <string name="onboarding_preferences_dialog_positive_button">Qediya</string>
   <!-- Terms of service onboarding title card label. 'Firefox' intentionally hardcoded here -->
-  <string name="onboarding_welcome_to_firefox" tools:ignore="BrandUsage">Bi xêr hatî Fenix`ê</string>
+  <string name="onboarding_welcome_to_firefox" tools:ignore="BrandUsage">Bi xêr hatî DwarfRabbit`ê</string>
   <!-- Line one of the terms of service onboarding page. %1$s is replaced by an active link, using onboarding_term_of_service_line_one_link_text_2 as text (“Firefox Terms of Use”). -->
   <string name="onboarding_term_of_service_line_one_2">Bi berdewamkirinê, tu %1$s qebûl dikî.</string>
   <!-- Used as text for the link in onboarding_term_of_service_line_one_2. -->
-  <string name="onboarding_term_of_service_line_one_link_text_2" tools:ignore="BrandUsage">Mercên Bikaranînê Fenixê</string>
+  <string name="onboarding_term_of_service_line_one_link_text_2" tools:ignore="BrandUsage">Mercên Bikaranînê DwarfRabbitê</string>
   <!-- Line two of the terms of service onboarding page. 'Firefox' is intentionally hardcoded. %1$s is replaced by an active link, using onboarding_term_of_service_line_two_link_text as text (“Privacy Notice”). -->
-  <string name="onboarding_term_of_service_line_two_2" tools:ignore="BrandUsage">Fenix girîngiyê dide nepeniya we. Di %1$s-ên me de bêtir fêr bibin.</string>
+  <string name="onboarding_term_of_service_line_two_2" tools:ignore="BrandUsage">DwarfRabbit girîngiyê dide nepeniya we. Di %1$s-ên me de bêtir fêr bibin.</string>
   <!-- Used as text for the link in onboarding_term_of_service_line_two. -->
   <string name="onboarding_term_of_service_line_two_link_text">Danezana Nihêniyê</string>
   <!-- Used as text for the link in onboarding_term_of_service_line_three. -->
@@ -471,7 +471,7 @@
     Terms of use (ToU) second body text. 'Firefox' is intentionally hardcoded.
     %1$s is replaced by an active link, using onboarding_redesign_tou_body_two_link_text as text (“Privacy Notice”).
   -->
-  <string name="onboarding_redesign_tou_body_two" tools:ignore="BrandUsage,UnusedResources">Fenix girîngiyê dide nepeniya te. Di %1$s-ên me de bêtir fêr bibe.</string>
+  <string name="onboarding_redesign_tou_body_two" tools:ignore="BrandUsage,UnusedResources">DwarfRabbit girîngiyê dide nepeniya te. Di %1$s-ên me de bêtir fêr bibe.</string>
   <!-- Used as text for the link in onboarding_redesign_tou_body_three. -->
   <string name="onboarding_redesign_tou_body_three_link_text" tools:ignore="UnusedResources">Eyaran bi rê ve bibe</string>
   <!-- Terms of use (ToU) onboarding page continue button label. -->
@@ -492,7 +492,7 @@
     Terms of use (ToU) onboarding body line two. 'Firefox' is intentionally hardcoded.
     %1$s is replaced by an active link, using nova_onboarding_tou_body_line_2_link_text as text (“Privacy Notice”).
   -->
-  <string name="nova_onboarding_tou_body_line_2" tools:ignore="BrandUsage">Firefox girîngiyê dide nepeniya te. Di %1$s’ên me de zêdetir bizane.</string>
+  <string name="nova_onboarding_tou_body_line_2" tools:ignore="BrandUsage">DwarfRabbit girîngiyê dide nepeniya te. Di %1$s’ên me de zêdetir bizane.</string>
   <!-- Terms of use (ToU) onboarding body line three link text for nova_onboarding_tou_body_line_3. -->
   <string name="nova_onboarding_tou_body_line_3_link_text">Eyaran bi rê ve bibe</string>
   <!-- "Set to default" onboarding title. -->
@@ -502,7 +502,7 @@
   <!-- "Add search widget" onboarding title. -->
   <string name="nova_onboarding_add_search_widget_title">Hemû lêgerînan nepentir bike</string>
   <!-- "Add search widget" onboarding subtitle. 'Firefox' is intentionally hardcoded. -->
-  <string name="nova_onboarding_add_search_widget_subtitle" tools:ignore="BrandUsage">Hemû lêgerînan ji ekrana sereke ya telefona xwe bide destpêkirin û bizane ku parastinên otomatîkî yên Firefoxê li pişta te ne.</string>
+  <string name="nova_onboarding_add_search_widget_subtitle" tools:ignore="BrandUsage">Hemû lêgerînan ji ekrana sereke ya telefona xwe bide destpêkirin û bizane ku parastinên otomatîkî yên DwarfRabbitê li pişta te ne.</string>
   <!-- Customize prompt onboarding title. -->
   <string name="nova_onboarding_customize_prompt_title" tools:ignore="UnusedResources">Şexsîkirina wê hêsan e û bi her tikandinê re nepentir e</string>
   <plurals name="nova_onboarding_customize_prompt_body" tools:ignore="UnusedResources">
@@ -575,9 +575,9 @@
   <!-- Preference Category for settings related to Search address bar -->
   <string name="preferences_settings_address_bar">Tercîhên darikê navnîşanan</string>
   <!-- Preference Category for settings to Firefox Suggest -->
-  <string name="preference_search_address_bar_fx_suggest" tools:ignore="BrandUsage">Darikê navnîşanan - Pêşniyara Fenixê</string>
+  <string name="preference_search_address_bar_fx_suggest" tools:ignore="BrandUsage">Darikê navnîşanan - Pêşniyara DwarfRabbitê</string>
   <!-- Preference link to Learn more about Firefox Suggest -->
-  <string name="preference_search_learn_about_fx_suggest" tools:ignore="BrandUsage">Zêdetir li ser Pêşniyara Fenixê fêr bibe</string>
+  <string name="preference_search_learn_about_fx_suggest" tools:ignore="BrandUsage">Zêdetir li ser Pêşniyara DwarfRabbitê fêr bibe</string>
   <!-- Preference link to rating Fenix on the Play Store -->
   <string name="preferences_rate">Li ser Google Playê puan bide</string>
   <!--
@@ -792,7 +792,7 @@
   -->
   <string name="addon_ga_message_title_2" tools:ignore="UnusedResources">Niha pêvekên nû berdest in</string>
   <!-- Body of the Nimbus message for add-ons general availability. 'Firefox' intentionally hardcoded here -->
-  <string name="addon_ga_message_body" tools:ignore="BrandUsage,UnusedResources">100+ pêvekên nû yên ji bo taybetkirina Fenix`ê bibîne.</string>
+  <string name="addon_ga_message_body" tools:ignore="BrandUsage,UnusedResources">100+ pêvekên nû yên ji bo taybetkirina DwarfRabbit`ê bibîne.</string>
   <!-- Button text of the Nimbus message for extensions general availability. -->
   <string name="addon_ga_message_button_2" tools:ignore="UnusedResources">Li pêvekan bigere</string>
   <!--
@@ -864,7 +864,7 @@
   -->
   <string name="fxa_received_tab_channel_name">Hilpekînên hatine stendin</string>
   <!-- Description of the "receive tabs" notification channel. Displayed in the "App notifications" system settings for the app -->
-  <string name="fxa_received_tab_channel_description" tools:ignore="BrandUsage">Danezanên hilpekînan ên ji cîhazên Fenixê tên stendin.</string>
+  <string name="fxa_received_tab_channel_description" tools:ignore="BrandUsage">Danezanên hilpekînan ên ji cîhazên Firefoxê tên stendin.</string>
   <!-- The body for these is the URL of the tab received -->
   <string name="fxa_tab_received_notification_name">Hilpekîn hate stendin</string>
   <!-- %s is the device name -->
@@ -1460,7 +1460,7 @@
   <!-- An option to connect additional devices -->
   <string name="sync_connect_device">Cîhazeke din girê bide</string>
   <!-- The dialog text shown when additional devices are not available -->
-  <string name="sync_connect_device_dialog" tools:ignore="BrandUsage">Ji bo şandina hilpekînekê, herî kêm ji cîhazeke din têkeve Fenixê.</string>
+  <string name="sync_connect_device_dialog" tools:ignore="BrandUsage">Ji bo şandina hilpekînekê, herî kêm ji cîhazeke din têkeve Firefoxê.</string>
   <!-- Confirmation dialog button -->
   <string name="sync_confirmation_button">Min fêm kir</string>
   <!-- Share error message -->
@@ -1490,7 +1490,7 @@
     Text shown in the notification that pops up to remind the user to set fenix as default browser.
     The app name is in the text, due to limitations with localizing Nimbus experiments
   -->
-  <string name="nimbus_notification_default_browser_text" tools:ignore="BrandUsage,UnusedResources">Fenixê bike geroka xwe ya standard</string>
+  <string name="nimbus_notification_default_browser_text" tools:ignore="BrandUsage,UnusedResources">DwarfRabbitê bike geroka xwe ya standard</string>
   <!-- Description of the weekly privacy report notification channel. Displayed in the "App notifications" system settings for the app. %1$s is the app name (e.g. Firefox) -->
   <string name="notification_privacy_report_channel_description">%1$s nîşan dide ka dema tu di webê de digeriyayî çend şopîner asteng kirine.</string>
   <!--
@@ -1615,7 +1615,7 @@
   <!-- Title of QR Pairing Fragment -->
   <string name="sync_scan_code">Kodê bide xwendin</string>
   <!-- Instructions on how to access pairing -->
-  <string name="sign_in_instructions" tools:ignore="BrandUsage"><![CDATA[Fenixê ji ser kombersa xwe veke û here ser rûpela <b>https://firefox.com/pair</b>]]></string>
+  <string name="sign_in_instructions" tools:ignore="BrandUsage"><![CDATA[Firefoxê ji ser kombersa xwe veke û here ser rûpela <b>https://firefox.com/pair</b>]]></string>
   <!-- Text shown for sign in pairing when ready -->
   <string name="sign_in_ready_for_scan">Aniha kodê bide xwendin</string>
   <!-- Text shown for settings option for sign with pairing -->
@@ -1623,7 +1623,7 @@
   <!-- Text shown for settings option for sign with email -->
   <string name="sign_in_with_email">Bi emaîlê têkeve</string>
   <!-- Text shown for settings option for create new account text.'Firefox' intentionally hardcoded here. -->
-  <string name="sign_in_create_account_text" tools:ignore="BrandUsage"><![CDATA[Hesabê te tune ye? Ji bo ku Fenixê di navbera cîhazan de senkronîze bikî <u>Hesêb veke</u>.]]></string>
+  <string name="sign_in_create_account_text" tools:ignore="BrandUsage"><![CDATA[Hesabê te tune ye? Ji bo ku DwarfRabbitê di navbera cîhazan de senkronîze bikî <u>Hesêb veke</u>.]]></string>
   <!-- Text shown in confirmation dialog to sign out of account. %s is the name of the app (for example "Firefox"). -->
   <string name="sign_out_confirmation_message_2">%s ew ê bi hesabê te re senkronîzekirinê rawestîne, lê ti daneyên te yên gerînê yên di vê cîhazê de nayên jêbirin.</string>
   <!-- Option to continue signing out of account shown in confirmation dialog to sign out of account -->
@@ -2091,7 +2091,7 @@
   <!-- Text displayed when user has disabled tab syncing in Firefox Sync Account -->
   <string name="synced_tabs_enable_tab_syncing">Ji kerema xwe, senkronîzekirina hilpekînê veke.</string>
   <!-- Text displayed when user has no tabs that have been synced -->
-  <string name="synced_tabs_no_tabs" tools:ignore="BrandUsage">Di Fenixên li ser cîhazên te yên din de ti hilpekîneke vekirî tune ye.</string>
+  <string name="synced_tabs_no_tabs" tools:ignore="BrandUsage">Di Firefoxên li ser cîhazên te yên din de ti hilpekîneke vekirî tune ye.</string>
   <!-- Text displayed in the synced tabs screen when a user is not signed in to Firefox Sync describing Synced Tabs -->
   <string name="synced_tabs_sign_in_message">Lîsteyeke hilpekînan a ji cîhazên xwe yên din bibîne.</string>
   <!-- Text displayed on a button in the synced tabs screen to link users to sign in when a user is not signed in to Firefox Sync -->
@@ -2154,7 +2154,7 @@
   -->
   <string name="inactive_tabs_auto_close_message_header" tools:ignore="UnusedResources">Bila piştî mehekê bixweber bên girtin?</string>
   <!-- A description below the header to notify the user what the inactive tabs auto-close feature is. -->
-  <string name="inactive_tabs_auto_close_message_description" tools:ignore="BrandUsage,UnusedResources">Fenix dikare hilpekînên ku te mehekê venekirine bigire.</string>
+  <string name="inactive_tabs_auto_close_message_description" tools:ignore="BrandUsage,UnusedResources">DwarfRabbit dikare hilpekînên ku te mehekê venekirine bigire.</string>
   <!-- A call to action below the description to allow the user to turn on the auto closing of inactive tabs. -->
   <string name="inactive_tabs_auto_close_message_action" tools:ignore="UnusedResources">GIRTINA BIXWEBER VEKE</string>
   <!-- Text for the snackbar to confirm auto-close is enabled for inactive tabs -->
@@ -2164,7 +2164,7 @@
 
     Search suggestions title for Firefox Suggest.
   -->
-  <string name="firefox_suggest_header" tools:ignore="BrandUsage">Pêşniyara Fenixê</string>
+  <string name="firefox_suggest_header" tools:ignore="BrandUsage">Pêşniyara DwarfRabbitê</string>
   <!-- Title for search suggestions when Google is the default search suggestion engine. -->
   <string name="google_search_engine_suggestion_header">Lêgerîna Googleê</string>
   <!-- Title for search suggestions when the default search suggestion engine is anything other than Google. %s is default search engine name. -->
@@ -2178,7 +2178,7 @@
   -->
   <string name="default_browser_experiment_card_title">Geroka xwe ya standard biguherîne</string>
   <!-- Default browser card text -->
-  <string name="default_browser_experiment_card_text" tools:ignore="BrandUsage">Bila lînkên ji malperan, e-posteyan û peyaman xweber di Fenixê de bên vekirin.</string>
+  <string name="default_browser_experiment_card_text" tools:ignore="BrandUsage">Bila lînkên ji malperan, e-posteyan û peyaman xweber di DwarfRabbitê de bên vekirin.</string>
   <!-- Content description radio buttons with a link to more information -->
   <string name="radio_preference_info_content_description">Ji bo agahiyên zêdetir, bitikîne</string>
   <!-- Content description for the action bar "up" button -->
@@ -2506,19 +2506,19 @@
 
     The microsurvey prompt title. Note: The word "Firefox" should NOT be translated
   -->
-  <string name="micro_survey_prompt_title" tools:ignore="BrandUsage,UnusedResources">Alîkariya me bike ku em Firefoxê çêtir bikin. Tenê deqeyekê digire.</string>
+  <string name="micro_survey_prompt_title" tools:ignore="BrandUsage,UnusedResources">Alîkariya me bike ku em DwarfRabbitê çêtir bikin. Tenê deqeyekê digire.</string>
   <!-- The continue button label -->
   <string name="micro_survey_continue_button_label" tools:ignore="UnusedResources">Bidomîne</string>
   <!-- Option for likert scale. Note: The word "Firefox" should NOT be translated. -->
-  <string name="likert_scale_option_7" tools:ignore="BrandUsage,UnusedResources">Ez li ser Firefoxê lêgerînê bi kar naynim</string>
+  <string name="likert_scale_option_7" tools:ignore="BrandUsage,UnusedResources">Ez li ser DwarfRabbitê lêgerînê bi kar naynim</string>
   <!-- Text shown in prompt for printing microsurvey. "sec" It's an abbreviation for "second". Note: The word "Firefox" should NOT be translated. -->
-  <string name="microsurvey_prompt_printing_title" tools:ignore="BrandUsage,UnusedResources">Alîkariya me bike ku em çapkirina di Firefoxê de çêtir bikin. Tenê deqeyekê digire</string>
+  <string name="microsurvey_prompt_printing_title" tools:ignore="BrandUsage,UnusedResources">Alîkariya me bike ku em çapkirina di DwarfRabbitê de çêtir bikin. Tenê deqeyekê digire</string>
   <!-- Text shown in prompt for search microsurvey. Note: The word "Firefox" should NOT be translated. -->
-  <string name="microsurvey_prompt_search_title" tools:ignore="BrandUsage,UnusedResources">Alîkariyê bike da ku lêgerîn di Firefoxê de baştir bibe. Tenê deqeyekê digire</string>
+  <string name="microsurvey_prompt_search_title" tools:ignore="BrandUsage,UnusedResources">Alîkariyê bike da ku lêgerîn di DwarfRabbitê de baştir bibe. Tenê deqeyekê digire</string>
   <!-- Text shown in prompt for sync microsurvey. Note: The word "Firefox" should NOT be translated. -->
-  <string name="microsurvey_prompt_sync_title" tools:ignore="BrandUsage,UnusedResources">Alîkariya me bike ku em syncê di Firefoxê de çêtir bikin. Tenê deqeyekê digire</string>
+  <string name="microsurvey_prompt_sync_title" tools:ignore="BrandUsage,UnusedResources">Alîkariya me bike ku em syncê di DwarfRabbitê de çêtir bikin. Tenê deqeyekê digire</string>
   <!-- Text shown in the survey title for search experience microsurvey. Note: The word "Firefox" should NOT be translated. -->
-  <string name="microsurvey_search_title" tools:ignore="BrandUsage,UnusedResources">Tu ji ezmûna lêgerîna di Firefox de çiqas razî yî?</string>
+  <string name="microsurvey_search_title" tools:ignore="BrandUsage,UnusedResources">Tu ji ezmûna lêgerîna di DwarfRabbit de çiqas razî yî?</string>
   <!--
     Beta Label Component !
 
@@ -2574,7 +2574,7 @@
     The "Labs" portion can be localized, "Firefox" must be treated as a brand and kept
     in English.
   -->
-  <string name="firefox_labs_title" tools:ignore="BrandUsage">Firefox Labs</string>
+  <string name="firefox_labs_title" tools:ignore="BrandUsage">DwarfRabbit Labs</string>
 <string name="about_terms_of_use" tools:ignore="UnusedResources">Mercên Bikaranînê</string>
 <string name="add_login_2">Şîfreyê lê zêde bike</string>
 <string name="add_login_navigate_back_button_content_description">Paşve here</string>
@@ -2759,7 +2759,7 @@
 <string name="ip_protection_data_limit_reached_snackbar">Kotaya %1$d GB ya VPN hatiye bikaranîn. Kota dê meha pêş bê valkirin.</string>
 <string name="ip_protection_data_limit_value">%1$.1f GB ji %2$.1f GB maye</string>
 <string name="ip_protection_data_reset_info">Her serê mehê ji nû ve tê vesazkirin bo %1$.0f GB.</string>
-<string name="ip_protection_location_fastest_description" tools:ignore="BrandUsage">Firefox cîgeha herî bilez dibîne</string>
+<string name="ip_protection_location_fastest_description" tools:ignore="BrandUsage">DwarfRabbit cîgeha herî bilez dibîne</string>
 <string name="ip_protection_location_picker_title" tools:ignore="UnusedResources">Cîgeha VPNê hilbijêre</string>
 <string name="ip_protection_location_recommended_label">Pêşniyarkirî</string>
 <string name="ip_protection_location_section">Cîgeh</string>
@@ -2803,12 +2803,12 @@
 <string name="logins_navigate_back_button_content_description">Paşve</string>
 <string name="logins_warning_dialog_message_2">Ji bo ku kesekî din li ser cîhaza te nikaribe bigihîje şîfreyên te yên tomarkirî nexşeyeke kilîtê, PIN-kodê an şîfreyekê çêke.</string>
 <string name="logins_warning_dialog_title_2">Şîfreyên xwe yên tomarkirî ewle bike</string>
-<string name="microsurvey_app_icon_content_description" tools:ignore="BrandUsage">Logoya Firefoxê</string>
+<string name="microsurvey_app_icon_content_description" tools:ignore="BrandUsage">Logoya DwarfRabbitê</string>
 <string name="microsurvey_close_button_content_description">Bigire</string>
 <string name="microsurvey_close_handle_content_description">Anketê bigire</string>
-<string name="microsurvey_describe_your_experience_title" tools:ignore="BrandUsage,UnusedResources">Ji bo baştirkirina Firefoxê alîkariya me bike. Kîjan ezmûna te ya heta niha ya herî baş e?</string>
+<string name="microsurvey_describe_your_experience_title" tools:ignore="BrandUsage,UnusedResources">Ji bo baştirkirina DwarfRabbitê alîkariya me bike. Kîjan ezmûna te ya heta niha ya herî baş e?</string>
 <string name="microsurvey_feature_icon_content_description">Îkona taybetmendiya anketê</string>
-<string name="microsurvey_sync_title" tools:ignore="BrandUsage,UnusedResources">Tu ji ezmûna senkronîzasyona Firefoxê çiqasî razî yî?</string>
+<string name="microsurvey_sync_title" tools:ignore="BrandUsage,UnusedResources">Tu ji ezmûna senkronîzasyona DwarfRabbitê çiqasî razî yî?</string>
 <string name="microsurvey_uninstall_survey_title">Nêrînên te girîng in. Çima tu jê radikî?</string>
 <string name="notification_erase_text_android_14">Ji bo girtina hilpekînên nepen, li ser vê agahdariyê bikirtîne an jî bihejîne.</string>
 <string name="notification_erase_title_android_14">Hilpekînên nepen bigire?</string>
@@ -2816,25 +2816,25 @@
 <string name="notification_privacy_report_channel_name">Rapora nepeniyê</string>
 <string name="notification_privacy_report_headline_no_trackers">%1$s gava tu li ser înternetê digerî şopîneran asteng dike. Tu yê wan li virê bibînî.</string>
 <string name="nova_onboarding_customize_prompt_positive_button" tools:ignore="UnusedResources">Dest bi şexsîkirinê bike</string>
-<string name="nova_onboarding_marketing_body" tools:ignore="BrandUsage,UnusedResources">Bi hevkarên bazargeriyê yên Mozillayê re parve bike ka te Firefox çawa keşf kir û wê çawa bi kar tînî. Ev dane qet nayên firotin. %1$s</string>
-<string name="nova_onboarding_marketing_body_2" tools:ignore="BrandUsage,UnusedResources">Bi hevkarên bazargeriyê yên Mozillayê re parve bike ka te Firefox çawa keşf kir û wê çawa bi kar tînî. Ev dane qet nayên firotin.</string>
-<string name="nova_onboarding_marketing_body_3" tools:ignore="BrandUsage,UnusedResources">Heke tu destûrê bidî ku em li kanalên ku Mozilla Firefoxê dide nasandin diyar bikin ku tu bikarhênera/ê Firefoxê yî, em ê dikaribin xwe bigihînin zêdetir bikarhêneran.</string>
-<string name="nova_onboarding_marketing_body_4" tools:ignore="BrandUsage,UnusedResources">Heke tu destûrê bidî ku em li kanalên ku Mozilla Firefoxê dide nasandin diyar bikin ku tu Firefoxê bi kar tînî, em ê dikaribin xwe bigihînin zêdetir bikarhêneran.</string>
-<string name="nova_onboarding_marketing_body_5" tools:ignore="BrandUsage,UnusedResources">Heke tu destûrê bidî ku Mozilla ji ciyê tu jê hatî re bibêje tu Firefoxê bi kar tînî, em ê dikaribin xwe bigihînin zêdetir bikarhêneran.</string>
-<string name="nova_onboarding_marketing_body_6" tools:ignore="BrandUsage,UnusedResources">Heke tu destûrê bidî ku Mozilla ji ciyê tu jê hatî re bibêje tu Firefoxê bi kar tînî, em ê dikaribin xwe bigihînin zêdetir bikarhêneran. %1$s</string>
-<string name="nova_onboarding_marketing_body_7" tools:ignore="BrandUsage">Heke tu destûrê bidî ku Mozilla ji ciyê tu jê hatî re bibêje tu Firefoxê bi kar tînî, em ê dikaribin xwe bigihînin zêdetir bikarhêneran. %1$s</string>
+<string name="nova_onboarding_marketing_body" tools:ignore="BrandUsage,UnusedResources">Bi hevkarên bazargeriyê yên Mozillayê re parve bike ka te DwarfRabbit çawa keşf kir û wê çawa bi kar tînî. Ev dane qet nayên firotin. %1$s</string>
+<string name="nova_onboarding_marketing_body_2" tools:ignore="BrandUsage,UnusedResources">Bi hevkarên bazargeriyê yên Mozillayê re parve bike ka te DwarfRabbit çawa keşf kir û wê çawa bi kar tînî. Ev dane qet nayên firotin.</string>
+<string name="nova_onboarding_marketing_body_3" tools:ignore="BrandUsage,UnusedResources">Heke tu destûrê bidî ku em li kanalên ku Mozilla DwarfRabbitê dide nasandin diyar bikin ku tu bikarhênera/ê DwarfRabbitê yî, em ê dikaribin xwe bigihînin zêdetir bikarhêneran.</string>
+<string name="nova_onboarding_marketing_body_4" tools:ignore="BrandUsage,UnusedResources">Heke tu destûrê bidî ku em li kanalên ku Mozilla DwarfRabbitê dide nasandin diyar bikin ku tu DwarfRabbitê bi kar tînî, em ê dikaribin xwe bigihînin zêdetir bikarhêneran.</string>
+<string name="nova_onboarding_marketing_body_5" tools:ignore="BrandUsage,UnusedResources">Heke tu destûrê bidî ku Mozilla ji ciyê tu jê hatî re bibêje tu DwarfRabbitê bi kar tînî, em ê dikaribin xwe bigihînin zêdetir bikarhêneran.</string>
+<string name="nova_onboarding_marketing_body_6" tools:ignore="BrandUsage,UnusedResources">Heke tu destûrê bidî ku Mozilla ji ciyê tu jê hatî re bibêje tu DwarfRabbitê bi kar tînî, em ê dikaribin xwe bigihînin zêdetir bikarhêneran. %1$s</string>
+<string name="nova_onboarding_marketing_body_7" tools:ignore="BrandUsage">Heke tu destûrê bidî ku Mozilla ji ciyê tu jê hatî re bibêje tu DwarfRabbitê bi kar tînî, em ê dikaribin xwe bigihînin zêdetir bikarhêneran. %1$s</string>
 <string name="nova_onboarding_marketing_body_line_three" tools:ignore="BrandUsage">Ji kerema xwe re li hin dê bifikire, ka tu yê bi vê destûrdanê alîkariya serkeftinê bikî.</string>
-<string name="nova_onboarding_marketing_body_line_two" tools:ignore="BrandUsage">Firefox bi serbilindî serbixwe ye û ji bo parastina weba vekirî li dijî monopolên teknolojiyê dilsoz e.</string>
+<string name="nova_onboarding_marketing_body_line_two" tools:ignore="BrandUsage">DwarfRabbit bi serbilindî serbixwe ye û ji bo parastina weba vekirî li dijî monopolên teknolojiyê dilsoz e.</string>
 <string name="nova_onboarding_marketing_body_link_text">Em daneyan çawa bi kar tînin</string>
-<string name="nova_onboarding_marketing_primary_button_text" tools:ignore="BrandUsage,UnusedResources">Alîkariya Firefoxê bike</string>
+<string name="nova_onboarding_marketing_primary_button_text" tools:ignore="BrandUsage,UnusedResources">Alîkariya DwarfRabbitê bike</string>
 <string name="nova_onboarding_marketing_primary_button_text_3">Erê</string>
 <string name="nova_onboarding_marketing_secondary_button_text" tools:ignore="UnusedResources">Na, spas</string>
 <string name="nova_onboarding_marketing_secondary_button_text_2">Na</string>
 <string name="nova_onboarding_marketing_title">Alîkariya me bike ku em înterneteke çêtir ava bikin</string>
 <string name="nova_onboarding_negative_button">Ne niha</string>
 <string name="nova_onboarding_notifications_button">Agahdariyan veke</string>
-<string name="nova_onboarding_notifications_subtitle" tools:ignore="BrandUsage,UnusedResources">Taybetmendiyên nepenîtiyê yên herî dawî yên Firefoxê kifş bike da ku çêtir bizanî ka xwe çawa biparêzî.</string>
-<string name="nova_onboarding_notifications_title" tools:ignore="BrandUsage,UnusedResources">Agahdarî dihêlin ku tu bi Firefoxê re ewletir bî</string>
+<string name="nova_onboarding_notifications_subtitle" tools:ignore="BrandUsage,UnusedResources">Taybetmendiyên nepenîtiyê yên herî dawî yên DwarfRabbitê kifş bike da ku çêtir bizanî ka xwe çawa biparêzî.</string>
+<string name="nova_onboarding_notifications_title" tools:ignore="BrandUsage,UnusedResources">Agahdarî dihêlin ku tu bi DwarfRabbitê re ewletir bî</string>
 <string name="nova_onboarding_set_to_default_button">Bike geroka sereke</string>
 <string name="nova_onboarding_set_to_default_subtitle">Em daneyên te diparêzin û otomatîk rê li şîrketan digirin ku tikandinên te neşopînin.</string>
 <string name="nova_onboarding_set_to_default_title" tools:ignore="UnusedResources">Ji şopînerên tirsnak re bibêje, de bi wê de</string>
@@ -2843,27 +2843,27 @@
 <string name="nova_onboarding_sync_subtitle">Li ser hemû cîhazan xwe bilez bigihîne favorî, şîfre û tiştên din. Daneyên te yên şexsî bi şîfrekirinê ewle û parastî dimînin.</string>
 <string name="nova_onboarding_sync_title">Ji ciyê lê mayî dewam bike</string>
 <string name="nova_onboarding_tou_body_line_1">Bi berdewamkirinê, tu %1$s qebûl dikî.</string>
-<string name="nova_onboarding_tou_body_line_1_link_text" tools:ignore="BrandUsage">Mercên Bikaranînê Firefoxê</string>
+<string name="nova_onboarding_tou_body_line_1_link_text" tools:ignore="BrandUsage">Mercên Bikaranînê DwarfRabbitê</string>
 <string name="nova_onboarding_tou_body_line_2_link_text">Danezana Nihêniyê</string>
-<string name="nova_onboarding_tou_body_line_3" tools:ignore="BrandUsage">Ji bo çêtirkirina gerokê, Firefox daneyên teşhîs û têkiliyê ji Mozillayê re dişîne. %1$s</string>
+<string name="nova_onboarding_tou_body_line_3" tools:ignore="BrandUsage">Ji bo çêtirkirina gerokê, DwarfRabbit daneyên teşhîs û têkiliyê ji Mozillayê re dişîne. %1$s</string>
 <string name="nova_onboarding_tou_subtitle">Zû, ewle, û îxanetê li te nake.\nGera li ser înternetê êdî çêtir e.</string>
 <string name="nova_onboarding_tou_title" tools:ignore="UnusedResources">Xwe ji azadiyê re amade bike</string>
-<string name="onboarding_marketing_body_1" tools:ignore="BrandUsage,UnusedResources">Bi hevkarên bazargeriyê yên Mozillayê re parve bike ka te Firefox çawa keşf kir û wê çawa bi kar tînî. Ev dane qet nayên firotin.</string>
+<string name="onboarding_marketing_body_1" tools:ignore="BrandUsage,UnusedResources">Bi hevkarên bazargeriyê yên Mozillayê re parve bike ka te DwarfRabbit çawa keşf kir û wê çawa bi kar tînî. Ev dane qet nayên firotin.</string>
 <string name="onboarding_marketing_redesign_learn_more" tools:ignore="UnusedResources">Em daneyan çawa bi kar tînin</string>
-<string name="onboarding_marketing_redesign_opt_out_checkbox" tools:ignore="BrandUsage,UnusedResources">Bi hevkarên bazargeriyê yên Mozillayê re parve bike ka te Firefox çawa keşf kir û wê çawa bi kar tînî. Ev dane qet nayên firotin.</string>
+<string name="onboarding_marketing_redesign_opt_out_checkbox" tools:ignore="BrandUsage,UnusedResources">Bi hevkarên bazargeriyê yên Mozillayê re parve bike ka te DwarfRabbit çawa keşf kir û wê çawa bi kar tînî. Ev dane qet nayên firotin.</string>
 <string name="onboarding_marketing_redesign_positive_button" tools:ignore="UnusedResources">Bipejirîne</string>
-<string name="onboarding_marketing_redesign_title" tools:ignore="BrandUsage">Alîkariya pêşxistina Firefoxê bike</string>
-<string name="onboarding_preferences_dialog_usage_data_description_2" tools:ignore="BrandUsage">Daneyên têkildarî cîhaza te, avaniha reqalavê û şêwaza bikaranîna te ya Firefoxê alîkariya me dikin ku em taybetiyan, performansê û biryardariyê ji bo her kesî çêtir bikin.</string>
+<string name="onboarding_marketing_redesign_title" tools:ignore="BrandUsage">Alîkariya pêşxistina DwarfRabbitê bike</string>
+<string name="onboarding_preferences_dialog_usage_data_description_2" tools:ignore="BrandUsage">Daneyên têkildarî cîhaza te, avaniha reqalavê û şêwaza bikaranîna te ya DwarfRabbitê alîkariya me dikin ku em taybetiyan, performansê û biryardariyê ji bo her kesî çêtir bikin.</string>
 <string name="onboarding_preferences_dialog_usage_data_title" tools:ignore="BrandUsage">Agahiyên teknîkî û danûstandinê ji Mozillayê re bişîne</string>
 <string name="onboarding_redesign_customize_toolbar_title" tools:ignore="UnusedResources">Bila darikê navnîşanan loi ku derê be?</string>
 <string name="onboarding_redesign_set_default_browser_body" tools:ignore="UnusedResources">Tu dikarî bi tiliyekê rê li şirketan bigirî ku tikandinên te neşopînin.</string>
 <string name="onboarding_redesign_sync_body" tools:ignore="UnusedResources">Li ser hemû cîhayan xwe bigihîne favoriyan, tab û şîfreyan. Hemû bi şîfrekirinê têne parastin.</string>
 <string name="onboarding_redesign_sync_negative_button" tools:ignore="UnusedResources">Ne niha</string>
 <string name="onboarding_redesign_sync_positive_button" tools:ignore="UnusedResources">Dest bi senkronîzekirinê bike</string>
-<string name="onboarding_redesign_sync_title" tools:ignore="BrandUsage,UnusedResources">Li her dera ku tu Firefoxê bi kar tînî, senkronîze bike</string>
+<string name="onboarding_redesign_sync_title" tools:ignore="BrandUsage,UnusedResources">Li her dera ku tu DwarfRabbitê bi kar tînî, senkronîze bike</string>
 <string name="onboarding_redesign_tou_body_one" tools:ignore="UnusedResources">Bi berdewamkirinê, tu %1$s qebûl dikî.</string>
-<string name="onboarding_redesign_tou_body_one_link_text" tools:ignore="BrandUsage,UnusedResources">Mercên Bikaranîna Firefoxê</string>
-<string name="onboarding_redesign_tou_body_three" tools:ignore="BrandUsage,UnusedResources">Ji bo çêtirkirina gerokê, Firefox daneyên teşhîs û têkiliyê ji Mozillayê re dişîne. %1$s</string>
+<string name="onboarding_redesign_tou_body_one_link_text" tools:ignore="BrandUsage,UnusedResources">Mercên Bikaranîna DwarfRabbitê</string>
+<string name="onboarding_redesign_tou_body_three" tools:ignore="BrandUsage,UnusedResources">Ji bo çêtirkirina gerokê, DwarfRabbit daneyên teşhîs û têkiliyê ji Mozillayê re dişîne. %1$s</string>
 <string name="onboarding_redesign_tou_body_two_link_text" tools:ignore="UnusedResources">Danezana Nepeniyê</string>
 <string name="onboarding_redesign_tou_subheader_one" tools:ignore="UnusedResources">Malperan bi leza birûskê veke</string>
 <string name="onboarding_redesign_tou_subheader_three" tools:ignore="UnusedResources">Bi hezaran şexsîkirin</string>
@@ -2962,7 +2962,7 @@
 <string name="preferences_link_sharing">Parvekirina lînkan</string>
 <string name="preferences_local_network_access">Gihîştina Tora Herêmî / Amûrên Nêzîk</string>
 <string name="preferences_marketing_data_2">Daneyên pîvandina kampanyayê</string>
-<string name="preferences_marketing_data_description_4" tools:ignore="BrandUsage">Bi hevkarên bazargeriyê yên Mozillayê re parve bike ka te Firefox çawa keşf kir û wê çawa bi kar tînî.</string>
+<string name="preferences_marketing_data_description_4" tools:ignore="BrandUsage">Bi hevkarên bazargeriyê yên Mozillayê re parve bike ka te DwarfRabbit çawa keşf kir û wê çawa bi kar tînî.</string>
 <string name="preferences_marketing_data_title">Pîvana kampanyayê</string>
 <string name="preferences_media_category">Medya</string>
 <string name="preferences_open_links_in_youtube">Girêdanan di sepana YouTube de veke</string>
@@ -2991,7 +2991,7 @@
 <string name="preferences_toolbar_layout">Dirbê panela amûran</string>
 <string name="preferences_toolbar_select_shortcut">Kurtebirekê hilbijêre</string>
 <string name="preferences_toolbar_shortcut">Kurtebira darikê amûran</string>
-<string name="preferences_usage_data_description_1" tools:ignore="BrandUsage">Daneyên têkildarî cîhaza te, avaniha reqalavê û şêwaza bikaranîna te ya Firefoxê alîkariya me dikin ku em taybetiyan, performansê û biryardariyê ji bo her kesî çêtir bikin.</string>
+<string name="preferences_usage_data_description_1" tools:ignore="BrandUsage">Daneyên têkildarî cîhaza te, avaniha reqalavê û şêwaza bikaranîna te ya DwarfRabbitê alîkariya me dikin ku em taybetiyan, performansê û biryardariyê ji bo her kesî çêtir bikin.</string>
 <string name="protection_panel_banner_not_protected_description">%s girtî ye. Em pêşniyar dikin ku parastin ji nû ve bên vekirin.</string>
 <string name="protection_panel_banner_not_protected_title">Te parastin girt</string>
 <string name="protection_panel_banner_not_secure_description">Girêdana te ne ewle ye.</string>
@@ -3005,7 +3005,7 @@
 <string name="qr_code_download_failure">Tomarkirina koda QR bi ser neket</string>
 <string name="qr_code_download_success">Koda QR li Jêbarkiriyan hat tomarkirin</string>
 <string name="quit_application">Ji bo sepandina guhertinan ji sepanê derdikeve…</string>
-<string name="remote_improvements_description" tools:ignore="BrandUsage">Firefox dê taybetmendî, performans û aramiya di navbera nûvekirinan de baştir bike. Guhertin ji dûr ve têne sepandin.</string>
+<string name="remote_improvements_description" tools:ignore="BrandUsage">DwarfRabbit dê taybetmendî, performans û aramiya di navbera nûvekirinan de baştir bike. Guhertin ji dûr ve têne sepandin.</string>
 <string name="restart_warning_dialog_body_2">Dibe ku sepan bê girtin. Tenê li îkona xwe ya nû ya geş bitikîne da ku %1$s ji nû ve vekî.</string>
 <string name="restart_warning_dialog_button_positive_2">Îkonê biguherîne</string>
 <string name="restart_warning_dialog_title">Sembola sepanê biguherînî?</string>
@@ -3033,7 +3033,7 @@
 <string name="stories_discover_more_content_description">Çîrokên bêtir kifş bikin</string>
 <string name="stories_screen_text_news">Nûçe</string>
 <string name="studies_data_category">Lêkolîn</string>
-<string name="studies_description_4" tools:ignore="BrandUsage">Firefox bi awayekî rasthatî bikarhêneran hildibijêre da ku taybetmendiyan biceribîne, ku ev yek kalîteyê ji bo her kesî baştir dike.</string>
+<string name="studies_description_4" tools:ignore="BrandUsage">DwarfRabbit bi awayekî rasthatî bikarhêneran hildibijêre da ku taybetmendiyan biceribîne, ku ev yek kalîteyê ji bo her kesî baştir dike.</string>
 <string name="studies_title_2">Destûrê bide lêkolînên taybetmendiyê</string>
 <string name="sync_send_tab_empty_state_description" tools:ignore="BrandUsage">Ji bo şandina hilpekînekê, herî kêm ji cîhazeke din têkeve Firefoxê.</string>
 <string name="sync_send_tab_empty_state_link">Fêr bibe ka mirov çawa amûrekê girêdide</string>

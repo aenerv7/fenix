@@ -10,6 +10,7 @@ import androidx.test.filters.SdkSuppress
 import java.util.Locale
 import org.junit.Rule
 import org.junit.Test
+import org.mozilla.fenix.R
 import org.mozilla.fenix.customannotations.Converted
 import org.mozilla.fenix.customannotations.Critical
 import org.mozilla.fenix.customannotations.SkipLeaks
@@ -236,7 +237,7 @@ class SettingsSearchTest {
             .openSearch {
                 typeSearch("test")
                 verifySuggestionsAreNotDisplayed(
-                    "Firefox Suggest",
+                    appContext.getString(R.string.firefox_suggest_header),
                     websiteURL,
                 )
             }
@@ -264,7 +265,7 @@ class SettingsSearchTest {
             .openSearch {
                 typeSearch("test")
                 verifySuggestionsAreNotDisplayed(
-                    "Firefox Suggest",
+                    appContext.getString(R.string.firefox_suggest_header),
                     website.title,
                 )
             }

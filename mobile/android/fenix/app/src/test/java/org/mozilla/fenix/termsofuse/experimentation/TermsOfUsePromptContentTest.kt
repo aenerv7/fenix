@@ -76,7 +76,7 @@ class TermsOfUsePromptContentTest {
 
     @Test
     fun `WHEN TermsOfUsePromptContentOption is VALUE_2 THEN getTermsOfUsePromptContent title is as expected`() {
-        val expectedTitle = "A note from Firefox"
+        val expectedTitle = "A note from DwarfRabbit"
         val result =
             getTermsOfUsePromptContent(
                     testContext,

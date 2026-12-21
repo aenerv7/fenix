@@ -35,18 +35,18 @@ class SetupChecklistStateTest {
     @Test
     fun `GIVEN tasks not completed WHEN getting checklist title THEN returns incomplete title`() {
         val expected = getSetupChecklistTitle(testContext, allTasksCompleted = false)
-        assertEquals("Finish setting up Firefox", expected)
+        assertEquals("Finish setting up DwarfRabbit", expected)
     }
 
     @Test
     fun `GIVEN tab strip disabled when calling getSetupChecklistSubtitle then returns expected subtitles`() {
-        val step0Text = "Complete all 6 steps to set up Firefox for the best browsing experience."
+        val step0Text = "Complete all 6 steps to set up DwarfRabbit for the best browsing experience."
         val step1Text = "Great start! You’ve completed 1 out of 6 steps."
         val step2Text = "You’ve completed 2 out of 6 steps. Great progress!"
         val step3Text = "You’re halfway there! Three steps finished and 3 to go."
         val step4Text = "You’re 4 steps in. Only 2 more to go!"
         val step5Text = "Almost there! You’re just 1 step away from the finish line."
-        val step6Text = "You’ve completed all 6 setup steps. Enjoy the speed, privacy, and security of Firefox."
+        val step6Text = "You’ve completed all 6 setup steps. Enjoy the speed, privacy, and security of DwarfRabbit."
 
         assertEquals(step0Text, getSubtitleForGroupWith6Tasks(0))
         assertEquals(step1Text, getSubtitleForGroupWith6Tasks(1))
@@ -62,12 +62,12 @@ class SetupChecklistStateTest {
 
     @Test
     fun `GIVEN tab strip enabled when calling getSetupChecklistSubtitle then returns expected subtitles`() {
-        val step0Text = "Complete all 5 steps to set up Firefox for the best browsing experience."
+        val step0Text = "Complete all 5 steps to set up DwarfRabbit for the best browsing experience."
         val step1Text = "Great start! You’ve completed 1 out of 5 steps."
         val step2Text = "You’ve completed 2 out of 5 steps. Great progress!"
         val step3Text = "You’re halfway there! Three steps finished and 2 to go."
         val step4Text = "Almost there! You’re just 1 step away from the finish line."
-        val step5Text = "You’ve completed all 5 setup steps. Enjoy the speed, privacy, and security of Firefox."
+        val step5Text = "You’ve completed all 5 setup steps. Enjoy the speed, privacy, and security of DwarfRabbit."
 
         assertEquals(step0Text, getSubtitleForGroupWith5Tasks(0))
         assertEquals(step1Text, getSubtitleForGroupWith5Tasks(1))

@@ -28,7 +28,7 @@ identity and must not imply Mozilla sponsorship, affiliation, or approval.
 
 Before publishing an APK:
 
-- Use the Fenix application name and `github.aenerv7.fenix` application ID.
+- Use the DwarfRabbit application name and `github.aenerv7.fenix` application ID.
 - Replace Firefox and Mozilla logos, launcher icons, promotional graphics, and other user-facing brand
   assets with independently owned assets.
 - Review strings and store metadata so “Firefox” and “Mozilla” appear only where factually necessary,

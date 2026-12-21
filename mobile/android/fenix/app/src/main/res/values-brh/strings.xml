@@ -331,7 +331,7 @@
   -->
   <string name="onboarding_home_content_description_close_button">بند</string>
   <!-- Title for the privacy preferences dialog shown during onboarding. Note: The word "Firefox" should NOT be translated. -->
-  <string name="onboarding_preferences_dialog_title" tools:ignore="BrandUsage">Firefox اے بہتر کننگ کن نن تون کمک کبو</string>
+  <string name="onboarding_preferences_dialog_title" tools:ignore="BrandUsage">DwarfRabbit اے بہتر کننگ کن نن تون کمک کبو</string>
   <!-- Title for the crash reporting option in the privacy preferences dialog shown during onboarding. -->
   <string name="onboarding_preferences_dialog_crash_reporting_title">تینٹ پننگ نا رپورٹ اتے رائ کے</string>
   <!-- Description for the crash reporting option in the privacy preferences dialog shown during onboarding. -->
@@ -352,8 +352,8 @@
   <!-- Positive button label for the privacy preferences dialog shown during onboarding. -->
   <string name="onboarding_preferences_dialog_positive_button">مس</string>
   <!-- Terms of service onboarding title card label. 'Firefox' intentionally hardcoded here -->
-  <string name="onboarding_welcome_to_firefox" tools:ignore="BrandUsage">Fenix ٹی ببوخیرٹ</string>
-  <!-- Sync onboarding redesign title. 'Firefox' is intentionally hardcoded. -->  <string name="onboarding_redesign_sync_title" tools:ignore="BrandUsage,UnusedResources">ہر جا کہ Firefox استعمال کیرے ہمگام کبو</string>
+  <string name="onboarding_welcome_to_firefox" tools:ignore="BrandUsage">DwarfRabbit ٹی ببوخیرٹ</string>
+  <!-- Sync onboarding redesign title. 'Firefox' is intentionally hardcoded. -->  <string name="onboarding_redesign_sync_title" tools:ignore="BrandUsage,UnusedResources">ہر جا کہ DwarfRabbit استعمال کیرے ہمگام کبو</string>
   <!-- Sync onboarding redesign negative button text. -->
   <string name="onboarding_redesign_sync_negative_button" tools:ignore="UnusedResources">داسہ نہ</string>
   <!-- Marketing onboarding page title variant. “One last thing” refers to the final step or action in the onboarding process that we’re asking users to take before they can start using the browser. -->
@@ -383,7 +383,7 @@
   <!-- Marketing onboarding body link text. -->
   <string name="nova_onboarding_marketing_body_link_text_1">پین ہیل کبو</string>
   <!-- Marketing onboarding primary button text. 'Firefox' is intentionally hardcoded. -->
-  <string name="nova_onboarding_marketing_primary_button_text" tools:ignore="BrandUsage,UnusedResources">Firefox اے کمک کبو</string>
+  <string name="nova_onboarding_marketing_primary_button_text" tools:ignore="BrandUsage,UnusedResources">DwarfRabbit اے کمک کبو</string>
   <!-- Marketing onboarding primary button text. -->
   <string name="nova_onboarding_marketing_primary_button_text_3">جی آؤ</string>
   <!-- Marketing onboarding secondary button text. -->
@@ -391,7 +391,7 @@
   <!-- Marketing onboarding secondary button text. -->
   <string name="nova_onboarding_marketing_secondary_button_text_2">اخہ</string>
   <!-- Notifications onboarding subtitle. 'Firefox' is intentionally hardcoded. -->
-  <string name="nova_onboarding_notifications_subtitle" tools:ignore="BrandUsage,UnusedResources">Firefox نا پوسکنا رازداری نا خاصیت اتے ہربو تاکہ نم ہمیشہ تیائبو کہ امر محفوظ سلیرے.</string>
+  <string name="nova_onboarding_notifications_subtitle" tools:ignore="BrandUsage,UnusedResources">DwarfRabbit نا پوسکنا رازداری نا خاصیت اتے ہربو تاکہ نم ہمیشہ تیائبو کہ امر محفوظ سلیرے.</string>
   <!-- Notifications onboarding button. -->
   <string name="nova_onboarding_notifications_button">اعلاناتےملبو</string>
   <plurals name="nova_onboarding_customize_prompt_body" tools:ignore="UnusedResources">
@@ -1218,7 +1218,7 @@
     Text shown in the notification that pops up to remind the user to set fenix as default browser.
     The app name is in the text, due to limitations with localizing Nimbus experiments
   -->
-  <string name="nimbus_notification_default_browser_text" tools:ignore="BrandUsage,UnusedResources">دا Firefox اے تینا اصل ویبگشت کروک جوڑ کبو</string>
+  <string name="nimbus_notification_default_browser_text" tools:ignore="BrandUsage,UnusedResources">دا DwarfRabbit اے تینا اصل ویبگشت کروک جوڑ کبو</string>
   <!--
     Privacy report notification
 

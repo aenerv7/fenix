@@ -1,14 +1,14 @@
-# Fenix 补充隐私声明与权利说明
+# DwarfRabbit 补充隐私声明与权利说明
 
 Firefox 原始隐私声明：https://www.mozilla.org/privacy/firefox/
 
 Firefox 原始“了解您的权利”：https://support.mozilla.org/kb/your-rights
 
-本文件是 Fenix 项目的补充说明，不能替代上方列出的 Firefox 原始隐私声明和“了解您的权利”页面。若本文件与原始页面存在差异，涉及 Firefox、Mozilla 服务和 GeckoView 的数据处理规则以上游页面为准。
+本文件是 DwarfRabbit 项目的补充说明，不能替代上方列出的 Firefox 原始隐私声明和“了解您的权利”页面。若本文件与原始页面存在差异，涉及 Firefox、Mozilla 服务和 GeckoView 的数据处理规则以上游页面为准。
 
 ## 项目身份
 
-本项目是由 aenerv7@GitHub 维护的 Fenix 修改版。它不是 Mozilla 官方发布的 Firefox，也不代表 Mozilla 对本项目提供赞助、认可或技术支持。项目源码、构建脚本和问题跟踪入口位于：
+DwarfRabbit 是由 aenerv7@GitHub 维护的 Firefox Android 修改版。它不是 Mozilla 官方发布的 Firefox，也不代表 Mozilla 对本项目提供赞助、认可或技术支持。项目源码、构建脚本和问题跟踪入口位于：
 
 https://github.com/aenerv7/fenix
 

@@ -89,19 +89,20 @@ class MicrosurveysRobot {
     }
 
     fun verifyTheFirefoxLogo(composeTestRule: ComposeTestRule, exists: Boolean) {
+        val logo = getStringResource(R.string.microsurvey_app_icon_content_description)
         if (exists) {
             Log.i(TAG, "verifyTheFirefoxLogo: Waiting for $waitingTime until the survey logo exists")
-            composeTestRule.waitUntilAtLeastOneExists(hasContentDescription("Firefox logo"), waitingTime)
+            composeTestRule.waitUntilAtLeastOneExists(hasContentDescription(logo), waitingTime)
             Log.i(TAG, "verifyTheFirefoxLogo: Waited for $waitingTime until the survey logo exists")
             Log.i(TAG, "verifyTheFirefoxLogo: Trying to verify that the the survey logo is displayed")
-            composeTestRule.onNodeWithContentDescription("Firefox logo").assertIsDisplayed()
+            composeTestRule.onNodeWithContentDescription(logo).assertIsDisplayed()
             Log.i(TAG, "verifyTheFirefoxLogo: Verified that the the survey logo is displayed")
         } else {
             Log.i(TAG, "verifyTheFirefoxLogo: Waiting for $waitingTime until the survey logo does not exist")
-            composeTestRule.waitUntilDoesNotExist(hasContentDescription("Firefox logo"), waitingTime)
+            composeTestRule.waitUntilDoesNotExist(hasContentDescription(logo), waitingTime)
             Log.i(TAG, "verifyTheFirefoxLogo: Waited for $waitingTime until the survey logo does not exist")
             Log.i(TAG, "verifyTheFirefoxLogo: Trying to verify that the the survey logo is not displayed")
-            composeTestRule.onNodeWithContentDescription("Firefox logo").assertIsNotDisplayed()
+            composeTestRule.onNodeWithContentDescription(logo).assertIsNotDisplayed()
             Log.i(TAG, "verifyTheFirefoxLogo: Verified that the the survey logo is not displayed")
         }
     }
